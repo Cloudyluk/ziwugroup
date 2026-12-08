@@ -324,8 +324,20 @@ EXTRA_CSS = """
   .fcalc{padding:16px 16px}
   .fcalc li{grid-template-columns:1fr;gap:2px}
   .feex-t2 td:nth-child(1),.feex-t2 td:nth-child(2),.feex-t2 td:nth-child(3){width:100%}
+  .sla .sla-t td:nth-child(1),.sla .sla-t td:nth-child(2),.sla .sla-t td:nth-child(3){width:100%}
   .rel a{padding:13px 0}
   .byline{gap:4px 14px;font-size:11px}}
+
+/* ---- 服务标准 ---- */
+.sla{margin-top:64px;padding-top:40px;border-top:1px solid var(--line)}
+.sla .sla-t th:nth-child(1),.sla .sla-t td:nth-child(1){width:21%}
+.sla .sla-t th:nth-child(2),.sla .sla-t td:nth-child(2){width:45%}
+.sla .sla-t th:nth-child(3),.sla .sla-t td:nth-child(3){width:34%}
+.sla .sla-t td:nth-child(1){font-family:var(--serif);font-size:13.5px;color:var(--ink);letter-spacing:.04em;padding-right:20px}
+.sla .sla-t td:nth-child(2){color:var(--ink-2);font-family:var(--sans);font-size:13px;line-height:1.85;padding-right:26px;letter-spacing:0}
+.sla .sla-t td:nth-child(3){font-size:12px;color:var(--grey);line-height:1.8}
+.sla-n{margin-top:16px;font-size:12.5px;color:var(--grey);line-height:1.95;max-width:860px}
+.sla-n b{color:var(--ink);font-weight:600}
 
 /* ---- 署名 / 接着看 ---- */
 .byline{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:20px;font-size:11.5px;color:var(--grey);letter-spacing:.04em}
@@ -556,6 +568,56 @@ FEEEX["en"] = """<div class="feex">
         </div>
       </div>"""
 
+SLA = {}
+SLA["zh"] = """<div class="sla" id="sla">
+        <div class="sec-head">
+          <div><span class="num">服务标准</span><h2 style="margin-top:10px">写下来才算标准</h2></div>
+          <p class="note">“及时响应、专业高效”不是标准。下面十一条都带具体天数、具体交付物，也都留痕，季度复盘时逐条对。</p>
+        </div>
+        <table class="cal sla-t">
+          <thead><tr><th>事项</th><th>我们的承诺</th><th>你怎么核对</th></tr></thead>
+          <tbody>
+            <tr><td>交件提醒</td><td>每月 1 日发当月清单与截止日（3 日）；4 日还没到的，逐项点名</td><td>清单与提醒记录在共享目录里，随时可查</td></tr>
+            <tr><td>申报</td><td>申报期内不压最后一天：截止前 3 个工作日完成提交</td><td>申报回执与提交时间，随月度报表一起给</td></tr>
+            <tr><td>出表</td><td>申报完成后 3 个工作日内出月报与三张报表</td><td>报表文件名带生成日期，可回溯</td></tr>
+            <tr><td>申报前确认</td><td>提交前把应纳税额、关键调整、异常项发你确认；未回复的按上期口径处理并留痕</td><td>确认消息留在双方沟通记录里</td></tr>
+            <tr><td>回复</td><td>工作日 18:00 前收到的当日回；之后收到的次日上午回。当天答不清的，直接给结论时间</td><td>电话、邮件、微信记录都在，不靠回忆</td></tr>
+            <tr><td>出错更正</td><td>发现差错 2 个工作日内出更正方案；涉及申报的，当月申报期内完成更正</td><td>更正说明书面留档，写清原因与处理</td></tr>
+            <tr><td>人员变动</td><td>更换主办会计，提前 5 个工作日书面通知，交接清单双方签字</td><td>交接单给你一份，名字和日期都在上面</td></tr>
+            <tr><td>终止与交接</td><td>结束合作后 10 个工作日内交付：账套备份、纸质凭证、申报记录清单、账号交接清单</td><td>交接单列明件数与介质，签收即完成</td></tr>
+            <tr><td>政策与口径</td><td>影响你申报或税负的变化，3 个工作日内书面告知</td><td>附文件名称与文号，你可以自己核</td></tr>
+            <tr><td>年度排期</td><td>汇算、工商年报、退税年度节点，提前 30 天启动，给待办清单</td><td>年初给一次全年排期表</td></tr>
+            <tr><td>外勤与取件</td><td>苏州工业园区内上门取件，提前一个工作日约；园区外按次报价，路费实报</td><td>取件签收单，写清件数与日期</td></tr>
+          </tbody>
+        </table>
+        <p class="sla-n"><b>责任划分：</b>因我方原因造成的滞纳金、罚款由我方承担；因资料迟延、信息不实造成的由你方承担。这一条写进委托合同，不只在网页上写着好看。</p>
+        <p class="sla-n">标准以上面的天数与交付物为准；遇法定节假日与税务机关系统调整，顺延并在事前告知。</p>
+      </div>"""
+SLA["en"] = """<div class="sla" id="sla">
+        <div class="sec-head">
+          <div><span class="num">Service standards</span><h2 style="margin-top:10px">A standard is something in writing</h2></div>
+          <p class="note">“Prompt and professional” is not a standard. The eleven items below carry specific working days and specific deliverables, all logged, and every one is checked line by line at the quarterly review.</p>
+        </div>
+        <table class="cal sla-t">
+          <thead><tr><th>Item</th><th>What we commit to</th><th>How you check it</th></tr></thead>
+          <tbody>
+            <tr><td>Document reminder</td><td>The month's checklist and deadline (the 3rd) go out on the 1st; anything missing is named item by item on the 4th</td><td>Checklists and reminders sit in the shared folder</td></tr>
+            <tr><td>Filing</td><td>Nothing waits for the last day: filed by 3 working days before the deadline</td><td>Filing receipts and timestamps come with the monthly pack</td></tr>
+            <tr><td>Reporting</td><td>Monthly pack and the three statements within 3 working days of filing</td><td>Files are dated on generation</td></tr>
+            <tr><td>Pre-filing confirmation</td><td>Tax payable, key adjustments and exceptions are sent for your confirmation; without a reply we follow the prior period and keep the record</td><td>The confirmation stays in the shared thread</td></tr>
+            <tr><td>Response</td><td>Messages received before 18:00 on a working day are answered the same day; later ones the next morning. If it cannot be answered that day, you get a time when it will be</td><td>Phone, email and chat records — not memory</td></tr>
+            <tr><td>Correction</td><td>A correction plan within 2 working days of finding an error; where a filing is involved, corrected within that month's window</td><td>A written correction note stating cause and fix</td></tr>
+            <tr><td>Staff changes</td><td>5 working days' written notice before the preparer changes, with a handover list signed by both sides</td><td>You get a copy of the handover sheet</td></tr>
+            <tr><td>End of engagement</td><td>Within 10 working days: ledger backup, paper vouchers, filing record list, account handover list</td><td>The handover sheet states counts and media, signed on receipt</td></tr>
+            <tr><td>Rules and practice</td><td>Changes affecting your filings or tax burden are notified in writing within 3 working days</td><td>The document title and number are supplied so you can check</td></tr>
+            <tr><td>Annual calendar</td><td>Settlement, annual report and refund year-end start 30 days ahead, with a to-do list</td><td>A full-year calendar is given in January</td></tr>
+            <tr><td>Collection visits</td><td>Pickup inside Suzhou Industrial Park on one working day's notice; outside the park quoted per visit, travel at cost</td><td>A signed pickup slip stating items and date</td></tr>
+          </tbody>
+        </table>
+        <p class="sla-n"><b>Where responsibility sits:</b> late fees and penalties caused by us are ours; those caused by late or inaccurate documents are yours. This sits in the engagement letter, not just on a web page.</p>
+        <p class="sla-n">The days and deliverables above govern. Public holidays and tax system changes shift them, and you are told in advance.</p>
+      </div>"""
+
 BYLINE = {}
 BYLINE["zh"] = '<div class="byline"><span>编写：子午财税团队</span><span>最近更新：2026 年 12 月</span><span>口径：苏州工业园区</span></div>'
 BYLINE["en"] = '<div class="byline"><span>Written by the Meridian tax team</span><span>Last updated December 2026</span><span>Basis: Suzhou Industrial Park practice</span></div>'
@@ -565,12 +627,14 @@ REL["zh"] = """<div class="rel">
         <span class="k">接着看</span>
         <a href="{p}services/"><b>服务清单</b><span>设立到退出，五个阶段各做什么</span></a>
         <a href="{p}#pricing"><b>费用怎么算</b><span>三档常见情形，先对一遍你的数</span></a>
+        <a href="{p}services/#sla"><b>服务标准</b><span>十一条带天数的承诺，附核对方式</span></a>
         <a href="{p}about/"><b>执业与边界</b><span>谁做账、谁复核、我们不接什么</span></a>
       </div>"""
 REL["en"] = """<div class="rel">
         <span class="k">Next</span>
         <a href="{p}en/services/"><b>Service list</b><span>Formation to exit, five stages</span></a>
         <a href="{p}en/#pricing"><b>How the fee is built</b><span>Three common cases to check against</span></a>
+        <a href="{p}en/services/#sla"><b>Service standards</b><span>Eleven dated commitments, with how to check each</span></a>
         <a href="{p}en/about/"><b>Practice and limits</b><span>Who prepares, who reviews, what we decline</span></a>
       </div>"""
 
@@ -623,6 +687,7 @@ def main():
                 body = body[:i] + body[i:j].replace(' class="on"', "") + body[j:]
             body = (body.replace("<!--CAL-->", CAL[lang]).replace("<!--PREP-->", PREP[lang])
                         .replace("<!--FEEEX-->", FEEEX[lang])
+                        .replace("<!--SLA-->", SLA[lang])
                         .replace("<!--BYLINE-->", BYLINE[lang])
                         .replace("<!--REL-->", REL[lang].replace("{p}", prefix)))
 
