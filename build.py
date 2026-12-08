@@ -289,6 +289,150 @@ def head_for(page, lang, prefix):
     )
 
 
+EXTRA_CSS = """
+/* ---- multipage ---- */
+a.lang{text-decoration:none;display:inline-flex}
+.navlinks a.on::after{right:0}
+.faq-a{overflow:hidden}
+@media(max-width:420px){.nav-in{gap:10px}.nav-right{gap:12px}.lang{font-size:12px;padding:6px 9px}.brand-txt b{font-size:15px}}
+
+/* ---- 面包屑 ---- */
+.crumb{background:var(--bone);border-bottom:1px solid var(--line-2)}
+.crumb .wrap{display:flex;align-items:center;gap:8px;padding:13px 28px;font-size:12px;color:var(--grey-2);letter-spacing:.02em}
+.crumb a{color:var(--grey-2)}
+.crumb a:hover{color:var(--red)}
+.crumb i{font-style:normal;opacity:.5}
+.crumb b{font-weight:400;color:var(--ink-2)}
+
+/* ---- 申报日历 ---- */
+.cal-sec{margin-top:70px;padding-top:44px;border-top:1px solid var(--line)}
+.cal{width:100%;border-collapse:collapse;margin-top:6px;font-size:13.5px;table-layout:fixed}
+.cal th:nth-child(1),.cal td:nth-child(1){width:30%}
+.cal th:nth-child(2),.cal td:nth-child(2){width:22%}
+.cal th:nth-child(3),.cal td:nth-child(3){width:48%}
+.cal th{text-align:left;font-family:var(--serif);font-size:12px;letter-spacing:.1em;color:var(--ink);font-weight:600;padding:0 16px 11px 0;border-bottom:1px solid var(--line)}
+.cal td{padding:15px 16px 15px 0;border-bottom:1px solid var(--line-2);color:var(--ink-2);line-height:1.75;vertical-align:top}
+.cal td:first-child{color:var(--ink)}
+.cal td:nth-child(2){color:var(--red);font-family:var(--en-sans);font-size:13px}
+.cal td:nth-child(3){font-size:12.5px;color:var(--grey)}
+@media(max-width:760px){
+  .cal thead{display:none}
+  .cal,.cal tbody,.cal tr,.cal td{display:block;width:100%}
+  .cal tr{border-bottom:1px solid var(--line);padding:14px 0}
+  .cal td{border:none;padding:0 0 4px}
+  .cal td:nth-child(2){white-space:normal;margin:2px 0 6px}
+}
+
+/* ---- 初次接洽准备 ---- */
+.prep{margin-top:26px;border-top:1px solid var(--line);padding-top:20px}
+.prep .k{display:block;font-family:var(--serif);font-size:13px;letter-spacing:.06em;color:var(--ink)}
+.prep ol{list-style:none;margin:12px 0 0;padding:0}
+.prep li{display:flex;gap:12px;padding:10px 0;border-bottom:1px dotted var(--line);font-size:13px;line-height:1.7}
+.prep li b{flex:none;width:112px;font-weight:400;color:var(--ink)}
+.prep li span{color:var(--grey)}
+.prep .hint{margin-top:12px;font-size:12px;color:var(--grey-2);line-height:1.8}
+@media(max-width:560px){.prep li{flex-direction:column;gap:3px}.prep li b{width:auto}}
+
+/* ---- 移动端固定联系条 ---- */
+.mbar{display:none}
+@media(max-width:960px){
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;gap:10px;
+        background:rgba(255,253,248,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);
+        padding:9px 14px calc(9px + env(safe-area-inset-bottom))}
+  .mbar a{flex:1;text-align:center;padding:11px 0;font-size:13.5px;color:var(--ink);border:1px solid var(--line)}
+  .mbar a.p{background:var(--ink);border-color:var(--ink);color:#fff}
+  body{padding-bottom:66px}
+}
+
+/* ---- 可访问性与打印 ---- */
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.nav,.mbar,.crumb,.sv-band,.cta-row,.mega{display:none!important}body{background:#fff;padding:0}section{padding:18px 0!important;break-inside:avoid}}
+"""
+
+CRUMB_NAME = {"services": ("服务清单", "Services"), "legal": ("法律与知识产权", "Legal & IP"),
+              "guides": ("办事指南", "Guides"), "about": ("关于", "About"),
+              "privacy": ("隐私与条款", "Privacy & Terms")}
+
+CAL = {}
+CAL["zh"] = """<div class="cal-sec">
+        <div class="sec-head">
+          <div><span class="num">申报日历</span><h2 style="margin-top:10px">一年里哪些日子不能错过</h2></div>
+          <p class="note">按苏州工业园区常见口径整理，遇法定节假日顺延；以电子税务局与社保经办机构的当期公告为准。</p>
+        </div>
+        <table class="cal">
+          <thead><tr><th>事项</th><th>期限</th><th>容易踩的坑</th></tr></thead>
+          <tbody>
+            <tr><td>增值税及附加税费（一般纳税人）</td><td>次月 15 日内</td><td>进项发票晚到当月抵不掉，别攒到年底一起勾选</td></tr>
+            <tr><td>增值税（小规模纳税人）</td><td>季度终了 15 日内</td><td>按月还是按季以税种核定为准，中途也会变</td></tr>
+            <tr><td>企业所得税季度预缴</td><td>季度终了 15 日内</td><td>和增值税同一批报，只报增值税会漏掉这一项</td></tr>
+            <tr><td>工资个税代扣代缴</td><td>次月 15 日内</td><td>新员工当月没进名单，次月补报要写说明</td></tr>
+            <tr><td>社保、公积金增减员</td><td>次月申报期内</td><td>跨月补缴要走线下；断缴影响落户、购房资格</td></tr>
+            <tr><td>企业所得税汇算清缴</td><td>次年 5 月 31 日前</td><td>有亏损弥补、研发加计的，提前一个月备料</td></tr>
+            <tr><td>工商年报</td><td>每年 6 月 30 日前</td><td>逾期进经营异常名录，移出还要走一遍流程</td></tr>
+            <tr><td>出口退税申报</td><td>无月度硬截止</td><td>单证齐套的当月报掉；跨年单证在次年 4 月申报期前处理完</td></tr>
+          </tbody>
+        </table>
+      </div>"""
+CAL["en"] = """<div class="cal-sec">
+        <div class="sec-head">
+          <div><span class="num">Filing calendar</span><h2 style="margin-top:10px">The dates that cannot slip</h2></div>
+          <p class="note">Based on common practice in Suzhou Industrial Park. Deadlines move to the next working day after public holidays; the e-tax bureau notice for the period governs.</p>
+        </div>
+        <table class="cal">
+          <thead><tr><th>Item</th><th>Deadline</th><th>Where it goes wrong</th></tr></thead>
+          <tbody>
+            <tr><td>VAT and surcharges (general taxpayer)</td><td>By the 15th of the next month</td><td>Input invoices that arrive late cannot be credited that month; do not leave them all to December</td></tr>
+            <tr><td>VAT (small-scale taxpayer)</td><td>By the 15th after quarter end</td><td>Monthly or quarterly follows your tax registration and can change mid-year</td></tr>
+            <tr><td>Corporate income tax prepayment</td><td>By the 15th after quarter end</td><td>Filed with VAT; filing VAT alone does not cover it</td></tr>
+            <tr><td>Payroll individual income tax</td><td>By the 15th of the next month</td><td>A new hire missing from the roster needs a written explanation when filed late</td></tr>
+            <tr><td>Social insurance and housing fund changes</td><td>Within the next month's window</td><td>Back payments across months go offline; a break affects settlement and purchase eligibility</td></tr>
+            <tr><td>Annual corporate income tax settlement</td><td>By 31 May of the next year</td><td>Loss carry-forward and R&amp;D super-deduction need the file a month early</td></tr>
+            <tr><td>Annual business registration report</td><td>By 30 June each year</td><td>Miss it and you enter the abnormal operations list; removal takes a procedure</td></tr>
+            <tr><td>Export tax refund filing</td><td>No fixed monthly deadline</td><td>File in the month the documents are complete; clear cross-year files before the April window</td></tr>
+          </tbody>
+        </table>
+      </div>"""
+
+PREP = {}
+PREP["zh"] = """<div class="prep">
+          <span class="k">第一次接触，带这三样</span>
+          <ol>
+            <li><b>营业执照</b><span>拍照就行，不用带原件。</span></li>
+            <li><b>最近三个月申报表</b><span>或者账套备份，能看出做什么行业、票怎么开。</span></li>
+            <li><b>最近一次对公流水</b><span>看收付节奏，比听描述准。</span></li>
+          </ol>
+          <p class="hint">手上没有也不要紧，先说清情况，我们判断要不要往下走。</p>
+        </div>"""
+PREP["en"] = """<div class="prep">
+          <span class="k">For a first conversation, bring three things</span>
+          <ol>
+            <li><b>Business licence</b><span>A photo is enough; no original needed.</span></li>
+            <li><b>Last three months of filings</b><span>Or a bookkeeping backup, which shows the trade and how invoices are issued.</span></li>
+            <li><b>Latest company bank statement</b><span>The payment rhythm tells us more than a description does.</span></li>
+          </ol>
+          <p class="hint">If you do not have them yet, tell us the situation first and we will say whether it is worth going further.</p>
+        </div>"""
+
+
+def crumb(page, lang, prefix):
+    if page == "home":
+        return ""
+    nm = CRUMB_NAME[page][0 if lang == "zh" else 1]
+    home = "首页" if lang == "zh" else "Home"
+    return ('<nav class="crumb" aria-label="breadcrumb"><div class="wrap">'
+            '<a href="%s">%s</a><i>/</i><b>%s</b></div></nav>\n'
+            % (url_for("home", lang, prefix), home, nm))
+
+
+def mbar(lang):
+    if lang == "zh":
+        return ('<div class="mbar"><a class="p" href="tel:+8617625018006">打电话</a>'
+                '<a href="mailto:service@ziwugroup.com">发邮件</a></div>\n')
+    return ('<div class="mbar"><a class="p" href="tel:+8617625018006">Call</a>'
+            '<a href="mailto:service@ziwugroup.com">Email</a></div>\n')
+
+
 def main():
     global DATA
     if not os.path.exists(SINGLE):
@@ -296,14 +440,7 @@ def main():
     DATA = {lang: parts(dump(lang)) for lang in LANGS}
     ids_by_page = {lang: {p: ids_of(DATA[lang][2][p]) for p in PAGES} for lang in LANGS}
 
-    css = slice_between(open(SINGLE, encoding="utf-8").read(), "<style>", "</style>")[7:]
-    css += """
-/* ---- multipage ---- */
-a.lang{text-decoration:none;display:inline-flex}
-.navlinks a.on::after{right:0}
-.faq-a{overflow:hidden}
-@media(max-width:420px){.nav-in{gap:10px}.nav-right{gap:12px}.lang{font-size:12px;padding:6px 9px}.brand-txt b{font-size:15px}}
-"""
+    css = slice_between(open(SINGLE, encoding="utf-8").read(), "<style>", "</style>")[7:] + EXTRA_CSS
     os.makedirs(os.path.join(HERE, "assets"), exist_ok=True)
     open(os.path.join(HERE, "assets", "site.css"), "w", encoding="utf-8").write(css)
     open(os.path.join(HERE, "assets", "site.js"), "w", encoding="utf-8").write(JS)
@@ -325,20 +462,20 @@ a.lang{text-decoration:none;display:inline-flex}
                 i = body.find('class="sv-index"')
                 j = body.find("</aside>", i)
                 body = body[:i] + body[i:j].replace(' class="on"', "") + body[j:]
+            body = body.replace("<!--CAL-->", CAL[lang]).replace("<!--PREP-->", PREP[lang])
 
             doc = (
                 '<!DOCTYPE html>\n<html lang="%s">\n<head>\n%s</head>\n<body class="pg-%s">\n'
-                "%s\n<main id=\"top\">\n%s\n</main>\n%s\n"
+                "%s\n%s<main id=\"top\">\n%s\n</main>\n%s\n%s"
                 '<script src="%sassets/site.js" defer></script>\n</body>\n</html>\n'
             ) % ("zh-CN" if lang == "zh" else "en", head_for(page, lang, prefix), page,
-                 header, body, footer, prefix)
+                 header, crumb(page, lang, prefix), body, footer, mbar(lang), prefix)
 
             out_dir = os.path.join(HERE, page_dir(page, lang).rstrip("/") or ".")
             os.makedirs(out_dir, exist_ok=True)
             open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8").write(doc)
             written += 1
 
-    # sitemap
     urls = []
     for page in PAGES:
         for lang in LANGS:
