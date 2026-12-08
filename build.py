@@ -290,6 +290,38 @@ def head_for(page, lang, prefix):
 
 
 EXTRA_CSS = """
+/* ---- 费用示例 ---- */
+.feex{margin-top:64px;padding-top:40px;border-top:1px solid var(--line)}
+.feex-t td:nth-child(1){width:30%}.feex-t td:nth-child(2){width:30%}.feex-t td:nth-child(3){width:40%;font-size:12.5px;color:var(--grey-2)}
+.feex-t td:nth-child(3) b{display:block;font-family:var(--en);font-size:17px;color:var(--ink);margin-bottom:5px;letter-spacing:.02em}
+.feex-n{margin-top:14px;font-size:11.5px;color:var(--grey);line-height:1.9}
+
+/* ---- 费用示例（深色区块内） ---- */
+.price .feex{border-top-color:rgba(237,231,218,.18)}
+.price .feex .num{color:#E5B3AF}
+.price .feex .cal th{color:#F7F4ED;border-bottom-color:rgba(237,231,218,.25);font-weight:400}
+.price .feex .cal td{color:rgba(247,244,237,.72);border-bottom-color:rgba(237,231,218,.1)}
+.price .feex .cal td:first-child{color:#F7F4ED;font-family:var(--serif);font-size:13.5px;letter-spacing:.03em}
+.price .feex .cal td:nth-child(2){color:rgba(247,244,237,.78);font-family:inherit;font-size:13px}
+.price .feex .cal td:nth-child(3){color:rgba(247,244,237,.55)}
+.price .feex .feex-t td:nth-child(3) b{color:#F7F4ED;font-size:18px}
+.price .feex .feex-n{color:rgba(247,244,237,.42)}
+@media(max-width:760px){.price .feex .cal tr{border-bottom-color:rgba(237,231,218,.12)}
+  .feex-t td:nth-child(1),.feex-t td:nth-child(2),.feex-t td:nth-child(3){width:100%}
+  .feex-t td:nth-child(3) b{font-size:17px;margin:6px 0 4px}
+  .rel a{padding:13px 0}
+  .byline{gap:4px 14px;font-size:11px}}
+
+/* ---- 署名 / 接着看 ---- */
+.byline{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:20px;font-size:11.5px;color:var(--grey);letter-spacing:.04em}
+.byline span{position:relative}
+.rel{margin:56px 0 18px;padding-top:30px;border-top:1px solid var(--line);display:grid;gap:0}
+.rel .k{display:block;font-family:var(--serif);font-size:13px;letter-spacing:.06em;color:var(--ink);margin-bottom:6px}
+.rel a{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding:15px 0;border-bottom:1px solid var(--line-2);text-decoration:none}
+.rel a b{font-family:var(--serif);font-weight:400;font-size:15px;color:var(--ink);letter-spacing:.04em}
+.rel a span{font-size:12.5px;color:var(--grey)}
+.rel a:hover b{color:var(--red)}
+
 /* ---- multipage ---- */
 a.lang{text-decoration:none;display:inline-flex}
 .navlinks a.on::after{right:0}
@@ -415,6 +447,56 @@ PREP["en"] = """<div class="prep">
         </div>"""
 
 
+FEEEX = {}
+FEEEX["zh"] = """<div class="feex">
+        <div class="sec-head">
+          <div><span class="num">费用怎么算</span><h2 style="margin-top:10px">三档常见情形，先自己对一遍</h2></div>
+          <p class="note">月费由四件事决定：纳税人身份、票据量、主体数量、有没有出口。下面是最常见的三种组合，对不上，打电话把你的数说一下，我们按你的数算。</p>
+        </div>
+        <table class="cal feex-t">
+          <thead><tr><th>情形</th><th>你的数</th><th>月费落位 / 另外要算的</th></tr></thead>
+          <tbody>
+            <tr><td>贸易公司 · 小规模纳税人</td><td>月开票 40 张左右，无进出口</td><td><b>¥300–500</b><br>年报 ¥300–600；小规模一般不另收汇算</td></tr>
+            <tr><td>制造企业 · 一般纳税人</td><td>月票据约 120 张，两条产品线</td><td><b>¥800–1,500</b><br>汇算 ¥1,000–3,000；有研发另计 ¥2,000–6,000</td></tr>
+            <tr><td>外贸出口 · 一般纳税人</td><td>年出口 800 万，每月单证约 25 套</td><td><b>¥1,500–2,500</b><br>退税申报 ¥300–800/票，或按退税额 0.8–1.5%</td></tr>
+          </tbody>
+        </table>
+        <p class="feex-n">以上为不含税报价区间，实际按体检结果定。开票超份数、补账、外勤另计，明细见下表。</p>
+      </div>"""
+FEEEX["en"] = """<div class="feex">
+        <div class="sec-head">
+          <div><span class="num">How the fee is built</span><h2 style="margin-top:10px">Three common cases, check your own numbers</h2></div>
+          <p class="note">Four things set the monthly fee: taxpayer status, document volume, number of entities and whether you export. Below are the three most common combinations. If yours does not match, call with your figures and we will quote against them.</p>
+        </div>
+        <table class="cal feex-t">
+          <thead><tr><th>Situation</th><th>Your numbers</th><th>Where the monthly fee lands / extras</th></tr></thead>
+          <tbody>
+            <tr><td>Trading company · small-scale taxpayer</td><td>About 40 invoices a month, no imports or exports</td><td><b>¥300–500</b><br>Annual report ¥300–600; no separate settlement fee at this scale</td></tr>
+            <tr><td>Manufacturer · general taxpayer</td><td>About 120 documents a month, two product lines</td><td><b>¥800–1,500</b><br>Settlement ¥1,000–3,000; R&amp;D claim ¥2,000–6,000 if applicable</td></tr>
+            <tr><td>Exporter · general taxpayer</td><td>¥8m exports a year, about 25 document sets a month</td><td><b>¥1,500–2,500</b><br>Refund filing ¥300–800 per set, or 0.8–1.5% of the refund</td></tr>
+          </tbody>
+        </table>
+        <p class="feex-n">Ranges exclude tax and are set after the diagnostic. Excess invoicing, backlog work and site visits are charged separately, as listed below.</p>
+      </div>"""
+
+BYLINE = {}
+BYLINE["zh"] = '<div class="byline"><span>编写：子午财税团队</span><span>最近更新：2026 年 12 月</span><span>口径：苏州工业园区</span></div>'
+BYLINE["en"] = '<div class="byline"><span>Written by the Meridian tax team</span><span>Last updated December 2026</span><span>Basis: Suzhou Industrial Park practice</span></div>'
+
+REL = {}
+REL["zh"] = """<div class="rel">
+        <span class="k">接着看</span>
+        <a href="{p}services/"><b>服务清单</b><span>设立到退出，五个阶段各做什么</span></a>
+        <a href="{p}#pricing"><b>费用怎么算</b><span>三档常见情形，先对一遍你的数</span></a>
+        <a href="{p}about/"><b>执业与边界</b><span>谁做账、谁复核、我们不接什么</span></a>
+      </div>"""
+REL["en"] = """<div class="rel">
+        <span class="k">Next</span>
+        <a href="{p}en/services/"><b>Service list</b><span>Formation to exit, five stages</span></a>
+        <a href="{p}en/#pricing"><b>How the fee is built</b><span>Three common cases to check against</span></a>
+        <a href="{p}en/about/"><b>Practice and limits</b><span>Who prepares, who reviews, what we decline</span></a>
+      </div>"""
+
 def crumb(page, lang, prefix):
     if page == "home":
         return ""
@@ -462,7 +544,10 @@ def main():
                 i = body.find('class="sv-index"')
                 j = body.find("</aside>", i)
                 body = body[:i] + body[i:j].replace(' class="on"', "") + body[j:]
-            body = body.replace("<!--CAL-->", CAL[lang]).replace("<!--PREP-->", PREP[lang])
+            body = (body.replace("<!--CAL-->", CAL[lang]).replace("<!--PREP-->", PREP[lang])
+                        .replace("<!--FEEEX-->", FEEEX[lang])
+                        .replace("<!--BYLINE-->", BYLINE[lang])
+                        .replace("<!--REL-->", REL[lang].replace("{p}", prefix)))
 
             doc = (
                 '<!DOCTYPE html>\n<html lang="%s">\n<head>\n%s</head>\n<body class="pg-%s">\n'
