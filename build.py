@@ -342,6 +342,8 @@ EXTRA_CSS = """
 @media(max-width:1080px){.dxi{grid-template-columns:150px minmax(0,1fr) 110px}.dxi-c{grid-column:1/-1;padding-left:0;border-left:0;padding-top:2px}.dxi-c:before{content:"↳ ";color:var(--grey-2)}}
 @media(max-width:640px){.dxi{grid-template-columns:1fr;gap:6px;padding:16px 0}.dxi-h{font-size:15px}.dxi-t{font-size:11px;color:var(--red)}}
 
+.docs-n{margin-top:26px;padding:16px 18px;background:var(--bone);border-left:2px solid var(--red);font-size:12px;line-height:2;color:var(--ink-2)}
+.docs-n b{display:block;font-family:var(--serif);font-size:13px;color:var(--ink);margin-bottom:6px;letter-spacing:.04em}
 /* ---- 联系表单 ---- */
 .ct-note{margin-top:22px;max-width:380px;font-size:12.5px;line-height:1.95;color:var(--grey);border-left:2px solid var(--line);padding-left:14px}
 
@@ -777,9 +779,16 @@ def doc_section(lang):
             out.append('    <div class="dxi"><div class="dxi-h">%s</div><div class="dxi-b">%s</div>'
                        '<div class="dxi-t">%s</div><div class="dxi-c">%s</div></div>' % (h, b, t, c))
         out.append('  </div>')
+    out.append('  <p class="docs-n"><b>%s</b>%s</p>' % (
+        "原件寄还后怎么存" if lang == "zh" else "Keeping the originals",
+        DOCS_NOTE[lang]))
     out.append('</div>')
     return "\n".join(out)
 
+DOCS_NOTE = {
+ "zh": "原件寄还后请妥善保存：装订册按年度、月份顺序放进干燥的档案柜，避免拆册、散页、受潮。我们同步留有扫描件，查账、审计、税务核查时可随时调取；但扫描件只能作为参考，不能替代原件——原件遗失会影响税前扣除与稽查举证的责任认定。需要复印或调取，说一声即可，不另外收费。",
+ "en": "Once the originals are back with you, keep them properly: bound volumes in year and month order, in a dry cabinet, not unbound or split. We keep a scanned copy and can pull it for bookkeeping queries, audits or tax checks at any time; scans are for reference only and do not replace originals — losing originals affects the burden of proof for deductions and audits. Ask us for copies at any time; no charge.",
+}
 DOCS = {k: doc_section(k) for k in ("zh", "en")}
 
 FORM = {}
