@@ -609,7 +609,7 @@ SLA["zh"] = """<div class="sla" id="sla">
           <tbody>
             <tr><td>交件提醒</td><td>每月 1 日发当月清单与截止日（3 日）；4 日还没到的，逐项点名</td><td>清单与提醒记录在共享目录里，随时可查</td></tr>
             <tr><td>申报</td><td>申报期内不压最后一天：截止前 3 个工作日完成提交</td><td>申报回执与提交时间，随月度报表一起给</td></tr>
-            <tr><td>出表</td><td>申报完成后 3 个工作日内出月报与三张报表</td><td>报表文件名带生成日期，可回溯</td></tr>
+            <tr><td>出表</td><td>资料齐备后 3 个工作日内出月报与三张报表。资料交得早，表就出得早；交得晚则顺延，但不会晚于当月申报截止日</td><td>出表日在你交齐资料后 3 个工作日内，与申报截止日对得起来</td></tr>
             <tr><td>申报前确认</td><td>提交前把应纳税额、关键调整、异常项发你确认；未回复的按上期口径处理并留痕</td><td>确认消息留在双方沟通记录里</td></tr>
             <tr><td>回复</td><td>工作日 18:00 前收到的当日回；之后收到的次日上午回。当天答不清的，直接给结论时间</td><td>电话、邮件、微信记录都在，不靠回忆</td></tr>
             <tr><td>出错更正</td><td>发现差错 2 个工作日内出更正方案；涉及申报的，当月申报期内完成更正</td><td>更正说明书面留档，写清原因与处理</td></tr>
@@ -633,7 +633,7 @@ SLA["en"] = """<div class="sla" id="sla">
           <tbody>
             <tr><td>Document reminder</td><td>The month's checklist and deadline (the 3rd) go out on the 1st; anything missing is named item by item on the 4th</td><td>Checklists and reminders sit in the shared folder</td></tr>
             <tr><td>Filing</td><td>Nothing waits for the last day: filed by 3 working days before the deadline</td><td>Filing receipts and timestamps come with the monthly pack</td></tr>
-            <tr><td>Reporting</td><td>Monthly pack and the three statements within 3 working days of filing</td><td>Files are dated on generation</td></tr>
+            <tr><td>Reporting</td><td>The monthly pack and the three statements within 3 working days of receiving complete documents. Send documents early and the pack comes early; send them late and it moves, but never past that month's filing deadline</td><td>The delivery date falls within 3 working days of the day your documents were complete, and always before the deadline</td></tr>
             <tr><td>Pre-filing confirmation</td><td>Tax payable, key adjustments and exceptions are sent for your confirmation; without a reply we follow the prior period and keep the record</td><td>The confirmation stays in the shared thread</td></tr>
             <tr><td>Response</td><td>Messages received before 18:00 on a working day are answered the same day; later ones the next morning. If it cannot be answered that day, you get a time when it will be</td><td>Phone, email and chat records — not memory</td></tr>
             <tr><td>Correction</td><td>A correction plan within 2 working days of finding an error; where a filing is involved, corrected within that month's window</td><td>A written correction note stating cause and fix</td></tr>
@@ -662,7 +662,7 @@ DOCS_DATA = {
     ("收口件", "《开户与登记完成清单》一页：账号、税号、税种、申报期、密码封存袋", "全部办结当日", "对着这张纸逐项打勾，双方签字"),
   ]),
   ("B · 每个月", [
-    ("月度报表", "资产负债表、利润表（含上月与去年同期）", "次月 10 日前", "与银行流水、开票数据对一遍，差异有说明"),
+    ("月度报表", "资产负债表、利润表（含上月与去年同期）", "资料齐备后 3 个工作日内，不晚于当月申报截止日", "与银行流水、开票数据对一遍，差异有说明"),
     ("申报与完税", "纳税申报表、完税凭证或零申报回执", "申报当日", "回执上的申报日期与税款所属期要能对上"),
     ("银行调节", "银行存款余额调节表", "与报表同批", "未达账项逐笔列示，超过 3 笔要说明原因"),
     ("单据回销", "原始单据回销清单：收了多少张、退回多少张、还缺哪张", "交件后 3 个工作日", "缺件清单直接当待办，不用你回忆"),
@@ -677,6 +677,7 @@ DOCS_DATA = {
     ("备查资料", "备查资料清单与归集表（研发加计、资产损失、优惠事项）", "随汇算交付", "每个优惠或调整项对应一份留存材料"),
     ("工商年报", "年报回执或公示截图", "6 月 30 日前", "公示系统里能查到当期年报"),
     ("社保年检", "社保与公积金年度申报回执、残保金申报（如适用）", "按当地时限", "人数、工资总额与账面一致"),
+    ("纸质档案", "凭证、账册、报表装订成册，加一份档案目录", "每年集中寄送一次（随年度资料一并寄出）", "寄出前给件数清单与快递单号，签收后目录留一份"),
   ]),
   ("E · 出口业务（有就交）", [
     ("退税申报", "出口退税申报汇总表、进货与出口明细表", "每批次申报后", "退税额与申报表合计一致"),
@@ -717,7 +718,7 @@ DOCS_DATA = {
     ("Closing sheet", "One-page set-up checklist: account numbers, tax ID, tax types, filing periods, sealed password envelope", "On the day everything is done", "Tick every line with us and both sides sign"),
   ]),
   ("B · EVERY MONTH", [
-    ("Monthly statements", "Balance sheet and income statement, with prior month and same month last year", "By the 10th of the following month", "Tie to bank statements and invoicing data; differences explained"),
+    ("Monthly statements", "Balance sheet and income statement, with prior month and same month last year", "Within 3 working days of complete documents; never past the filing deadline", "Tie to bank statements and invoicing data; differences explained"),
     ("Filings and payment", "Tax returns, payment receipts or nil-filing receipts", "On the filing day", "Filing date and tax period on the receipt must match"),
     ("Bank reconciliation", "Bank reconciliation statement", "Same batch as statements", "Unreconciled items listed one by one; over three needs a reason"),
     ("Document return sheet", "Count of documents received, returned and still missing", "3 working days after hand-over", "The missing list is your to-do, no memory needed"),
@@ -732,6 +733,7 @@ DOCS_DATA = {
     ("Supporting file", "Retention list for R&D super-deduction, asset losses and incentives", "Delivered with the settlement", "Each incentive or adjustment has its own document"),
     ("Annual report", "Annual filing receipt or publication screenshot", "By 30 June", "The current year is visible on the public register"),
     ("Social insurance review", "Annual social insurance and housing fund filings, disability fund return where applicable", "Per local deadlines", "Headcount and payroll total match the books"),
+    ("Paper archive", "Bound vouchers, ledgers and statements, with an archive index", "Once a year, shipped with the annual pack", "Count list and courier number before dispatch; keep the index after receipt"),
   ]),
   ("E · EXPORT WORK (WHERE APPLICABLE)", [
     ("Refund filing", "Refund summary schedule, purchase and export detail schedules", "After each batch", "Refund total equals the sum of the schedules"),
