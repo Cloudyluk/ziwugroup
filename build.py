@@ -694,7 +694,7 @@ DOCS_DATA = {
     ("注销", "注销登记核准通知书", "核准后", "公示期起止日与核准日能对上"),
     ("账户销户", "银行销户回执、社保与公积金销户回执", "执照注销后", "账户余额清零、无欠费"),
     ("印章缴销", "印章缴销回执", "与销户同批", "五枚章逐一核对，缺一枚写明原因"),
-    ("账套移交", "账套备份、凭证与报表移交清单（保存 10 年）", "最后一次交接", "按年度、按册数点清并签字"),
+    ("账套移交", "账套备份、凭证与报表移交清单（凭证与账簿 30 年，年报永久，申报表 10 年）", "最后一次交接", "按年度、按册数点清并签字"),
   ]),
   ("H · 专项（按需）", [
     ("汇算专项", "纳税调整明细、研发加计归集表与备查资料", "交付时", "加计金额与研发辅助账一致"),
@@ -749,7 +749,7 @@ DOCS_DATA = {
     ("Deregistration", "Deregistration approval notice", "After approval", "Public notice dates line up with the approval date"),
     ("Account closure", "Bank closure receipt, social insurance and housing fund closure receipts", "After the licence is cancelled", "Zero balances, no arrears"),
     ("Seal surrender", "Seal surrender receipt", "Same batch", "All five seals checked; any missing one explained in writing"),
-    ("Records hand-over", "Accounting file backup, voucher and report hand-over list (kept 10 years)", "Final hand-over", "Counted by year and by volume, signed"),
+    ("Records hand-over", "Accounting file backup, voucher and report hand-over list (vouchers and ledgers 30 years, annual reports permanent, returns 10 years)", "Final hand-over", "Counted by year and by volume, signed"),
   ]),
   ("H · PROJECT WORK (AS NEEDED)", [
     ("Annual settlement project", "Adjustment schedule, R&D super-deduction schedule and supporting file", "On delivery", "Deduction agrees with the R&D auxiliary ledger"),
