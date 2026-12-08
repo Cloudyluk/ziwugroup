@@ -677,7 +677,7 @@ DOCS_DATA = {
     ("备查资料", "备查资料清单与归集表（研发加计、资产损失、优惠事项）", "随汇算交付", "每个优惠或调整项对应一份留存材料"),
     ("工商年报", "年报回执或公示截图", "6 月 30 日前", "公示系统里能查到当期年报"),
     ("社保年检", "社保与公积金年度申报回执、残保金申报（如适用）", "按当地时限", "人数、工资总额与账面一致"),
-    ("纸质档案", "凭证、账册、报表装订成册，加一份档案目录", "每年集中寄送一次（随年度资料一并寄出）", "寄出前给件数清单与快递单号，签收后目录留一份"),
+    ("纸质档案（含原始凭证）", "原始凭证（发票、银行回单、合同与单据）按月装订成册，附记账凭证、账册、报表与档案目录；电子档同步留一份", "原始凭证由我方按月保管，每年集中寄还一次（随年度资料一并寄出）", "寄出前给件数清单与快递单号；签收时按册点件，目录留一份"),
   ]),
   ("E · 出口业务（有就交）", [
     ("退税申报", "出口退税申报汇总表、进货与出口明细表", "每批次申报后", "退税额与申报表合计一致"),
@@ -733,7 +733,7 @@ DOCS_DATA = {
     ("Supporting file", "Retention list for R&D super-deduction, asset losses and incentives", "Delivered with the settlement", "Each incentive or adjustment has its own document"),
     ("Annual report", "Annual filing receipt or publication screenshot", "By 30 June", "The current year is visible on the public register"),
     ("Social insurance review", "Annual social insurance and housing fund filings, disability fund return where applicable", "Per local deadlines", "Headcount and payroll total match the books"),
-    ("Paper archive", "Bound vouchers, ledgers and statements, with an archive index", "Once a year, shipped with the annual pack", "Count list and courier number before dispatch; keep the index after receipt"),
+    ("Paper archive (with source documents)", "Source documents (invoices, bank advices, contracts) bound by month, plus accounting vouchers, ledgers, statements and an archive index; a digital copy is kept alongside", "We hold the source documents month by month and return them once a year with the annual pack", "Count list and courier number before dispatch; count by volume on receipt and keep the index"),
   ]),
   ("E · EXPORT WORK (WHERE APPLICABLE)", [
     ("Refund filing", "Refund summary schedule, purchase and export detail schedules", "After each batch", "Refund total equals the sum of the schedules"),
