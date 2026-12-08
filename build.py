@@ -305,10 +305,25 @@ EXTRA_CSS = """
 .price .feex .cal td:nth-child(2){color:rgba(247,244,237,.78);font-family:inherit;font-size:13px}
 .price .feex .cal td:nth-child(3){color:rgba(247,244,237,.55)}
 .price .feex .feex-t td:nth-child(3) b{color:#F7F4ED;font-size:18px}
-.price .feex .feex-n{color:rgba(247,244,237,.42)}
+.price .feex .feex-n{color:rgba(247,244,237,.55)}
+.fcalc{margin:28px 0 34px;padding:20px 22px;border:1px solid rgba(237,231,218,.14)}
+.fcalc .k{display:block;font-family:var(--serif);font-size:13px;letter-spacing:.08em;color:#F7F4ED;margin-bottom:14px}
+.fcalc ol{list-style:none;margin:0;padding:0;counter-reset:c;display:grid;gap:11px}
+.fcalc li{display:grid;grid-template-columns:124px 1fr;gap:16px;font-size:12.5px;line-height:1.8;counter-increment:c}
+.fcalc li b{font-weight:400;font-family:var(--serif);font-size:13px;color:#F7F4ED}
+.fcalc li b::before{content:counter(c,decimal-leading-zero) " · ";font-family:var(--en-sans);font-size:10.5px;color:#E5B3AF;letter-spacing:.1em}
+.fcalc li span{color:rgba(247,244,237,.58)}
+.feex-sub{margin-top:56px;padding-top:36px;border-top:1px solid rgba(237,231,218,.1)}
+.feex-sub h3{font-family:var(--serif);font-size:19px;font-weight:400;color:#F7F4ED;letter-spacing:.04em;margin-bottom:8px}
+.feex-sub .note{font-size:12px;color:rgba(247,244,237,.5);line-height:1.9;max-width:720px}
+.feex-t2 td:nth-child(1){width:22%}.feex-t2 td:nth-child(2){width:46%}.feex-t2 td:nth-child(3){width:32%}
+.feex-t2 td:nth-child(2){font-size:12px;line-height:1.9}
 @media(max-width:760px){.price .feex .cal tr{border-bottom-color:rgba(237,231,218,.12)}
   .feex-t td:nth-child(1),.feex-t td:nth-child(2),.feex-t td:nth-child(3){width:100%}
   .feex-t td:nth-child(3) b{font-size:17px;margin:6px 0 4px}
+  .fcalc{padding:16px 16px}
+  .fcalc li{grid-template-columns:1fr;gap:2px}
+  .feex-t2 td:nth-child(1),.feex-t2 td:nth-child(2),.feex-t2 td:nth-child(3){width:100%}
   .rel a{padding:13px 0}
   .byline{gap:4px 14px;font-size:11px}}
 
@@ -450,33 +465,95 @@ PREP["en"] = """<div class="prep">
 FEEEX = {}
 FEEEX["zh"] = """<div class="feex">
         <div class="sec-head">
-          <div><span class="num">费用怎么算</span><h2 style="margin-top:10px">三档常见情形，先自己对一遍</h2></div>
-          <p class="note">月费由四件事决定：纳税人身份、票据量、主体数量、有没有出口。下面是最常见的三种组合，对不上，打电话把你的数说一下，我们按你的数算。</p>
+          <div><span class="num">费用怎么算</span><h2 style="margin-top:10px">六种情形，先自己对一遍</h2></div>
+          <p class="note">月费由四件事决定：纳税人身份、票据量、主体数量、有没有出口。下面按最常见的六种情形列出落位，对不上就把你的数报过来，我们按你的数算。</p>
+        </div>
+        <div class="fcalc">
+          <span class="k">估算顺序</span>
+          <ol>
+            <li><b>定档位</b><span>看纳税人身份与业务类型：小规模、一般纳税人、外贸出口三档</span></li>
+            <li><b>乘主体</b><span>每多一个主体按同档另计；合并报表不另收</span></li>
+            <li><b>加一次性</b><span>汇算、退税申报、变更、注销、知产按下表另算</span></li>
+          </ol>
         </div>
         <table class="cal feex-t">
           <thead><tr><th>情形</th><th>你的数</th><th>月费落位 / 另外要算的</th></tr></thead>
           <tbody>
-            <tr><td>贸易公司 · 小规模纳税人</td><td>月开票 40 张左右，无进出口</td><td><b>¥300–500</b><br>年报 ¥300–600；小规模一般不另收汇算</td></tr>
+            <tr><td>新设公司 · 首年</td><td>刚领执照，暂未开票或月开票 10 张以内</td><td><b>¥300–500</b><br>含建账、税种核定、开票辅导；首年工商年报按 ¥300–600 另计</td></tr>
+            <tr><td>贸易公司 · 小规模纳税人</td><td>月开票 40 张左右，无进出口</td><td><b>¥300–500</b><br>年报 ¥300–600；这一档一般不需要另做汇算</td></tr>
             <tr><td>制造企业 · 一般纳税人</td><td>月票据约 120 张，两条产品线</td><td><b>¥800–1,500</b><br>汇算 ¥1,000–3,000；有研发另计 ¥2,000–6,000</td></tr>
+            <tr><td>两个主体 · 一小规模 + 一一般纳税人</td><td>两家各自开票，需要合并看数</td><td><b>¥1,100–2,000</b><br>按主体分别计费后相加；合并报表、内部往来对账不另收</td></tr>
             <tr><td>外贸出口 · 一般纳税人</td><td>年出口 800 万，每月单证约 25 套</td><td><b>¥1,500–2,500</b><br>退税申报 ¥300–800/票，或按退税额 0.8–1.5%</td></tr>
+            <tr><td>接手 · 历史账有缺口</td><td>换所接手，往年有未补月份</td><td><b>同档月费</b><br>补账按月单列，先出诊断报告再报价；当期申报照常走，不停</td></tr>
           </tbody>
         </table>
-        <p class="feex-n">以上为不含税报价区间，实际按体检结果定。开票超份数、补账、外勤另计，明细见下表。</p>
+        <p class="feex-n">以上为不含税报价区间，实际按体检结果定。开票超份数、税局代开、外勤取票另计，明细见下表。</p>
+
+        <div class="feex-sub">
+          <h3>一次性的几笔，怎么加在一起</h3>
+          <p class="note">一次性项目不在月费里，但也不会临时加价——签合同前就按这三组把总账算给你。</p>
+        </div>
+        <table class="cal feex-t feex-t2">
+          <thead><tr><th>你的打算</th><th>包含哪几项</th><th>合计大致</th></tr></thead>
+          <tbody>
+            <tr><td>年底把账收干净</td><td>汇算清缴 ¥1,000–3,000 ＋ 工商年报 ¥300–600（年费含则免）＋ 有审计需求的审计配合包 ¥2,000–5,000</td><td><b>¥1,300–8,600</b><br>多数企业落在 1,300–3,600</td></tr>
+            <tr><td>准备融资或投标</td><td>贷款材料包 ¥3,000–6,000 ＋ 审计配合包 ¥2,000–5,000 ＋ 需要时的报表梳理（含在包内）</td><td><b>¥5,000–11,000</b><br>按银行或招标方的清单裁剪</td></tr>
+            <tr><td>公司不做了，退干净</td><td>一般注销（含清税、公告）¥3,000–8,000 ＋ 海关注销 ¥1,000–2,500（有进出口权才收）＋ 社保减员与银行销户（含在注销内）</td><td><b>¥3,000–10,500</b><br>简易注销条件符合时为 ¥1,500–3,000</td></tr>
+            <tr><td>换个区或换个股东</td><td>跨区迁移 ¥2,000–4,000 ／ 股权转让 ¥800–2,000 ＋ 变更登记 ¥500–1,500</td><td><b>¥1,300–5,500</b><br>迁移与股权转让同时做的按两项相加</td></tr>
+          </tbody>
+        </table>
+        <p class="feex-n">区间上限对应复杂情形：多税种欠申报、跨区、外资股东、需要登报公告等。报价前给你一页明细，写清做什么、做几次、超出怎么算，有效期 30 天。</p>
+
+        <div class="feex-sub">
+          <h3>单项价目</h3>
+          <p class="note">不打包时怎么收。月费客户按此表执行，不因单次委托另设门槛。</p>
+        </div>
       </div>"""
 FEEEX["en"] = """<div class="feex">
         <div class="sec-head">
-          <div><span class="num">How the fee is built</span><h2 style="margin-top:10px">Three common cases, check your own numbers</h2></div>
-          <p class="note">Four things set the monthly fee: taxpayer status, document volume, number of entities and whether you export. Below are the three most common combinations. If yours does not match, call with your figures and we will quote against them.</p>
+          <div><span class="num">How the fee is built</span><h2 style="margin-top:10px">Six cases, check your own numbers</h2></div>
+          <p class="note">Four things set the monthly fee: taxpayer status, document volume, number of entities and whether you export. Six common cases are below. If yours is not among them, send your figures and we will quote against them.</p>
+        </div>
+        <div class="fcalc">
+          <span class="k">How to estimate</span>
+          <ol>
+            <li><b>Pick the tier</b><span>Small-scale, general taxpayer or exporter</span></li>
+            <li><b>Multiply by entities</b><span>Each additional entity is charged at the same tier; consolidated reporting is included</span></li>
+            <li><b>Add one-offs</b><span>Settlement, refund filings, changes, deregistration and IP are priced separately</span></li>
+          </ol>
         </div>
         <table class="cal feex-t">
           <thead><tr><th>Situation</th><th>Your numbers</th><th>Where the monthly fee lands / extras</th></tr></thead>
           <tbody>
-            <tr><td>Trading company · small-scale taxpayer</td><td>About 40 invoices a month, no imports or exports</td><td><b>¥300–500</b><br>Annual report ¥300–600; no separate settlement fee at this scale</td></tr>
+            <tr><td>Newly incorporated · first year</td><td>Licence just issued, no invoicing yet or under 10 a month</td><td><b>¥300–500</b><br>Includes set-up, tax registration and invoicing coaching; first annual report ¥300–600</td></tr>
+            <tr><td>Trading company · small-scale</td><td>About 40 invoices a month, no imports or exports</td><td><b>¥300–500</b><br>Annual report ¥300–600; no separate settlement fee at this scale</td></tr>
             <tr><td>Manufacturer · general taxpayer</td><td>About 120 documents a month, two product lines</td><td><b>¥800–1,500</b><br>Settlement ¥1,000–3,000; R&amp;D claim ¥2,000–6,000 if applicable</td></tr>
+            <tr><td>Two entities · one small-scale, one general</td><td>Both invoice separately, consolidated view needed</td><td><b>¥1,100–2,000</b><br>Each entity charged at its own tier and added; consolidated statements and intercompany reconciliation included</td></tr>
             <tr><td>Exporter · general taxpayer</td><td>¥8m exports a year, about 25 document sets a month</td><td><b>¥1,500–2,500</b><br>Refund filing ¥300–800 per set, or 0.8–1.5% of the refund</td></tr>
+            <tr><td>Takeover · gaps in the history</td><td>Switching firms, prior months not closed</td><td><b>Same tier</b><br>Backlog priced per month after a diagnostic; current filings continue meanwhile</td></tr>
           </tbody>
         </table>
-        <p class="feex-n">Ranges exclude tax and are set after the diagnostic. Excess invoicing, backlog work and site visits are charged separately, as listed below.</p>
+        <p class="feex-n">Ranges exclude tax and are set after the diagnostic. Excess invoicing, bureau-issued invoices and site visits are charged separately, as listed below.</p>
+
+        <div class="feex-sub">
+          <h3>How the one-off items add up</h3>
+          <p class="note">One-offs sit outside the monthly fee, and they are not added later as a surprise. Before signing, we total them up in one of these three ways.</p>
+        </div>
+        <table class="cal feex-t feex-t2">
+          <thead><tr><th>What you are doing</th><th>What it includes</th><th>Rough total</th></tr></thead>
+          <tbody>
+            <tr><td>Closing the year properly</td><td>Settlement ¥1,000–3,000 + annual report ¥300–600 (waived if in the annual fee) + audit support pack ¥2,000–5,000 if an audit is needed</td><td><b>¥1,300–8,600</b><br>Most companies land at 1,300–3,600</td></tr>
+            <tr><td>Raising finance or tendering</td><td>Loan pack ¥3,000–6,000 + audit support pack ¥2,000–5,000 + statement clean-up, included in the packs</td><td><b>¥5,000–11,000</b><br>Trimmed to the bank or tender checklist</td></tr>
+            <tr><td>Closing the company down</td><td>Ordinary deregistration incl. tax clearance and notice ¥3,000–8,000 + customs closure ¥1,000–2,500 (exporters only) + social insurance and bank closure, included</td><td><b>¥3,000–10,500</b><br>Simplified route where eligible: ¥1,500–3,000</td></tr>
+            <tr><td>Moving district or changing shareholders</td><td>Cross-district move ¥2,000–4,000 / equity transfer ¥800–2,000 + registration change ¥500–1,500</td><td><b>¥1,300–5,500</b><br>Doing both: add the two together</td></tr>
+          </tbody>
+        </table>
+        <p class="feex-n">The top of each range covers complexity: multiple unfiled periods, cross-district moves, foreign shareholders, newspaper notices. A one-page breakdown comes before the quote, stating what is done, how many times, and how overruns are charged. Valid 30 days.</p>
+
+        <div class="feex-sub">
+          <h3>Item prices</h3>
+          <p class="note">How single items are charged when they are not bundled. Monthly-fee clients are billed against this list, with no separate minimum.</p>
+        </div>
       </div>"""
 
 BYLINE = {}
