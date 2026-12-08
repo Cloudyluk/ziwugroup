@@ -456,6 +456,22 @@ footer{padding:44px 0 56px;border-top:1px solid var(--line)}
   .rel a{padding:13px 0}
   .byline{gap:4px 14px;font-size:11px}}
 
+/* ---- 联系表单 ---- */
+.ct-note{margin-top:22px;max-width:380px;font-size:12.5px;line-height:1.95;color:var(--grey);border-left:2px solid var(--line);padding-left:14px}
+
+.cform{margin-top:28px;display:grid;gap:14px}
+.cf-t{font-family:var(--serif);font-size:14px;color:var(--ink);letter-spacing:.04em}
+.cf-l{display:grid;gap:7px;font-size:11.5px;letter-spacing:.12em;color:var(--grey);font-family:var(--en-sans);text-transform:uppercase}
+.cf-l input,.cf-l select,.cf-l textarea{font-family:var(--sans);font-size:13.5px;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:11px 13px;letter-spacing:0;outline:none;width:100%;border-radius:0;-webkit-appearance:none;appearance:none}
+.cf-l select{background-image:linear-gradient(45deg,transparent 50%,var(--grey) 50%),linear-gradient(135deg,var(--grey) 50%,transparent 50%);background-position:calc(100% - 18px) 19px,calc(100% - 13px) 19px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:34px}
+.cf-l textarea{resize:vertical;line-height:1.8}
+.cf-l input:focus,.cf-l select:focus,.cf-l textarea:focus{border-color:var(--red)}
+.cf-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cf-btn{justify-self:start;margin-top:4px;font-family:var(--sans);font-size:13px;letter-spacing:.1em;color:var(--paper);background:var(--ink);border:1px solid var(--ink);padding:13px 24px;cursor:pointer;transition:background .2s}
+.cf-btn:hover{background:var(--red);border-color:var(--red)}
+.cf-n{font-size:11.5px;color:var(--grey);line-height:1.9}
+@media(max-width:560px){.cf-2{grid-template-columns:1fr}}
+
 /* ---- 服务标准 ---- */
 .sla{margin-top:64px;padding-top:40px;border-top:1px solid var(--line)}
 .sla .sla-t th:nth-child(1),.sla .sla-t td:nth-child(1){width:21%}

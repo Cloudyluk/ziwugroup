@@ -363,8 +363,10 @@
           <div class="dl-row"><span class="k">电话</span><span class="v"><a href="tel:+8617625018006">+86 176 2501 8006</a></span></div>
           <div class="dl-row"><span class="k">邮箱</span><span class="v"><a href="mailto:service@ziwugroup.com">service@ziwugroup.com</a></span></div>
           <div class="dl-row"><span class="k">办公地址</span><span class="v">江苏省苏州市工业园区扬富路 11 号 W02 幢 9 楼 901-133 室<br>邮编 215000</span></div>
+          <div class="dl-row"><span class="k">微信</span><span class="v">与电话同号，添加时请注明公司名称</span></div>
           <div class="dl-row"><span class="k">工作时间</span><span class="v">周一至周五 09:00–18:00（北京时间）</span></div>
         </div>
+        <p class="ct-note">打过来不用先准备材料。我们通常先问三件事：现在谁在做账、账做到哪个月、最急的是哪一件。</p>
       </div>
       <div>
         <div class="map-box">
@@ -372,9 +374,21 @@
           <p>苏州工业园区 · 扬富路 11 号<br>W02 幢 9 楼</p>
           <span class="k">来之前打个电话，把凭证带上</span>
         </div>
-        <div class="cta-row" style="margin-top:26px">
-          <a class="btn" href="mailto:service@ziwugroup.com"><span>把你的情况发邮件过来</span><span>→</span></a>
-        </div>
+        <form class="cform" id="cform" autocomplete="off">
+          <span class="cf-t">先说清这几项，我们好判断要不要接</span>
+          <label class="cf-l">公司名称<input name="co" type="text" placeholder="苏州××贸易有限公司" required></label>
+          <div class="cf-2">
+            <label class="cf-l">所属行业<select name="ind"><option>出口贸易</option><option>跨境电商</option><option>生产制造</option><option>进口内销</option><option>服务与技术</option><option>还没确定</option></select></label>
+            <label class="cf-l">纳税人身份<select name="tax"><option>小规模纳税人</option><option>一般纳税人</option><option>尚未做税务登记</option></select></label>
+          </div>
+          <div class="cf-2">
+            <label class="cf-l">每月票量<select name="vol"><option>50 张以内</option><option>50–200 张</option><option>200 张以上</option></select></label>
+            <label class="cf-l">主体数量<select name="ent"><option>1 家</option><option>2 家</option><option>3 家以上</option></select></label>
+          </div>
+          <label class="cf-l">最想先解决的一件事<textarea name="q" rows="3" placeholder="例：换所接手，历史账有半年没补；退税卡在函调；两个主体想合并看数"></textarea></label>
+          <button type="submit" class="cf-btn">生成这封邮件 →</button>
+          <p class="cf-n">点一下会打开你的邮件客户端，正文已按上面填好，你确认后发出即可。不习惯用邮件，直接打上面的电话。</p>
+        </form>
         <div class="prep">
           <span class="k">第一次接触，带这三样</span>
           <ol>

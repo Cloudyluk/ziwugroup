@@ -3,21 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>页面不存在｜子午企业服务</title>
+<title>页面不存在｜子午企业服务 · Page not found</title>
+<meta name="robots" content="noindex">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<main style="max-width:720px;margin:18vh auto;padding:0 28px">
+<main style="max-width:760px;margin:16vh auto;padding:0 28px">
 <p style="font-family:var(--en);font-size:12px;letter-spacing:.24em;color:var(--grey-2)">404</p>
-<h1 style="font-family:var(--serif);font-size:34px;letter-spacing:.06em;margin:18px 0 14px">这一页不在子午线上</h1>
-<p style="color:var(--grey);line-height:1.9">链接可能已经调整。回到首页，或直接打电话 <a href="tel:+8617625018006" style="color:var(--red)">+86 176 2501 8006</a>。</p>
-<p style="margin-top:28px"><a id="home" href="/" style="color:var(--red)">返回首页 →</a></p>
+<h1 class="n404-zh" style="font-family:var(--serif);font-size:32px;letter-spacing:.06em;margin:18px 0 12px">这一页不在子午线上</h1>
+<p class="n404-zh" style="color:var(--grey);line-height:1.9">链接可能已经调整。回到首页，或者直接打电话 <a href="tel:+8617625018006" style="color:var(--red)">+86 176 2501 8006</a>。</p>
+<p class="n404-zh" style="margin-top:26px"><a id="home" href="/" style="color:var(--red)">返回首页 →</a></p>
+
+<h1 class="n404-en" style="font-family:var(--serif);font-size:30px;letter-spacing:.02em;margin:18px 0 12px">This page is not on the meridian</h1>
+<p class="n404-en" style="color:var(--grey);line-height:1.9">The link may have moved. Go back to the home page, or call <a href="tel:+8617625018006" style="color:var(--red)">+86 176 2501 8006</a>.</p>
+<p class="n404-en" style="margin-top:26px"><a id="home-en" href="/en/" style="color:var(--red)">Back to home →</a></p>
+<hr style="margin:34px 0;border:0;border-top:1px solid var(--line)">
+<p style="font-size:11.5px;color:var(--grey-2);letter-spacing:.06em">子午企业服务（苏州）有限公司 · Meridian Corporate Services (Suzhou) Co., Ltd.<br>service@ziwugroup.com</p>
 </main>
 <script>
 (function () {
+  var en = location.pathname.indexOf('/en/') > -1;
+  document.documentElement.lang = en ? 'en' : 'zh-CN';
+  var zh = document.querySelectorAll('.n404-zh'), e1 = document.querySelectorAll('.n404-en');
+  for (var i = 0; i < zh.length; i++) zh[i].style.display = en ? 'none' : '';
+  for (var j = 0; j < e1.length; j++) e1[j].style.display = en ? '' : 'none';
   if (location.pathname.indexOf('/ziwugroup/') === 0) {
-    var a = document.getElementById('home');
-    if (a) { a.href = '/ziwugroup/'; a.textContent = '返回首页（预览）→'; }
+    var a = document.getElementById(en ? 'home-en' : 'home');
+    if (a) { a.href = '/ziwugroup/' + (en ? 'en/' : ''); }
   }
 })();
 </script>

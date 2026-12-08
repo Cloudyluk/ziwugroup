@@ -267,7 +267,7 @@ def head_for(page, lang, prefix):
         '<meta property="og:description" content="%s">\n'
         '<meta property="og:url" content="%s">\n'
         '<meta property="og:locale" content="%s">\n'
-        '<meta property="og:image" content="%s/assets/og-image.png">\n'
+        '<meta property="og:image" content="%s/assets/og-image%s.png">\n'
         '<meta property="og:image:width" content="1200">\n'
         '<meta property="og:image:height" content="630">\n'
         '<meta property="og:image:alt" content="%s">\n'
@@ -283,7 +283,8 @@ def head_for(page, lang, prefix):
         html.escape(title, quote=True), html.escape(desc, quote=True),
         canonical(page, lang),
         "zh_CN" if lang == "zh" else "en_US",
-        BASE, html.escape(og_alt, quote=True),
+        BASE, "" if lang == "zh" else "-en",
+        html.escape(og_alt, quote=True),
         ld, prefix,
         "%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23A2312C%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27%23FFFDF8%27%3E%E5%AD%90%3C/text%3E%3C/svg%3E",
     )
@@ -327,6 +328,22 @@ EXTRA_CSS = """
   .sla .sla-t td:nth-child(1),.sla .sla-t td:nth-child(2),.sla .sla-t td:nth-child(3){width:100%}
   .rel a{padding:13px 0}
   .byline{gap:4px 14px;font-size:11px}}
+
+/* ---- 联系表单 ---- */
+.ct-note{margin-top:22px;max-width:380px;font-size:12.5px;line-height:1.95;color:var(--grey);border-left:2px solid var(--line);padding-left:14px}
+
+.cform{margin-top:28px;display:grid;gap:14px}
+.cf-t{font-family:var(--serif);font-size:14px;color:var(--ink);letter-spacing:.04em}
+.cf-l{display:grid;gap:7px;font-size:11.5px;letter-spacing:.12em;color:var(--grey);font-family:var(--en-sans);text-transform:uppercase}
+.cf-l input,.cf-l select,.cf-l textarea{font-family:var(--sans);font-size:13.5px;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:11px 13px;letter-spacing:0;outline:none;width:100%;border-radius:0;-webkit-appearance:none;appearance:none}
+.cf-l select{background-image:linear-gradient(45deg,transparent 50%,var(--grey) 50%),linear-gradient(135deg,var(--grey) 50%,transparent 50%);background-position:calc(100% - 18px) 19px,calc(100% - 13px) 19px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:34px}
+.cf-l textarea{resize:vertical;line-height:1.8}
+.cf-l input:focus,.cf-l select:focus,.cf-l textarea:focus{border-color:var(--red)}
+.cf-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cf-btn{justify-self:start;margin-top:4px;font-family:var(--sans);font-size:13px;letter-spacing:.1em;color:var(--paper);background:var(--ink);border:1px solid var(--ink);padding:13px 24px;cursor:pointer;transition:background .2s}
+.cf-btn:hover{background:var(--red);border-color:var(--red)}
+.cf-n{font-size:11.5px;color:var(--grey);line-height:1.9}
+@media(max-width:560px){.cf-2{grid-template-columns:1fr}}
 
 /* ---- 服务标准 ---- */
 .sla{margin-top:64px;padding-top:40px;border-top:1px solid var(--line)}
@@ -618,6 +635,38 @@ SLA["en"] = """<div class="sla" id="sla">
         <p class="sla-n">The days and deliverables above govern. Public holidays and tax system changes shift them, and you are told in advance.</p>
       </div>"""
 
+FORM = {}
+FORM["zh"] = """<form class="cform" id="cform" autocomplete="off">
+          <span class="cf-t">先说清这几项，我们好判断要不要接</span>
+          <label class="cf-l">公司名称<input name="co" type="text" placeholder="苏州××贸易有限公司" required></label>
+          <div class="cf-2">
+            <label class="cf-l">所属行业<select name="ind"><option>出口贸易</option><option>跨境电商</option><option>生产制造</option><option>进口内销</option><option>服务与技术</option><option>还没确定</option></select></label>
+            <label class="cf-l">纳税人身份<select name="tax"><option>小规模纳税人</option><option>一般纳税人</option><option>尚未做税务登记</option></select></label>
+          </div>
+          <div class="cf-2">
+            <label class="cf-l">每月票量<select name="vol"><option>50 张以内</option><option>50–200 张</option><option>200 张以上</option></select></label>
+            <label class="cf-l">主体数量<select name="ent"><option>1 家</option><option>2 家</option><option>3 家以上</option></select></label>
+          </div>
+          <label class="cf-l">最想先解决的一件事<textarea name="q" rows="3" placeholder="例：换所接手，历史账有半年没补；退税卡在函调；两个主体想合并看数"></textarea></label>
+          <button type="submit" class="cf-btn">生成这封邮件 →</button>
+          <p class="cf-n">点一下会打开你的邮件客户端，正文已按上面填好，你确认后发出即可。不习惯用邮件，直接打上面的电话。</p>
+        </form>"""
+FORM["en"] = """<form class="cform" id="cform" autocomplete="off">
+          <span class="cf-t">Tell us these five things and we can say whether it fits</span>
+          <label class="cf-l">Company<input name="co" type="text" placeholder="Suzhou ... Trading Co., Ltd." required></label>
+          <div class="cf-2">
+            <label class="cf-l">Industry<select name="ind"><option>Export trading</option><option>Cross-border e-commerce</option><option>Manufacturing</option><option>Import and domestic sales</option><option>Services and technology</option><option>Not sure yet</option></select></label>
+            <label class="cf-l">Taxpayer status<select name="tax"><option>Small-scale</option><option>General taxpayer</option><option>Not yet registered</option></select></label>
+          </div>
+          <div class="cf-2">
+            <label class="cf-l">Documents per month<select name="vol"><option>Under 50</option><option>50–200</option><option>Over 200</option></select></label>
+            <label class="cf-l">Entities<select name="ent"><option>One</option><option>Two</option><option>Three or more</option></select></label>
+          </div>
+          <label class="cf-l">The one thing you want solved first<textarea name="q" rows="3" placeholder="e.g. taking over from another firm with six months unfiled; refund stuck in an enquiry; two entities need consolidated reporting"></textarea></label>
+          <button type="submit" class="cf-btn">Draft this email →</button>
+          <p class="cf-n">This opens your mail client with the body filled in; send it once you have read it. If email is not your habit, call the number above.</p>
+        </form>"""
+
 BYLINE = {}
 BYLINE["zh"] = '<div class="byline"><span>编写：子午财税团队</span><span>最近更新：2026 年 12 月</span><span>口径：苏州工业园区</span></div>'
 BYLINE["en"] = '<div class="byline"><span>Written by the Meridian tax team</span><span>Last updated December 2026</span><span>Basis: Suzhou Industrial Park practice</span></div>'
@@ -688,6 +737,7 @@ def main():
             body = (body.replace("<!--CAL-->", CAL[lang]).replace("<!--PREP-->", PREP[lang])
                         .replace("<!--FEEEX-->", FEEEX[lang])
                         .replace("<!--SLA-->", SLA[lang])
+                        .replace("<!--FORM-->", FORM[lang])
                         .replace("<!--BYLINE-->", BYLINE[lang])
                         .replace("<!--REL-->", REL[lang].replace("{p}", prefix)))
 
@@ -778,21 +828,33 @@ NOTFOUND = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>页面不存在｜子午企业服务</title>
+<title>页面不存在｜子午企业服务 · Page not found</title>
+<meta name="robots" content="noindex">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<main style="max-width:720px;margin:18vh auto;padding:0 28px">
+<main style="max-width:760px;margin:16vh auto;padding:0 28px">
 <p style="font-family:var(--en);font-size:12px;letter-spacing:.24em;color:var(--grey-2)">404</p>
-<h1 style="font-family:var(--serif);font-size:34px;letter-spacing:.06em;margin:18px 0 14px">这一页不在子午线上</h1>
-<p style="color:var(--grey);line-height:1.9">链接可能已经调整。回到首页，或直接打电话 <a href="tel:+8617625018006" style="color:var(--red)">+86 176 2501 8006</a>。</p>
-<p style="margin-top:28px"><a id="home" href="/" style="color:var(--red)">返回首页 →</a></p>
+<h1 class="n404-zh" style="font-family:var(--serif);font-size:32px;letter-spacing:.06em;margin:18px 0 12px">这一页不在子午线上</h1>
+<p class="n404-zh" style="color:var(--grey);line-height:1.9">链接可能已经调整。回到首页，或者直接打电话 <a href="tel:+8617625018006" style="color:var(--red)">+86 176 2501 8006</a>。</p>
+<p class="n404-zh" style="margin-top:26px"><a id="home" href="/" style="color:var(--red)">返回首页 →</a></p>
+
+<h1 class="n404-en" style="font-family:var(--serif);font-size:30px;letter-spacing:.02em;margin:18px 0 12px">This page is not on the meridian</h1>
+<p class="n404-en" style="color:var(--grey);line-height:1.9">The link may have moved. Go back to the home page, or call <a href="tel:+8617625018006" style="color:var(--red)">+86 176 2501 8006</a>.</p>
+<p class="n404-en" style="margin-top:26px"><a id="home-en" href="/en/" style="color:var(--red)">Back to home →</a></p>
+<hr style="margin:34px 0;border:0;border-top:1px solid var(--line)">
+<p style="font-size:11.5px;color:var(--grey-2);letter-spacing:.06em">子午企业服务（苏州）有限公司 · Meridian Corporate Services (Suzhou) Co., Ltd.<br>service@ziwugroup.com</p>
 </main>
 <script>
 (function () {
+  var en = location.pathname.indexOf('/en/') > -1;
+  document.documentElement.lang = en ? 'en' : 'zh-CN';
+  var zh = document.querySelectorAll('.n404-zh'), e1 = document.querySelectorAll('.n404-en');
+  for (var i = 0; i < zh.length; i++) zh[i].style.display = en ? 'none' : '';
+  for (var j = 0; j < e1.length; j++) e1[j].style.display = en ? '' : 'none';
   if (location.pathname.indexOf('/ziwugroup/') === 0) {
-    var a = document.getElementById('home');
-    if (a) { a.href = '/ziwugroup/'; a.textContent = '返回首页（预览）→'; }
+    var a = document.getElementById(en ? 'home-en' : 'home');
+    if (a) { a.href = '/ziwugroup/' + (en ? 'en/' : ''); }
   }
 })();
 </script>
