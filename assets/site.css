@@ -456,6 +456,19 @@ footer{padding:44px 0 56px;border-top:1px solid var(--line)}
   .rel a{padding:13px 0}
   .byline{gap:4px 14px;font-size:11px}}
 
+/* ---- 交件清单 ---- */
+.docs{margin-top:10px}
+.dxg{margin-top:38px}
+.dxg:first-of-type{margin-top:26px}
+.dxg-t{font-family:var(--en-sans);font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--red);padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.dxi{display:grid;grid-template-columns:160px minmax(0,1fr) 148px 208px;gap:18px;padding:15px 0 16px;border-bottom:1px solid var(--line);align-items:start}
+.dxi-h{font-family:var(--serif);font-size:14.5px;letter-spacing:.05em;color:var(--ink);line-height:1.6}
+.dxi-b{font-size:12.8px;line-height:1.95;color:var(--ink-2)}
+.dxi-t{font-size:11.5px;letter-spacing:.04em;color:var(--grey);line-height:1.8}
+.dxi-c{font-size:11.5px;line-height:1.85;color:var(--grey-2);padding-left:14px;border-left:2px solid var(--line-2)}
+@media(max-width:1080px){.dxi{grid-template-columns:150px minmax(0,1fr) 110px}.dxi-c{grid-column:1/-1;padding-left:0;border-left:0;padding-top:2px}.dxi-c:before{content:"↳ ";color:var(--grey-2)}}
+@media(max-width:640px){.dxi{grid-template-columns:1fr;gap:6px;padding:16px 0}.dxi-h{font-size:15px}.dxi-t{font-size:11px;color:var(--red)}}
+
 /* ---- 联系表单 ---- */
 .ct-note{margin-top:22px;max-width:380px;font-size:12.5px;line-height:1.95;color:var(--grey);border-left:2px solid var(--line);padding-left:14px}
 

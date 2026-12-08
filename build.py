@@ -329,6 +329,19 @@ EXTRA_CSS = """
   .rel a{padding:13px 0}
   .byline{gap:4px 14px;font-size:11px}}
 
+/* ---- 交件清单 ---- */
+.docs{margin-top:10px}
+.dxg{margin-top:38px}
+.dxg:first-of-type{margin-top:26px}
+.dxg-t{font-family:var(--en-sans);font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--red);padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.dxi{display:grid;grid-template-columns:160px minmax(0,1fr) 148px 208px;gap:18px;padding:15px 0 16px;border-bottom:1px solid var(--line);align-items:start}
+.dxi-h{font-family:var(--serif);font-size:14.5px;letter-spacing:.05em;color:var(--ink);line-height:1.6}
+.dxi-b{font-size:12.8px;line-height:1.95;color:var(--ink-2)}
+.dxi-t{font-size:11.5px;letter-spacing:.04em;color:var(--grey);line-height:1.8}
+.dxi-c{font-size:11.5px;line-height:1.85;color:var(--grey-2);padding-left:14px;border-left:2px solid var(--line-2)}
+@media(max-width:1080px){.dxi{grid-template-columns:150px minmax(0,1fr) 110px}.dxi-c{grid-column:1/-1;padding-left:0;border-left:0;padding-top:2px}.dxi-c:before{content:"↳ ";color:var(--grey-2)}}
+@media(max-width:640px){.dxi{grid-template-columns:1fr;gap:6px;padding:16px 0}.dxi-h{font-size:15px}.dxi-t{font-size:11px;color:var(--red)}}
+
 /* ---- 联系表单 ---- */
 .ct-note{margin-top:22px;max-width:380px;font-size:12.5px;line-height:1.95;color:var(--grey);border-left:2px solid var(--line);padding-left:14px}
 
@@ -635,6 +648,138 @@ SLA["en"] = """<div class="sla" id="sla">
         <p class="sla-n">The days and deliverables above govern. Public holidays and tax system changes shift them, and you are told in advance.</p>
       </div>"""
 
+DOCS_DATA = {
+ "zh": ("从开户到退出，每一件都给你一张纸",
+        "下面按环节列：交什么、什么时候交、你拿什么核。签合同时它作为附件；每次交付按它对件，件数不对当场说。",
+        [
+  ("A · 设立与开户", [
+    ("执照与章程", "营业执照正副本、公司章程、股东会决议、法人及股东身份信息登记表", "核名后 3–5 个工作日", "执照上的名称、地址、经营范围与申请完全一致"),
+    ("五枚印章", "公章、财务章、法人章、发票章、合同章，附公安备案回执", "执照下来后 1–2 个工作日", "当场把每枚章盖在回执空白处比对，留存印模"),
+    ("银行基本户", "基本存款账户信息、预留印鉴卡、网银 U 盾与密码函、对账单开通回执", "预约后 1–3 个工作日", "登录网银看账户状态与支付限额，U 盾密码当场改"),
+    ("税务登记", "纳税人识别号与主管税务机关确认表、税种与征收方式核定、申报期起点", "开户后 5 个工作日内", "电子税务局「纳税人信息」与核定表逐项对上"),
+    ("发票资质", "票种核定结果、开票设备或电子发票额度、首次领票回执", "与税务登记同批", "开票系统里核对限额、税率与购方信息"),
+    ("社保与公积金", "单位社保账户、公积金账户开户回执、增减员权限", "首名员工入职前", "登录确认单位编号与扣款账户"),
+    ("收口件", "《开户与登记完成清单》一页：账号、税号、税种、申报期、密码封存袋", "全部办结当日", "对着这张纸逐项打勾，双方签字"),
+  ]),
+  ("B · 每个月", [
+    ("月度报表", "资产负债表、利润表（含上月与去年同期）", "次月 10 日前", "与银行流水、开票数据对一遍，差异有说明"),
+    ("申报与完税", "纳税申报表、完税凭证或零申报回执", "申报当日", "回执上的申报日期与税款所属期要能对上"),
+    ("银行调节", "银行存款余额调节表", "与报表同批", "未达账项逐笔列示，超过 3 笔要说明原因"),
+    ("单据回销", "原始单据回销清单：收了多少张、退回多少张、还缺哪张", "交件后 3 个工作日", "缺件清单直接当待办，不用你回忆"),
+    ("发票台账", "开票与认证台账（已开、已认证、作废与红冲）", "每月", "已开票金额与账面收入的差异有逐笔解释"),
+  ]),
+  ("C · 每季", [
+    ("季度申报", "季度申报回执、企业所得税预缴表", "季度终了 15 日内", "预缴税额与账面利润的差异有测算说明"),
+    ("季度复盘", "一页纸：税负率、毛利率、异常项、下季要动的三件事", "季度终了 20 日内", "上季写的动作，这季看是否落地"),
+  ]),
+  ("D · 每年", [
+    ("汇算清缴", "年度财务报表、企业所得税年度申报表、纳税调整明细", "次年 5 月 31 日前", "申报表主表与财务报表勾稽一致，调整项各有底稿"),
+    ("备查资料", "备查资料清单与归集表（研发加计、资产损失、优惠事项）", "随汇算交付", "每个优惠或调整项对应一份留存材料"),
+    ("工商年报", "年报回执或公示截图", "6 月 30 日前", "公示系统里能查到当期年报"),
+    ("社保年检", "社保与公积金年度申报回执、残保金申报（如适用）", "按当地时限", "人数、工资总额与账面一致"),
+  ]),
+  ("E · 出口业务（有就交）", [
+    ("退税申报", "出口退税申报汇总表、进货与出口明细表", "每批次申报后", "退税额与申报表合计一致"),
+    ("单证备案", "备案目录：报关单、进项发票、装箱单、提单、收汇凭证", "申报同时", "目录编号与纸质/电子档一一对应，抽查能翻到"),
+    ("函调", "函调答复稿与往来记录", "收到函调后 5 个工作日内", "答复口径与账、单、货三者一致"),
+    ("退税款", "退税款到账凭证与到账比对表", "到账后 3 个工作日", "到账金额等于申报应退，差额有解释"),
+  ]),
+  ("F · 变更", [
+    ("工商变更", "变更核准通知书、新执照、章程修正案、股东名册更新", "核准后 1–2 个工作日", "变更项逐条核对，看是否全部落地"),
+    ("三方同步", "税务信息变更回执、银行信息变更回执", "变更后 5 个工作日内", "工商、税务、银行三处信息一致"),
+    ("股权事项", "股权转让完税凭证、股东名册与出资信息更新", "与变更同期", "转让价与协议、评估报告一致"),
+  ]),
+  ("G · 退出", [
+    ("清税", "清税证明", "注销申请前", "电子税务局状态显示清税完毕"),
+    ("注销", "注销登记核准通知书", "核准后", "公示期起止日与核准日能对上"),
+    ("账户销户", "银行销户回执、社保与公积金销户回执", "执照注销后", "账户余额清零、无欠费"),
+    ("印章缴销", "印章缴销回执", "与销户同批", "五枚章逐一核对，缺一枚写明原因"),
+    ("账套移交", "账套备份、凭证与报表移交清单（保存 10 年）", "最后一次交接", "按年度、按册数点清并签字"),
+  ]),
+  ("H · 专项（按需）", [
+    ("汇算专项", "纳税调整明细、研发加计归集表与备查资料", "交付时", "加计金额与研发辅助账一致"),
+    ("稽查应对", "事实与政策对照说明、补税测算表、陈述申辩稿", "约定期限内", "每个事实点挂着证据编号"),
+    ("融资与投标", "对方清单对应的资料包与已盖章件", "按对方截止日倒排", "对方清单逐项签收，缺项提前说"),
+    ("商标与专利", "受理通知书、注册证或专利证书、缴费凭证", "受理后 / 授权后", "名称、类别、权利人逐项核对"),
+    ("合同审查", "批注稿、风险要点一页纸", "约定时限内", "每处改动都写了理由"),
+  ]),
+ ]),
+ "en": ("From account opening to exit, every step ends with paper",
+        "Listed by stage: what you receive, when, and how to check it. This table is an annex to the engagement letter; every delivery is counted against it.",
+        [
+  ("A · SET-UP AND ACCOUNT OPENING", [
+    ("Licence and articles", "Business licence (original and copy), articles of association, shareholder resolution, officer identity forms", "3–5 working days after name approval", "Name, address and scope on the licence match the application exactly"),
+    ("Five seals", "Company, finance, legal representative, invoice and contract seals, with the police filing receipt", "1–2 working days after the licence", "Stamp each seal on the receipt on the spot and keep the imprint"),
+    ("Bank account", "Basic deposit account details, specimen signature card, online banking token and password letter, statement activation receipt", "1–3 working days after booking", "Log in to confirm account status and payment limits; change the token PIN immediately"),
+    ("Tax registration", "Taxpayer ID and competent tax office confirmation, tax types and collection method, first filing period", "Within 5 working days of account opening", "Check the e-tax portal record line by line against the confirmation"),
+    ("Invoice capability", "Approved invoice types, invoicing device or e-invoice quota, first collection receipt", "Same batch as tax registration", "Confirm quota, rates and buyer details in the invoicing system"),
+    ("Social insurance and housing fund", "Employer social insurance account, housing fund account receipts, add/remove staff permission", "Before the first hire", "Log in and confirm unit numbers and the debit account"),
+    ("Closing sheet", "One-page set-up checklist: account numbers, tax ID, tax types, filing periods, sealed password envelope", "On the day everything is done", "Tick every line with us and both sides sign"),
+  ]),
+  ("B · EVERY MONTH", [
+    ("Monthly statements", "Balance sheet and income statement, with prior month and same month last year", "By the 10th of the following month", "Tie to bank statements and invoicing data; differences explained"),
+    ("Filings and payment", "Tax returns, payment receipts or nil-filing receipts", "On the filing day", "Filing date and tax period on the receipt must match"),
+    ("Bank reconciliation", "Bank reconciliation statement", "Same batch as statements", "Unreconciled items listed one by one; over three needs a reason"),
+    ("Document return sheet", "Count of documents received, returned and still missing", "3 working days after hand-over", "The missing list is your to-do, no memory needed"),
+    ("Invoice ledger", "Issued, verified, voided and red-flushed invoices", "Monthly", "Any gap between invoiced amount and revenue is explained"),
+  ]),
+  ("C · EVERY QUARTER", [
+    ("Quarterly filing", "Quarterly filing receipts, corporate income tax prepayment form", "Within 15 days of quarter end", "Difference between prepaid tax and book profit is calculated and explained"),
+    ("Quarterly review", "One page: tax burden, gross margin, exceptions, three actions for next quarter", "Within 20 days of quarter end", "Check last quarter's actions against what actually happened"),
+  ]),
+  ("D · EVERY YEAR", [
+    ("Annual settlement", "Annual financial statements, annual CIT return, tax adjustment schedule", "By 31 May of the following year", "Return ties to the statements; every adjustment has a working paper"),
+    ("Supporting file", "Retention list for R&D super-deduction, asset losses and incentives", "Delivered with the settlement", "Each incentive or adjustment has its own document"),
+    ("Annual report", "Annual filing receipt or publication screenshot", "By 30 June", "The current year is visible on the public register"),
+    ("Social insurance review", "Annual social insurance and housing fund filings, disability fund return where applicable", "Per local deadlines", "Headcount and payroll total match the books"),
+  ]),
+  ("E · EXPORT WORK (WHERE APPLICABLE)", [
+    ("Refund filing", "Refund summary schedule, purchase and export detail schedules", "After each batch", "Refund total equals the sum of the schedules"),
+    ("Document filing", "Index of declarations, input invoices, packing lists, bills of lading, foreign exchange receipts", "At filing", "Index numbers match the paper or digital files; a spot check can find any one"),
+    ("Enquiry response", "Draft response and correspondence record", "Within 5 working days of the enquiry", "The story matches books, documents and goods"),
+    ("Refund receipt", "Bank credit advice and comparison sheet", "3 working days after receipt", "Amount received equals amount claimed; gaps explained"),
+  ]),
+  ("F · CHANGES", [
+    ("Registration change", "Approval notice, new licence, amended articles, updated shareholder register", "1–2 working days after approval", "Check each changed item actually landed"),
+    ("Three-way sync", "Tax registration change receipt, bank change receipt", "Within 5 working days", "Registration, tax and bank records agree"),
+    ("Equity", "Tax payment certificate for the transfer, updated shareholder and capital records", "Same period", "Price agrees with the agreement and any valuation"),
+  ]),
+  ("G · EXIT", [
+    ("Tax clearance", "Tax clearance certificate", "Before applying to deregister", "The e-tax portal shows clearance complete"),
+    ("Deregistration", "Deregistration approval notice", "After approval", "Public notice dates line up with the approval date"),
+    ("Account closure", "Bank closure receipt, social insurance and housing fund closure receipts", "After the licence is cancelled", "Zero balances, no arrears"),
+    ("Seal surrender", "Seal surrender receipt", "Same batch", "All five seals checked; any missing one explained in writing"),
+    ("Records hand-over", "Accounting file backup, voucher and report hand-over list (kept 10 years)", "Final hand-over", "Counted by year and by volume, signed"),
+  ]),
+  ("H · PROJECT WORK (AS NEEDED)", [
+    ("Annual settlement project", "Adjustment schedule, R&D super-deduction schedule and supporting file", "On delivery", "Deduction agrees with the R&D auxiliary ledger"),
+    ("Tax audit support", "Facts-to-policy memo, additional tax calculation, statement of defence", "Within the agreed period", "Every fact carries an evidence reference"),
+    ("Financing and tenders", "Document pack matching the counterparty's list, stamped where required", "Working back from their deadline", "Their list signed off item by item; gaps flagged early"),
+    ("Trademarks and patents", "Filing receipt, registration certificate, fee receipts", "After filing / grant", "Name, classes and proprietor checked item by item"),
+    ("Contract review", "Marked-up draft and one-page risk note", "Within the agreed time", "Every change carries its reason"),
+  ]),
+ ]),
+}
+
+def doc_section(lang):
+    title, lead, groups = DOCS_DATA[lang]
+    out = ['<div class="docs" id="docs">',
+           '  <div class="sec-head" style="border-top:1px solid var(--line);padding-top:38px">',
+           '    <div><span class="num">%s</span><h2 style="margin-top:10px">%s</h2></div>' % (
+               "附录 · 交件清单" if lang == "zh" else "ANNEX · DELIVERABLES", title),
+           '    <p class="note">%s</p>' % lead,
+           '  </div>']
+    for gt, rows in groups:
+        out.append('  <div class="dxg"><div class="dxg-t">%s</div>' % gt)
+        for h, b, t, c in rows:
+            out.append('    <div class="dxi"><div class="dxi-h">%s</div><div class="dxi-b">%s</div>'
+                       '<div class="dxi-t">%s</div><div class="dxi-c">%s</div></div>' % (h, b, t, c))
+        out.append('  </div>')
+    out.append('</div>')
+    return "\n".join(out)
+
+DOCS = {k: doc_section(k) for k in ("zh", "en")}
+
 FORM = {}
 FORM["zh"] = """<form class="cform" id="cform" autocomplete="off">
           <span class="cf-t">先说清这几项，我们好判断要不要接</span>
@@ -676,6 +821,7 @@ REL["zh"] = """<div class="rel">
         <span class="k">接着看</span>
         <a href="{p}services/"><b>服务清单</b><span>设立到退出，五个阶段各做什么</span></a>
         <a href="{p}#pricing"><b>费用怎么算</b><span>三档常见情形，先对一遍你的数</span></a>
+        <a href="{p}services/#docs"><b>交件清单</b><span>从开户到退出，每一件交什么、怎么核</span></a>
         <a href="{p}services/#sla"><b>服务标准</b><span>十一条带天数的承诺，附核对方式</span></a>
         <a href="{p}about/"><b>执业与边界</b><span>谁做账、谁复核、我们不接什么</span></a>
       </div>"""
@@ -683,6 +829,7 @@ REL["en"] = """<div class="rel">
         <span class="k">Next</span>
         <a href="{p}en/services/"><b>Service list</b><span>Formation to exit, five stages</span></a>
         <a href="{p}en/#pricing"><b>How the fee is built</b><span>Three common cases to check against</span></a>
+        <a href="{p}en/services/#docs"><b>Deliverables</b><span>From account opening to exit, what arrives and how to check it</span></a>
         <a href="{p}en/services/#sla"><b>Service standards</b><span>Eleven dated commitments, with how to check each</span></a>
         <a href="{p}en/about/"><b>Practice and limits</b><span>Who prepares, who reviews, what we decline</span></a>
       </div>"""
@@ -738,6 +885,7 @@ def main():
                         .replace("<!--FEEEX-->", FEEEX[lang])
                         .replace("<!--SLA-->", SLA[lang])
                         .replace("<!--FORM-->", FORM[lang])
+                        .replace("<!--DOCS-->", DOCS[lang])
                         .replace("<!--BYLINE-->", BYLINE[lang])
                         .replace("<!--REL-->", REL[lang].replace("{p}", prefix)))
 
