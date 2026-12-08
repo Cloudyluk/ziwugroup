@@ -272,7 +272,7 @@ def head_for(page, lang, prefix):
         '<meta property="og:image:height" content="630">\n'
         '<meta property="og:image:alt" content="%s">\n'
         '<meta name="twitter:card" content="summary_large_image">\n'
-        "%s"
+        "%s%s"
         '<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>\n'
         '<link rel="stylesheet" href="%sassets/site.css">\n'
         '<link rel="icon" href="data:image/svg+xml,%s">\n'
@@ -285,10 +285,26 @@ def head_for(page, lang, prefix):
         "zh_CN" if lang == "zh" else "en_US",
         BASE, "" if lang == "zh" else "-en",
         html.escape(og_alt, quote=True),
-        ld, prefix,
+        ld, ANALYTICS, prefix,
         "%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23A2312C%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27%23FFFDF8%27%3E%E5%AD%90%3C/text%3E%3C/svg%3E",
     )
 
+
+# ---- 无 cookie 访问统计（Cloudflare Web Analytics） ----
+# token 来源优先级：环境变量 CF_BEACON_TOKEN > _src/analytics_token.txt
+def _beacon():
+    tok = os.environ.get("CF_BEACON_TOKEN", "").strip()
+    if not tok:
+        fp = os.path.join(HERE, "_src", "analytics_token.txt")
+        if os.path.exists(fp):
+            tok = io.open(fp, encoding="utf-8").read().strip()
+    if not re.match(r"^[A-Za-z0-9]{16,}$", tok or ""):
+        return ""
+    return ('<script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
+            'data-cf-beacon=\'{"token":"%s","spa":false}\'></script>\n' % tok)
+
+
+ANALYTICS = _beacon()
 
 EXTRA_CSS = """
 /* ---- 费用示例 ---- */
@@ -329,6 +345,11 @@ EXTRA_CSS = """
   .rel a{padding:13px 0}
   .byline{gap:4px 14px;font-size:11px}}
 
+.gd-card:last-child{grid-column:1/-1}
+.gd-card:last-child ul{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px}
+@media(max-width:880px){.gd-card:last-child ul{grid-template-columns:1fr}}
+.docs-dl{display:inline-block;margin-top:10px;font-family:var(--sans);font-size:12.5px;letter-spacing:.06em;color:var(--red);border-bottom:1px solid var(--red);padding-bottom:1px;text-decoration:none}
+.docs-dl:hover{color:var(--red-2);border-color:var(--red-2)}
 /* ---- 交件清单 ---- */
 .docs{margin-top:10px}
 .dxg{margin-top:38px}
@@ -771,7 +792,8 @@ def doc_section(lang):
            '  <div class="sec-head" style="border-top:1px solid var(--line);padding-top:38px">',
            '    <div><span class="num">%s</span><h2 style="margin-top:10px">%s</h2></div>' % (
                "附录 · 交件清单" if lang == "zh" else "ANNEX · DELIVERABLES", title),
-           '    <p class="note">%s</p>' % lead,
+           '    <p class="note">%s <a class="docs-dl" href="{p}assets/deliverables-checklist.pdf" download>%s</a></p>' % (
+               lead, "下载一页版 PDF ↓" if lang == "zh" else "One-page PDF ↓"),
            '  </div>']
     for gt, rows in groups:
         out.append('  <div class="dxg"><div class="dxg-t">%s</div>' % gt)
@@ -896,7 +918,7 @@ def main():
                         .replace("<!--FEEEX-->", FEEEX[lang])
                         .replace("<!--SLA-->", SLA[lang])
                         .replace("<!--FORM-->", FORM[lang])
-                        .replace("<!--DOCS-->", DOCS[lang])
+                        .replace("<!--DOCS-->", DOCS[lang].replace("{p}", prefix))
                         .replace("<!--BYLINE-->", BYLINE[lang])
                         .replace("<!--REL-->", REL[lang].replace("{p}", prefix)))
 

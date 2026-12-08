@@ -456,6 +456,11 @@ footer{padding:44px 0 56px;border-top:1px solid var(--line)}
   .rel a{padding:13px 0}
   .byline{gap:4px 14px;font-size:11px}}
 
+.gd-card:last-child{grid-column:1/-1}
+.gd-card:last-child ul{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px}
+@media(max-width:880px){.gd-card:last-child ul{grid-template-columns:1fr}}
+.docs-dl{display:inline-block;margin-top:10px;font-family:var(--sans);font-size:12.5px;letter-spacing:.06em;color:var(--red);border-bottom:1px solid var(--red);padding-bottom:1px;text-decoration:none}
+.docs-dl:hover{color:var(--red-2);border-color:var(--red-2)}
 /* ---- 交件清单 ---- */
 .docs{margin-top:10px}
 .dxg{margin-top:38px}
