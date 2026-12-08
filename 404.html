@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>页面不存在｜子午企业服务</title>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<main style="max-width:720px;margin:18vh auto;padding:0 28px">
+<p style="font-family:var(--en);font-size:12px;letter-spacing:.24em;color:var(--grey-2)">404</p>
+<h1 style="font-family:var(--serif);font-size:34px;letter-spacing:.06em;margin:18px 0 14px">这一页不在子午线上</h1>
+<p style="color:var(--grey);line-height:1.9">链接可能已经调整。回到首页，或直接打电话 <a href="tel:+8617625018006" style="color:var(--red)">+86 176 2501 8006</a>。</p>
+<p style="margin-top:28px"><a id="home" href="/" style="color:var(--red)">返回首页 →</a></p>
+</main>
+<script>
+(function () {
+  if (location.pathname.indexOf('/ziwugroup/') === 0) {
+    var a = document.getElementById('home');
+    if (a) { a.href = '/ziwugroup/'; a.textContent = '返回首页（预览）→'; }
+  }
+})();
+</script>
+</body>
+</html>
