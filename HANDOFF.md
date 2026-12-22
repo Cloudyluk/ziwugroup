@@ -10,22 +10,23 @@
 
 ## 1. 一句话架构
 
-**所有文案与页面结构只存在于 `_src/single.html` 这一个文件里**（它是个带全部六个视图 + 中英双语字典的单页原型）。`build.py` 用无头 Chrome 渲染这个单文件，按视图切块，再拼成 12 个静态页输出到仓库根目录。
+**所有文案与页面结构只存在于 `_src/single.html` 这一个文件里**（它是个带全部六个视图 + 中英双语字典的单页原型）。`build.py` 用无头 Chrome 渲染这个单文件，按视图切块，再拼成 12 个静态页输出到 **`dist/`**（部署只发布这一层）。
 
 ```
-build.py                 # 生成器：切页、注入常量、写 head/SEO、输出目录
+build.py                 # 生成器：切页、注入常量、写 head/SEO、输出到 dist/
 _src/single.html         # 唯一文案源（改文案只改这里）
 _src/seal.svg            # 印章 SVG（PDF 抬头用）
 _src/make_doc_pdf.py     # 生成「交件清单」一页 A4 PDF（中/英）
-assets/site.css          # 全站样式（由 single.html 抽出 + build.py 的 EXTRA_CSS 追加）
-assets/site.js           # 交互（语言切换、联系表单 mailto 拼装等）
-assets/*.pdf, og-image*  # 交付物与社交分享图
-index.html services/ legal/ guides/ about/ privacy/   # 中文六页（生成物）
-en/ 下同名六页                                        # 英文六页（生成物）
-sitemap.xml robots.txt 404.html .nojekyll             # 生成物
+assets/                  # 源素材：og 图、交件清单 PDF（构建时拷进 dist）
+_src/_headers            # Cloudflare Pages 响应头（构建时拷进 dist）
+dist/assets/site.css     # 全站样式（生成物：single.html 样式 + EXTRA_CSS）
+dist/assets/site.js      # 交互（生成物）
+dist/index.html …        # 中文六页（生成物）
+dist/en/…                # 英文六页（生成物）
+dist/sitemap.xml robots.txt 404.html .nojekyll _headers   # 生成物
 ```
 
-**红线：不要直接改生成出来的 `.html`。** 下一次构建会把你的修改覆盖掉，而且线上和源稿会永久分叉。要改文案 → 改 `_src/single.html`；要改样式 → 改 `_src/single.html` 里的样式或 `build.py` 的 `EXTRA_CSS`；要改 SEO/页面清单 → 改 `build.py` 的 `META`/`PAGES`。
+**红线：不要直接改 `dist/` 里生成出来的 `.html`。** 下一次构建会把你的修改覆盖掉，而且线上和源稿会永久分叉。要改文案 → 改 `_src/single.html`；要改样式 → 改 `_src/single.html` 里的样式或 `build.py` 的 `EXTRA_CSS`；要改 SEO/页面清单 → 改 `build.py` 的 `META`/`PAGES`。
 
 ## 2. 构建
 
@@ -75,14 +76,14 @@ python3 build.py                   # 只改了 build.py 里的常量时用这个
 ## 6. 验证与上线
 
 ```bash
-python3 -m http.server 8791            # 本地预览 :8791
+cd dist && python3 -m http.server 8791 # 本地预览 :8791
 # 截图检查（1440 宽全文）
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
   --screenshot=/tmp/x.png --window-size=1440,4000 http://127.0.0.1:8791/guides/index.html
 # 窄屏必须用站点目录下的 _probe.html 读 scrollWidth，不要靠截图判断（Chrome 有最小窗口宽度）
 ```
 
-上线：`git add -A` → commit → `git push origin main` → 等 GitHub Pages 构建（`gh api repos/Cloudyluk/ziwugroup/pages --jq .status` 到 `built`，约 1–2 分钟）→ `curl` 线上页面 grep 关键串确认。
+上线（Cloudflare Pages，output directory = `dist`，build command 留空）：`git add -A` → commit → `git push origin main` → 等 GitHub Pages 构建（`gh api repos/Cloudyluk/ziwugroup/pages --jq .status` 到 `built`，约 1–2 分钟）→ `curl` 线上页面 grep 关键串确认。
 
 ## 7. 协作方式（不同的人负责不同的部分）
 

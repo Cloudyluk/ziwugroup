@@ -10,9 +10,10 @@
 
 用法：python3 build.py [--rebuild-dumps]
 """
-import os, re, sys, json, posixpath, subprocess, html
+import os, re, sys, json, shutil, posixpath, subprocess, html
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "dist")          # 站点产物：Cloudflare Pages 只发布这一层
 SINGLE = os.path.join(HERE, "_src", "single.html")
 DUMP_TPL = os.path.join(HERE, "_src", "dump-{lang}.html")
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -893,9 +894,16 @@ def main():
     ids_by_page = {lang: {p: ids_of(DATA[lang][2][p]) for p in PAGES} for lang in LANGS}
 
     css = slice_between(open(SINGLE, encoding="utf-8").read(), "<style>", "</style>")[7:] + EXTRA_CSS
-    os.makedirs(os.path.join(HERE, "assets"), exist_ok=True)
-    open(os.path.join(HERE, "assets", "site.css"), "w", encoding="utf-8").write(css)
-    open(os.path.join(HERE, "assets", "site.js"), "w", encoding="utf-8").write(JS)
+    os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
+    # 源素材（og 图、PDF）从仓库 assets/ 拷进 dist/assets/，再由下面生成 css/js
+    for name in sorted(os.listdir(os.path.join(HERE, "assets"))):
+        if name in ("site.css", "site.js"):
+            continue
+        src_fp = os.path.join(HERE, "assets", name)
+        if os.path.isfile(src_fp):
+            shutil.copy2(src_fp, os.path.join(OUT, "assets", name))
+    open(os.path.join(OUT, "assets", "site.css"), "w", encoding="utf-8").write(css)
+    open(os.path.join(OUT, "assets", "site.js"), "w", encoding="utf-8").write(JS)
 
     written = 0
     for lang in LANGS:
@@ -929,7 +937,7 @@ def main():
             ) % ("zh-CN" if lang == "zh" else "en", head_for(page, lang, prefix), page,
                  header, crumb(page, lang, prefix), body, footer, mbar(lang), prefix)
 
-            out_dir = os.path.join(HERE, page_dir(page, lang).rstrip("/") or ".")
+            out_dir = os.path.join(OUT, page_dir(page, lang).rstrip("/") or ".")
             os.makedirs(out_dir, exist_ok=True)
             open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8").write(doc)
             written += 1
@@ -942,14 +950,18 @@ def main():
                         '<xhtml:link rel="alternate" hreflang="en" href="%s"/>'
                         '<xhtml:link rel="alternate" hreflang="x-default" href="%s"/></url>'
                         % (canonical(page, lang), canonical(page, "zh"), canonical(page, "en"), canonical(page, "zh")))
-    open(os.path.join(HERE, "sitemap.xml"), "w", encoding="utf-8").write(
+    open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
         'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n")
-    open(os.path.join(HERE, "robots.txt"), "w", encoding="utf-8").write(
+    open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write(
         "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % BASE)
-    open(os.path.join(HERE, "404.html"), "w", encoding="utf-8").write(NOTFOUND)
-    open(os.path.join(HERE, ".nojekyll"), "w").write("")
+    open(os.path.join(OUT, "404.html"), "w", encoding="utf-8").write(NOTFOUND)
+    open(os.path.join(OUT, ".nojekyll"), "w").write("")
+    for name in ("_headers",):
+        src_fp = os.path.join(HERE, "_src", name)
+        if os.path.exists(src_fp):
+            shutil.copy2(src_fp, os.path.join(OUT, name))
     print("pages written:", written)
 
 

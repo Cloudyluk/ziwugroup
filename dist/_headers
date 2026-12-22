@@ -1,0 +1,27 @@
+# Cloudflare Pages 响应头配置（GitHub Pages 会忽略本文件，无副作用）
+# 语法：路径模式 + 缩进的两空格 "Header-Name: value"
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+
+# HTML 每次都回源校验，避免改了文案客户还看到旧版
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# 静态资源缓存一天（不做 immutable：build 后文件名不变，长缓存会导致改样式后客户看不到）
+/assets/*
+  Cache-Control: public, max-age=86400
+
+# 交件清单 PDF 直接在浏览器打开，不强制下载
+/assets/*.pdf
+  Content-Type: application/pdf
+  Content-Disposition: inline
+
+/robots.txt
+  Cache-Control: public, max-age=3600
+
+/sitemap.xml
+  Cache-Control: public, max-age=3600
