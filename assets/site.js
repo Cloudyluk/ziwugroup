@@ -61,3 +61,15 @@ document.querySelectorAll('.mega-panel').forEach(function(panel){
     tab.addEventListener('focus',act);
   });
 });
+
+// pilot pricing tabs
+document.querySelectorAll('.price-tabs').forEach(function(bar){
+  var tabs=bar.querySelectorAll('.price-tab');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click',function(){
+      tabs.forEach(function(t){t.classList.toggle('on',t===tab)});
+      document.querySelectorAll('.price-pane').forEach(function(p){
+        p.classList.toggle('on',p.dataset.ppane===tab.dataset.ptab)});
+    });
+  });
+});

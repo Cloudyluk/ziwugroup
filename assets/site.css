@@ -746,3 +746,38 @@ header.nav{position:sticky}
 }
 .mega-panel::before{content:"";position:absolute;top:-24px;left:0;right:0;height:24px}
 @media(max-width:820px){.mega-panel::before{display:none}.mega-panel{display:none}.navlinks.open .mega-panel{display:flex}}
+
+/* pilot resources / pricing / meridian */
+.page-lead{font-size:18px;color:#44555E;line-height:1.65;margin-top:18px;max-width:720px}
+a.res-card{text-decoration:none;color:inherit}
+a.res-card:hover{border-color:#D8CFC0;box-shadow:0 14px 36px rgba(28,42,49,.10)}
+.res-card .gline{color:#A2312C;font-weight:600}
+.price-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 28px}
+.price-tab{appearance:none;border:1px solid #D8CFC0;background:#FFFDF8;color:#1C2A31;border-radius:999px;padding:12px 26px;font-size:16px;cursor:pointer;font-family:inherit}
+.price-tab.on{background:#1C2A31;color:#F7F4ED;border-color:#1C2A31}
+.price-pane{display:none}
+.price-pane.on{display:block}
+.tier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tier{background:#FFFDF8;border:1px solid #E3DDD0;border-radius:16px;padding:36px 32px;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(28,42,49,.04)}
+.tier h3{font-family:var(--serif);font-size:24px;margin:0 0 10px}
+.tier-basis{font-size:14px;color:#6E7B80;line-height:1.6;margin:0 0 18px}
+.tier .check{list-style:none;margin:0 0 28px;padding:0;flex:1}
+.tier .check li{font-size:15px;line-height:1.6;padding:7px 0 7px 26px;position:relative;border-bottom:1px solid #EDE7DA}
+.tier .check li::before{content:"✓";position:absolute;left:0;color:#A2312C;font-weight:700}
+.tier .btn{align-self:flex-start}
+@media(max-width:1240px){.navlinks{gap:16px}.nav-right{gap:14px}}
+@media(max-width:960px){.tier-grid{grid-template-columns:1fr}}
+
+/* pilot landing sections */
+.landing{padding:56px 0;border-top:1px solid #EDE7DA}
+.landing h2{font-family:var(--serif);font-size:32px;margin:10px 0 28px}
+.landing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.landing-grid>div{background:#FFFDF8;border:1px solid #E3DDD0;border-radius:16px;padding:28px}
+.landing-grid h3{font-size:16px;margin:0 0 14px;color:#A2312C}
+.landing-grid ul,.landing-grid ol{margin:0;padding-left:20px}
+.landing-grid li{font-size:15px;line-height:1.65;padding:3px 0}
+.landing-cta{margin:24px 0 0;display:flex;gap:14px;flex-wrap:wrap}
+[id]{scroll-margin-top:110px}
+.cl-grid{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1100px){.cl-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:960px){.landing-grid{grid-template-columns:1fr}.cl-grid{grid-template-columns:1fr}}
