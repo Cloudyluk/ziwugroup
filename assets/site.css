@@ -2393,3 +2393,12 @@ header.nav .nav-right{margin-left:auto}
 @media(max-width:1240px){header.nav .nav-in{gap:14px}header.nav .navlinks{gap:13px}}
 @media(max-width:1080px){header.nav .nav-in{gap:12px}header.nav .navlinks{gap:11px}}
 @media(max-width:960px){header.nav .nav-in{gap:12px}header.nav .nav-right{margin-left:auto}}
+
+/* Mega menu panel fix: left-aligned, fully in viewport, no large left blank */
+header.nav{z-index:999}
+.mega-panel{left:24px;right:auto;transform:none;width:min(880px,calc(100vw - 48px));max-width:calc(100vw - 48px);z-index:1000;box-sizing:border-box}
+.mega-tabs{flex:0 0 150px}
+.mega-tab{color:#1C2A31!important;padding:16px 20px;font-size:17px}
+.mega-tab.on{color:#A2312C!important}
+.mega-pane{padding:24px 32px;column-gap:40px;min-width:0}
+@media(max-width:960px){.mega-panel{left:auto;width:100%;max-width:100%}.mega-tabs{flex:none}.mega-pane{padding:8px 4px}}
