@@ -1330,3 +1330,17 @@ header.nav .nav-cta{padding:10px 18px;font-size:14px}
 .tx-matters-row em{font-style:normal;color:#2C3D45;text-align:right}
 .tx-matters-note{font-size:15px;line-height:1.7;color:#2C3D45;margin:20px 0 0}
 @media(max-width:900px){.tx-intro-grid{grid-template-columns:1fr;gap:36px}.tx-matters{padding:36px 28px}.tx-matters-row{flex-direction:column;gap:4px}.tx-matters-row em{text-align:left}}
+
+/* footer Pilot layout: brand+email left, five link columns right */
+footer{padding:72px 0 0}
+.f-top{display:grid;grid-template-columns:minmax(220px,1fr) 3.2fr;gap:56px;align-items:start}
+.f-brand{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.f-brand .brand{text-decoration:none}
+.f-mail{font-size:15px;color:rgba(247,244,237,.85);text-decoration:none;border-bottom:1px solid rgba(247,244,237,.35);padding-bottom:2px}
+.f-mail:hover{color:#E5B3AF;border-bottom-color:#E5B3AF}
+.f-top .f-map{grid-template-columns:repeat(5,minmax(120px,1fr));gap:36px}
+.f-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:56px;padding:22px 0 28px;border-top:1px solid rgba(247,244,237,.14);font-size:13px;color:rgba(247,244,237,.55)}
+.f-bottom a{color:rgba(247,244,237,.8);text-decoration:none}
+.f-bottom a:hover{color:#E5B3AF}
+@media(max-width:1080px){.f-top{grid-template-columns:1fr;gap:40px}.f-top .f-map{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){footer{padding:56px 0 0}.f-top .f-map{grid-template-columns:1fr 1fr;gap:28px}.f-bottom{flex-direction:column;gap:6px}}
