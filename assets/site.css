@@ -2189,3 +2189,53 @@ footer{padding:72px 0 0}
 .car-roles a.mail{color:#FFFDF8;text-decoration:underline;text-underline-offset:5px}
 @media(max-width:1000px){.car-grid3{grid-template-columns:1fr}.car-how{grid-template-columns:1fr}.car-value{grid-template-columns:48px 1fr}.car-value p{grid-column:2}}
 @media(max-width:640px){.car-hero{padding:64px 0 56px}.car-hero h1{font-size:38px}.car-sec{padding:56px 0}.car-sec h2{font-size:30px}.car-roles{padding:32px 24px}.car-btn{display:block;text-align:center}}
+
+/* ---------- mobile 390 audit fixes 2026-12-25 ---------- */
+img{max-width:100%}
+@media(max-width:960px){
+  /* menu: scrollable panel, mega panels only after tapping 服务/资源 */
+  .navlinks.open{max-height:calc(100dvh - 64px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .navlinks.open .drop:not(.open) .mega-panel{display:none}
+  .navlinks.open .drop.open .mega-panel{display:flex}
+  .burger{padding:10px 14px;min-height:42px}
+  header.nav .lang{padding:9px 10px;min-height:42px}
+  /* bottom contact bar must not cover footer end (incl. iPhone safe area) */
+  body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+}
+@media(max-width:640px){
+  /* homepage hero: keep the two-line title on two lines at 390px */
+  .hm-big-hero h1{font-size:28px}
+  html[lang="en"] .hm-big-hero h1{font-size:30px}
+  /* homepage cash table: all 7 columns visible, no sideways scroll */
+  .hm-big-card{overflow-x:visible}
+  .hm-big-table{table-layout:fixed;font-size:11px}
+  .hm-big-table th,.hm-big-table td{white-space:normal;padding:6px 3px;overflow-wrap:anywhere}
+  /* additional-services tables: fit 390px instead of 760px sideways scroll */
+  .tx-addtable{min-width:0;font-size:13px}
+  .tx-addtable th,.tx-addtable td{padding:11px 9px}
+  .tx-addtable .tx-addhead th{font-size:20px;padding:14px 9px}
+  .tx-addtable thead th{font-size:14px}
+  .pr2-table{font-size:13.5px}
+  .pr2-table th,.pr2-table td{padding:11px 9px}
+  /* pricing business tabs: tidy 2x2 instead of a wrapped pill */
+  .pr2-tabs{display:grid;grid-template-columns:1fr 1fr;width:100%;border-radius:20px}
+  .pr2-tab{padding:11px 8px;font-size:14.5px}
+  .pr3-controls{gap:16px 22px}
+  /* switch hit area (visual size unchanged) */
+  .pr2-switch,.pr3-switch{position:relative}
+  .pr2-switch::after,.pr3-switch::after{content:"";position:absolute;inset:-9px -6px}
+  .pr3-toggle span,.pr2-toggle span{padding:8px 0}
+  .pr2-range{height:32px}
+  /* AI float: no iOS focus zoom, panel stays on screen */
+  .zwai-form input{font-size:16px}
+  .zwai-panel{max-height:calc(100dvh - 184px)}
+  /* footer link tap targets */
+  .f-map a{padding:7px 0}
+}
+
+/* footer social icon placeholders (accounts not yet created, no links) */
+.f-bottom{align-items:center}
+.f-socials{display:inline-flex;align-items:center;gap:8px;flex:none}
+.f-soc{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border:1px solid rgba(247,244,237,.2);border-radius:50%;color:rgba(247,244,237,.68)}
+.f-soc svg{display:block}
+@media(max-width:640px){.f-bottom{gap:12px}.f-socials{gap:8px}}
