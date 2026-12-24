@@ -218,37 +218,7 @@ document.querySelectorAll('.pr2-range[data-hint-low]').forEach(function(r){
   });
 });
 
-/* pr3 taxpayer toggle: bookkeeping card + tax pane highlight, combines with monthly/yearly */
-(function(){
-  var btns=document.querySelectorAll('[data-taxpayer-btn]');
-  if(!btns.length)return;
-  function setTaxpayer(type){
-    btns.forEach(function(b){
-      var on=b.dataset.taxpayerBtn===type;
-      b.classList.toggle('on',on);
-      b.setAttribute('aria-selected',on?'true':'false');
-    });
-    document.querySelectorAll('[data-taxpayer-card]').forEach(function(c){
-      c.hidden=c.dataset.taxpayerCard!==type;
-    });
-    document.querySelectorAll('[data-taxpayer-tax]').forEach(function(c){
-      c.classList.toggle('is-selected',c.dataset.taxpayerTax===type);
-    });
-    var sw=document.querySelector('[data-taxpayer-switch]');
-    if(sw){sw.classList.toggle('right',type==='general');
-      sw.setAttribute('aria-checked',type==='general'?'true':'false');}
-  }
-  btns.forEach(function(b){
-    b.addEventListener('click',function(){setTaxpayer(b.dataset.taxpayerBtn);});
-  });
-  var tsw=document.querySelector('[data-taxpayer-switch]');
-  if(tsw)tsw.addEventListener('click',function(){
-    setTaxpayer(tsw.classList.contains('right')?'small':'general');});
-  var init=document.querySelector('[data-taxpayer-btn].on');
-  setTaxpayer(init?init.dataset.taxpayerBtn:'general');
-})();
-
-/* pr3 invoice toggle: combines with taxpayer + monthly/yearly (8 price combos) */
+/* pr3 invoice toggle: applies to small + general cards, combines with monthly/yearly */
 (function(){
   var btns=document.querySelectorAll('[data-invoice-btn]');
   if(!btns.length)return;

@@ -2132,3 +2132,10 @@ footer{padding:72px 0 0}
 .pr3-switch i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#A2312C;transition:left .2s}
 .pr3-switch.right i{left:29px}
 @media(max-width:900px){.pr3-controls{gap:18px 28px}.pr3-toggle{font-size:15px}}
+
+/* pricing bookkeeping three cards side by side */
+.pr3-bk-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;margin:0}
+@media(max-width:900px){.pr3-bk-grid{grid-template-columns:1fr}}
+
+/* company pages */
+.co-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.co-card{background:#FFFDF8;border:1px solid #E3DDD0;border-radius:20px;padding:32px}.co-card h3{margin:0 0 12px}.co-card p{margin:0;color:#2C3D45}.co-note{margin-top:24px;color:#2C3D45}.co-logo{display:flex;align-items:center;gap:18px}.co-logo .seal{width:72px;height:72px;flex:none}.co-logo .seal svg{width:100%;height:100%;display:block}.co-faq{display:grid;gap:18px}.co-faq details{background:#FFFDF8;border:1px solid #E3DDD0;border-radius:16px;padding:22px 26px}.co-faq summary{font-weight:700;cursor:pointer}.co-faq p{margin:14px 0 0;color:#2C3D45}.co-form{display:grid;gap:18px}.co-form label{display:grid;gap:8px;font-weight:700}.co-form input,.co-form textarea{width:100%;box-sizing:border-box;border:1px solid #D8D0BE;border-radius:12px;padding:13px 15px;background:#fff;font:inherit}.co-form textarea{min-height:130px;resize:vertical}@media(max-width:1000px){.co-grid{grid-template-columns:1fr}}
