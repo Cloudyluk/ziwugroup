@@ -782,3 +782,37 @@ a.res-card:hover{border-color:#D8CFC0;box-shadow:0 14px 36px rgba(28,42,49,.10)}
 @media(max-width:1100px){.cl-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:960px){.landing-grid{grid-template-columns:1fr}.cl-grid{grid-template-columns:1fr}}
 .navlinks>a{white-space:nowrap}
+
+/* meridian portal */
+.mr-hero{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center;padding:64px 0 56px}
+.mr-hero h1{font-size:48px;line-height:1.25;margin:12px 0 16px}
+.mr-ui{background:#FFFDF8;border:1px solid #E3DCCB;border-radius:20px;box-shadow:0 24px 60px rgba(28,42,49,.14);overflow:hidden}
+.mr-ui-bar{background:#1C2A31;color:#F7F4ED;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.mr-ui-bar b{font-family:serif;letter-spacing:.1em}
+.mr-ui-bar span{color:#C9BFA6}
+.mr-ui-body{display:grid;grid-template-columns:130px 1fr;min-height:300px}
+.mr-ui-side{border-right:1px solid #E3DCCB;padding:16px 0;background:#F7F4ED}
+.mr-ui-side div{padding:10px 18px;font-size:14px;color:#2C3D45}
+.mr-ui-side div.on{color:#A2312C;font-weight:700;border-right:3px solid #A2312C;background:#FFFDF8}
+.mr-ui-main{padding:20px}
+.mr-ui-main h4{margin:0 0 12px;font-family:serif;font-size:18px}
+.mr-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #EDE6D6;font-size:14px}
+.mr-row i{font-style:normal;color:#A2312C;font-weight:700;white-space:nowrap}
+.mr-row em{font-style:normal;color:#7A7261;white-space:nowrap}
+.mr-split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:48px 0;border-top:1px solid #E3DCCB}
+.mr-split.rev>.mr-ui{order:-1}
+.mr-split h3{font-family:serif;font-size:30px;margin:8px 0 12px}
+.mr-split ul{margin:0;padding-left:18px;line-height:2}
+@media(max-width:860px){.mr-hero,.mr-split{grid-template-columns:1fr}.mr-hero h1{font-size:36px}.mr-split.rev>.mr-ui{order:0}.mr-ui-body{grid-template-columns:100px 1fr}}
+
+/* pilot service landing upgrade */
+.landing-lede{font-size:17px;color:#5A6B73;margin:-14px 0 28px}
+.landing-grid4{grid-template-columns:repeat(4,1fr)}
+.landing-faq{margin-top:28px;background:#FFFDF8;border:1px solid #E3DDD0;border-radius:16px;padding:28px}
+.landing-faq h3{font-size:16px;margin:0 0 10px;color:#A2312C}
+.landing-faq details{border-top:1px solid #EDE7DA;padding:12px 0}
+.landing-faq summary{cursor:pointer;font-weight:600;font-size:15px}
+.landing-faq p{margin:8px 0 0;font-size:15px;line-height:1.65;color:#3D4F58}
+.cl-svc{font-size:14px;color:#A2312C;margin:6px 0 10px}
+@media(max-width:1100px){.landing-grid4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.landing-grid4{grid-template-columns:1fr}}
