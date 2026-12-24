@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SINGLE = os.path.join(HERE, "_src", "single.html")
 DUMP_TPL = os.path.join(HERE, "_src", "dump-{lang}.html")
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-BASE = "https://ziwugroup.com"
+BASE = "https://www.ziwugroup.com"
 
 LANGS = ["zh", "en"]
 PAGES = ["home", "services", "legal", "guides", "about", "privacy"]
