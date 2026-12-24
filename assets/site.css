@@ -2364,3 +2364,10 @@ main .consult-row--center+.contact-line+.consult-demo{display:block;margin:14px 
 .article-body h2{margin-top:38px}
 @media(max-width:900px){.lib-grid{grid-template-columns:1fr 1fr}.calc-box{grid-template-columns:1fr}}
 @media(max-width:640px){.lib-grid{grid-template-columns:1fr}.lib-table th,.lib-table td{padding:11px 10px;font-size:14px}}
+/* GEO-DIRECT-START */
+.geo-direct{background:#F7F4ED;border-top:1px solid rgba(28,42,49,.12);padding:56px 24px}
+.geo-direct-in{max-width:920px;margin:0 auto;color:#2C3D45;line-height:1.8}
+.geo-direct h2{font-size:28px;margin:0 0 18px;color:#1C2A31}
+.geo-direct p{margin:0 0 12px}
+@media(max-width:640px){.geo-direct{padding:40px 20px}.geo-direct h2{font-size:24px}}
+/* GEO-DIRECT-END */
