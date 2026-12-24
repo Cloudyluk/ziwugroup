@@ -2386,3 +2386,10 @@ header.nav .nav-right{margin-left:auto}
 header.nav .brand .seal,footer .f-brand .brand .seal{width:38px;height:38px;flex:none;display:block}
 header.nav .brand .seal svg,footer .f-brand .brand .seal svg{width:100%;height:100%;display:block}
 header.nav .brand{text-decoration:none}
+/* Menu tight against logo */
+header.nav .nav-in{gap:20px}
+header.nav .navlinks{margin-left:0;gap:18px}
+header.nav .nav-right{margin-left:auto}
+@media(max-width:1240px){header.nav .nav-in{gap:14px}header.nav .navlinks{gap:13px}}
+@media(max-width:1080px){header.nav .nav-in{gap:12px}header.nav .navlinks{gap:11px}}
+@media(max-width:960px){header.nav .nav-in{gap:12px}header.nav .nav-right{margin-left:auto}}
