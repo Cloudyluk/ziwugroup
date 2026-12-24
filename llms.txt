@@ -54,3 +54,7 @@
 - Refer a friend: https://www.ziwugroup.com/en/refer/
 - 常见问题解答: https://www.ziwugroup.com/faq/（代理记账、纳税申报、收费、开票、外贸、制造业成本核算、法律与知识产权）
 - FAQ: https://www.ziwugroup.com/en/faq/
+- 合规日历: https://www.ziwugroup.com/compliance-calendar/（增值税、企业所得税、个人所得税、社保公积金、工商年报、出口退税与知识产权常规期限，按纳税人类型与月份列明；遇法定节假日顺延，以当年公告为准）
+- Compliance calendar: https://www.ziwugroup.com/en/compliance-calendar/
+- 工商年报: https://www.ziwugroup.com/annual-report/（每年 1 月 1 日至 6 月 30 日国家企业信用信息公示系统报送，股东出资、资产状况、对外投资、网站网店与社保核对填报，与税务申报、汇算清缴一致性核对；逾期列入经营异常名录）
+- Annual report filing: https://www.ziwugroup.com/en/annual-report/

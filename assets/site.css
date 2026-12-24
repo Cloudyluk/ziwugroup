@@ -2260,3 +2260,83 @@ img{max-width:100%}
 .faq-list details p{margin:0;padding:0 42px 24px 0;color:#2C3D45;line-height:1.8}
 .faq-list a{color:#A2312C;text-underline-offset:4px}
 @media(max-width:640px){.faq-hero{padding:64px 0 52px}.faq-hero h1{font-size:38px}.faq-intro{font-size:17px}.faq-sec{padding-top:48px}.faq-sec h2{font-size:30px}.faq-list details{padding:0 20px}.faq-list summary{font-size:16.5px;padding:19px 36px 19px 0}.faq-list details p{padding-right:0}}
+
+/* compliance calendar */
+.cal-wrap{max-width:1100px}
+.cal-sec{background:#FFFDF8;padding:72px 0}
+.cal-sec-alt{background:#F7F4ED}
+.cal-sec h2{margin:0 0 18px;font-size:36px;line-height:1.25;color:#1C2A31}
+.cal-sub{max-width:820px;margin:0 0 30px;color:#2C3D45;line-height:1.8;font-size:16.5px}
+.cal-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 40px}
+.cal-tab{appearance:none;border:1px solid #D8D2C4;background:#FFFDF8;color:#2C3D45;border-radius:999px;padding:12px 24px;font-size:16px;cursor:pointer;font-family:inherit}
+.cal-tab:hover{border-color:#A2312C;color:#A2312C}
+.cal-tab.on{background:#A2312C;border-color:#A2312C;color:#FFFDF8;font-weight:700}
+.cal-group{margin:44px 0 18px;font-size:24px;color:#1C2A31}
+.cal-group:first-of-type{margin-top:0}
+.cal-table-wrap{overflow-x:auto;border:1px solid #E3DDD0;border-radius:16px;background:#FFFDF8}
+.cal-table{width:100%;border-collapse:collapse;min-width:860px;font-size:15px}
+.cal-table th{text-align:left;background:#1C2A31;color:#F7F4ED;padding:16px 18px;font-size:14.5px;letter-spacing:.04em;white-space:nowrap}
+.cal-table td{padding:16px 18px;border-top:1px solid #E3DDD0;color:#2C3D45;line-height:1.65;vertical-align:top}
+.cal-table td:first-child{font-weight:700;color:#1C2A31;min-width:170px}
+.cal-table tbody tr:hover{background:#F7F4ED}
+.cal-months{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cal-month{background:#FFFDF8;border:1px solid #E3DDD0;border-radius:16px;padding:24px}
+.cal-month h3{margin:0 0 14px;font-size:20px;color:#A2312C}
+.cal-month ul{margin:0;padding:0;list-style:none}
+.cal-month li{position:relative;padding:7px 0 7px 16px;color:#2C3D45;line-height:1.6;font-size:15px;border-top:1px solid #EFE9DC}
+.cal-month li:first-child{border-top:none}
+.cal-month li::before{content:"";position:absolute;left:0;top:16px;width:6px;height:6px;border-radius:50%;background:#A2312C}
+@media(max-width:1000px){.cal-months{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.cal-sec{padding:52px 0}.cal-sec h2{font-size:30px}.cal-tabs{gap:8px}.cal-tab{padding:11px 18px;font-size:15px}.cal-table{min-width:0}.cal-table thead{display:none}.cal-table,.cal-table tbody,.cal-table tr,.cal-table td{display:block;width:100%;box-sizing:border-box}.cal-table tr{border-top:1px solid #E3DDD0;padding:10px 0}.cal-table tbody tr:first-child{border-top:none}.cal-table td{border-top:none;padding:6px 18px}.cal-table td::before{content:attr(data-label);display:block;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:#A2312C;margin-bottom:2px}.cal-table td:first-child{font-size:17px;padding-top:12px}.cal-months{grid-template-columns:1fr}}
+
+/* compliance calendar supplement */
+.cal-table{min-width:1020px}
+.cal-quick{min-width:860px}
+.cal-remind{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:820px;background:#F7F4ED;border:1px solid #E3DDD0;border-radius:20px;padding:30px}
+.cal-remind label{display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:700;color:#1C2A31}
+.cal-remind input,.cal-remind select{font:inherit;font-size:16px;font-weight:400;color:#2C3D45;background:#FFFDF8;border:1px solid #D8D2C4;border-radius:12px;padding:13px 15px;box-sizing:border-box;width:100%}
+.cal-remind input:focus,.cal-remind select:focus{outline:2px solid #A2312C;outline-offset:1px;border-color:#A2312C}
+.cal-remind-btn{justify-self:start;border:none;cursor:pointer;font-family:inherit}
+.cal-remind-note{grid-column:1/-1;margin:0;color:#2C3D45;font-size:14.5px;line-height:1.7}
+.cal-checks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cal-check{background:#FFFDF8;border:1px solid #E3DDD0;border-radius:16px;padding:24px}
+.cal-check h3{margin:0 0 10px;font-size:19px;color:#1C2A31}
+.cal-check p{margin:0;color:#2C3D45;line-height:1.75;font-size:15px}
+@media(max-width:1000px){.cal-checks{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.cal-table,.cal-quick{min-width:0}.cal-remind{grid-template-columns:1fr;padding:24px 20px}.cal-remind-btn{width:100%}.cal-checks{grid-template-columns:1fr}}
+
+/* industry hero images */
+.ind-hero-img{margin:56px 0 0}
+.ind-hero-img img{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;object-position:center 58%;border-radius:24px;border:1px solid #E3DDD0;background:#F7F4ED}
+.ind-hero-img figcaption{margin-top:14px;font-size:14px;letter-spacing:.04em;color:#2C3D45}
+.ind-hero-img figcaption::before{content:"";display:inline-block;width:28px;height:3px;background:#A2312C;vertical-align:middle;margin-right:12px}
+@media(max-width:700px){.ind-hero-img{margin-top:40px}.ind-hero-img img{aspect-ratio:4/3;border-radius:18px;object-position:center 62%}.ind-hero-img figcaption{font-size:13.5px}}
+
+/* consult area alignment unified: left hero / centered bottom */
+main .consult-row--left,main .consult-row--center{display:flex;align-items:center;flex-wrap:wrap;gap:14px 28px;margin:0 0 14px}
+main .consult-row--left{justify-content:flex-start;text-align:left}
+main .consult-row--center{justify-content:center;text-align:center}
+main .consult-row--left+.contact-line,main .consult-row--center+.contact-line{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;margin:0;font-size:14px;line-height:1.7;max-width:none}
+main .consult-row--left+.contact-line{justify-content:flex-start;text-align:left}
+main .consult-row--center+.contact-line{justify-content:center;text-align:center}
+main .consult-row--left .consult-demo{margin:0;flex:none}
+main .consult-row--center+.contact-line+.consult-demo{display:block;margin:14px auto 0;text-align:center}
+.fx-hero .consult-row--left{margin-top:32px}
+.stu-hero .bk-hero-l>.consult-row--left,.stu-hero .bk-hero-l>.contact-line{margin:0 0 14px;font-size:14px}
+.stu-hero .bk-hero-l>.contact-line{margin-bottom:0}
+.tx-hero-shot .consult-row--center{margin-top:36px}
+.fx-cta .consult-row--center{margin-top:32px}
+.cta-band .wrap{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:26px}
+.cta-band .contact-cta{flex:none;margin:0;max-width:none;text-align:center}
+.bk-expert .contact-cta{text-align:center}
+.contact-cta--panel{text-align:center}
+@media(max-width:640px){
+ main .consult-row--left,main .consult-row--center{gap:14px;margin-bottom:14px}
+ main .consult-row--left .consult-demo{flex:1 1 100%}
+ .cta-band .wrap{gap:22px}
+}
+
+/* rise/fall colours: red up, green down, grey zero (China convention) */
+.up,.hm-big-table td.up,.hm-big-profit strong em,.bk-exp-delta,.bk-ai-delta,.bk-cf-metric em.up{color:#A2312C}
+.dn,.down,.hm-big-table td.dn,.bk-cf-metric em.dn{color:#2E7D5B}
+.zero,.hm-big-table td.zero,.bk-cf-metric em.zero{color:#8A9499}
