@@ -1914,3 +1914,13 @@ footer{padding:72px 0 0}
 .pr3-path span{color:#fff;border-bottom:2px solid #A2312C;padding-bottom:3px}
 @media(max-width:1000px){.pr3-model-grid{grid-template-columns:repeat(2,1fr)}.pr3-path-grid{grid-template-columns:1fr}}
 @media(max-width:640px){.pr3-basis-big{font-size:23px}.pr3-pane-h{font-size:28px}.pr3-model-grid{grid-template-columns:1fr}}
+
+/* pr3 taxpayer toggle */
+.pr3-controls{display:flex;justify-content:center;align-items:center;gap:28px;flex-wrap:wrap;margin:32px 0 8px}
+.pr3-controls .pr3-seg{margin:0}
+.pr3-controls .pr2-toggle{margin:0}
+.pr3-taxpayer-seg .pr3-seg-btn{padding:10px 24px}
+.pr3-bk-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:920px;margin:0 auto}
+.pr2-card[hidden]{display:none!important}
+.pr3-card.is-selected{border:2px solid #A2312C;box-shadow:0 18px 44px rgba(28,42,49,.12)}
+@media(max-width:900px){.pr3-bk-grid{grid-template-columns:1fr}.pr3-controls{gap:16px}.pr3-taxpayer-seg .pr3-seg-btn{padding:9px 16px;font-size:15px}}

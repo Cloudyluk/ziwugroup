@@ -202,9 +202,9 @@ document.querySelectorAll('.pr2-switch').forEach(function(sw){
     document.querySelectorAll('[data-cycle-y]').forEach(function(e){e.hidden=!year});
   });
 });
-document.querySelectorAll('.pr3-seg-btn').forEach(function(b){
+document.querySelectorAll('[data-adv-cycle]').forEach(function(b){
   b.addEventListener('click',function(){
-    document.querySelectorAll('.pr3-seg-btn').forEach(function(x){x.classList.toggle('on',x===b)});
+    document.querySelectorAll('[data-adv-cycle]').forEach(function(x){x.classList.toggle('on',x===b)});
     var y=b.dataset.advCycle==='y';
     document.querySelectorAll('[data-adv-q]').forEach(function(e){e.hidden=y});
     document.querySelectorAll('[data-adv-y]').forEach(function(e){e.hidden=!y});
@@ -217,3 +217,27 @@ document.querySelectorAll('.pr2-range[data-hint-low]').forEach(function(r){
     hint.textContent=t<0.25?r.dataset.hintLow:(t>0.75?r.dataset.hintHigh:r.dataset.hintMid);
   });
 });
+
+/* pr3 taxpayer toggle: bookkeeping card + tax pane highlight, combines with monthly/yearly */
+(function(){
+  var btns=document.querySelectorAll('[data-taxpayer-btn]');
+  if(!btns.length)return;
+  function setTaxpayer(type){
+    btns.forEach(function(b){
+      var on=b.dataset.taxpayerBtn===type;
+      b.classList.toggle('on',on);
+      b.setAttribute('aria-selected',on?'true':'false');
+    });
+    document.querySelectorAll('[data-taxpayer-card]').forEach(function(c){
+      c.hidden=c.dataset.taxpayerCard!==type;
+    });
+    document.querySelectorAll('[data-taxpayer-tax]').forEach(function(c){
+      c.classList.toggle('is-selected',c.dataset.taxpayerTax===type);
+    });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){setTaxpayer(b.dataset.taxpayerBtn);});
+  });
+  var init=document.querySelector('[data-taxpayer-btn].on');
+  setTaxpayer(init?init.dataset.taxpayerBtn:'general');
+})();
