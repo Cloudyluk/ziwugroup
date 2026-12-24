@@ -1412,3 +1412,24 @@ footer{padding:72px 0 0}
 .smb-video:hover .smb-video-play{background:#F7F4ED}
 .smb-video-brand{position:absolute;left:56px;bottom:44px;font-size:24px;font-weight:600;letter-spacing:.08em}
 @media(max-width:900px){.smb-video{aspect-ratio:4/3;padding:40px 36px}.smb-video-title{font-size:34px}.smb-video-brand{left:36px;bottom:34px;font-size:20px}.smb-video-play{width:72px;height:72px;right:10%}.smb-video-play:after{left:29px;top:22px}}
+
+/* SMB accelerator first-year: left copy + right accordion (Pilot frame) */
+.smb-year{background:#FFFDF8;padding:104px 0}
+.smb-year-grid{display:grid;grid-template-columns:42% 1fr;gap:88px;align-items:start}
+.smb-year-l{padding-top:56px}
+.smb-year-l h2{font-size:48px;line-height:1.32;color:#1C2A31;margin:0 0 32px}
+.smb-year-l p{font-size:19px;line-height:1.9;color:#2C3D45;margin:0 0 44px;max-width:30em}
+.smb-year-btn{display:inline-block;background:#A2312C;color:#FFFDF8;text-decoration:none;font-size:18px;font-weight:600;padding:20px 44px;border-radius:14px}
+.smb-year-btn:hover{background:#8A2723}
+.smb-year-item{border-bottom:1px solid #D8D2C4}
+.smb-year-item summary{display:flex;align-items:center;gap:30px;padding:30px 6px;cursor:pointer;list-style:none}
+.smb-year-item summary::-webkit-details-marker{display:none}
+.smb-year-ic{flex:none;width:78px;height:78px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#F7F4ED;border:1.5px solid #A2312C;border-radius:10px;color:#A2312C}
+.smb-year-ic svg{width:42px;height:42px}
+.smb-year-label{font-size:27px;font-weight:600;color:#1C2A31}
+.smb-year-item summary:hover .smb-year-label{color:#A2312C}
+.smb-year-chev{margin-left:auto;flex:none;width:16px;height:16px;border-right:2.5px solid #A2312C;border-bottom:2.5px solid #A2312C;transform:rotate(45deg);transition:transform .2s}
+.smb-year-item[open] .smb-year-chev{transform:rotate(225deg)}
+.smb-year-item p{margin:0;padding:2px 48px 36px 114px;font-size:17px;line-height:1.9;color:#2C3D45}
+@media(max-width:900px){.smb-year{padding:64px 0}.smb-year-grid{grid-template-columns:1fr;gap:48px}.smb-year-l{padding-top:0}.smb-year-l h2{font-size:36px}.smb-year-l p{margin-bottom:36px}}
+@media(max-width:640px){.smb-year-item summary{gap:20px;padding:24px 2px}.smb-year-ic{width:60px;height:60px}.smb-year-ic svg{width:34px;height:34px}.smb-year-label{font-size:22px}.smb-year-item p{padding:0 8px 30px 82px}}
