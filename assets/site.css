@@ -1924,3 +1924,15 @@ footer{padding:72px 0 0}
 .pr2-card[hidden]{display:none!important}
 .pr3-card.is-selected{border:2px solid #A2312C;box-shadow:0 18px 44px rgba(28,42,49,.12)}
 @media(max-width:900px){.pr3-bk-grid{grid-template-columns:1fr}.pr3-controls{gap:16px}.pr3-taxpayer-seg .pr3-seg-btn{padding:9px 16px;font-size:15px}}
+
+/* Consult button only (phone input removed): centred button + contact line */
+.consult-row{display:flex;justify-content:center;margin:0 0 12px}
+.consult-btn{display:inline-block;background:#A2312C;color:#FFFDF8;border-radius:8px;padding:18px 44px;font-size:17px;line-height:1.4;text-decoration:none;white-space:nowrap}
+.consult-btn:hover{background:#8A2723;color:#FFFDF8}
+.consult-row--cta .consult-btn{padding:16px 36px}
+.consult-row--hm{margin:0 auto 10px}
+.consult-row--tx{margin:48px auto 0}
+.consult-row--tx .consult-btn{border-radius:999px;padding:16px 34px;font-size:16px}
+.stu-hero .consult-btn{padding:20px 48px;border-radius:10px;font-weight:600}
+.consult-row+.contact-line{justify-content:center}
+@media(max-width:640px){.consult-btn{width:100%;box-sizing:border-box;text-align:center;padding:16px 24px}.consult-row--tx{margin-top:36px}}
