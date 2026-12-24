@@ -2340,3 +2340,7 @@ main .consult-row--center+.contact-line+.consult-demo{display:block;margin:14px 
 .up,.hm-big-table td.up,.hm-big-profit strong em,.bk-exp-delta,.bk-ai-delta,.bk-cf-metric em.up{color:#A2312C}
 .dn,.down,.hm-big-table td.dn,.bk-cf-metric em.dn{color:#2E7D5B}
 .zero,.hm-big-table td.zero,.bk-cf-metric em.zero{color:#8A9499}
+
+/* accounting email in footer */
+.f-mail-acct{margin-top:-14px;font-size:13px;color:rgba(247,244,237,.6);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.f-mail-acct .f-mail{font-size:14px}
