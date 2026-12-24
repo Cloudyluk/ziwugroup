@@ -1179,3 +1179,13 @@ a.bk-res-card:hover h3{color:#A2312C}
 .tx-faq details[open] summary::after{content:"\2212"}
 .tx-faq p{margin:14px 0 0;font-size:16px;line-height:1.8;color:#2C3D45;max-width:800px}
 @media(max-width:900px){.tx-plan-grid{grid-template-columns:1fr}.tx-plan h2,.tx-pricing h2,.tx-faq h2{font-size:32px}.tx-plan,.tx-pricing,.tx-faq{padding:56px 0}.tx-ui{margin-top:36px}}
+
+.tx-addwrap{overflow-x:auto;margin:64px auto 0;text-align:left}
+.tx-addtable{width:100%;min-width:760px;border-collapse:collapse;background:#FFFDF8;font-size:16px;color:#1C2A31}
+.tx-addtable th,.tx-addtable td{border:1px solid #E3DDD0;padding:22px 28px;text-align:left;font-weight:400;line-height:1.6}
+.tx-addtable thead th{font-size:18px;font-weight:600;background:#FFFDF8}
+.tx-addtable .tx-addhead th{font-size:32px;font-weight:700;padding:18px 28px;background:#F7F4ED}
+.tx-addtable tbody th{background:#F1EDE2;font-weight:600;width:30%}
+.tx-addtable tbody th a{color:#1C2A31;text-decoration:underline;text-underline-offset:4px}
+.tx-addtable tbody th a:hover{color:#A2312C}
+@media(max-width:900px){.tx-addtable .tx-addhead th{font-size:26px}.tx-addtable th,.tx-addtable td{padding:16px 18px}}
