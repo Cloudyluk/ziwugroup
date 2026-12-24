@@ -23,44 +23,44 @@ PAGES = ["home", "services", "legal", "guides", "about", "privacy"]
 
 META = {
     "home": {
-        "zh": ("子午企业服务 · 财税 · 法律 · 知识产权 | ZIWU / MERIDIAN",
-               "子午企业服务（苏州）有限公司：面向有进出口权的外贸企业与小型制造企业，提供代理记账、出口退税、汇算清缴、合同审查与商标专利。"),
-        "en": ("Meridian Corporate Services · Accounting, Tax and Legal | Suzhou",
-               "Meridian Corporate Services (Suzhou) Co., Ltd. Bookkeeping, export tax refund, annual filing, contracts, trademarks and patents for exporters and small manufacturers in Suzhou."),
+        "zh": ("子午企业服务",
+               "子午企业服务（苏州）有限公司。代理记账、出口退税、汇算清缴、合同审查、商标、专利。"),
+        "en": ("Meridian Corporate Services",
+               "Meridian Corporate Services (Suzhou) Co., Ltd. Bookkeeping, export refunds, annual settlement, contracts, trademarks, patents."),
     },
     "services": {
-        "zh": ("服务清单｜代理记账 · 出口退税 · 汇算清缴 · 设立与注销｜子午企业服务",
-               "按阶段列出的服务清单：建账、日常记账、出口退税、汇算清缴、变更与注销、专项服务。"),
-        "en": ("Services | Bookkeeping, Export Tax Refund, Annual Filing | Meridian",
+        "zh": ("服务项目｜子午企业服务",
+               "设立、存续、变更与升级、退出、专项服务。"),
+        "en": ("Services | Meridian",
                "Services by stage: set-up, monthly bookkeeping, export tax refund, annual filing, changes and deregistration, plus add-on projects."),
     },
     "legal": {
-        "zh": ("法律与知识产权｜合同审查 · 债权 · 用工 · 商标 · 专利｜子午企业服务",
+        "zh": ("法律与知识产权｜子午企业服务",
                "合同审查、应收账款催收、用工制度、商标注册与专利著作权登记，与财税事项在同一张时间表上推进。"),
-        "en": ("Legal and IP | Contracts, Receivables, Employment, Trademarks | Meridian",
+        "en": ("Legal & IP | Meridian",
                "Contract review, receivables, employment policies, trademark and patent filing, scheduled together with your accounting calendar."),
     },
     "guides": {
-        "zh": ("办事指南｜出口退税 · 研发加计 · 发票与税负 · 注销｜子午企业服务",
+        "zh": ("办事指南｜子午企业服务",
                "四篇办事指南：出口退税全流程、研发费用加计扣除、发票与税负、公司注销，写清材料、时点与常见卡点。"),
-        "en": ("Guides | Export Refund, R&D Deduction, Invoicing, Deregistration | Meridian",
+        "en": ("Guides | Meridian",
                "Four practical guides: export tax refund, R&D super-deduction, invoicing and tax burden, company deregistration."),
     },
     "about": {
-        "zh": ("关于子午｜主体 · 做法 · 团队 · 边界｜子午企业服务",
-               "子午企业服务（苏州）有限公司的主体信息、做事方式、团队分工与业务边界，以及我们不做哪些客户。"),
-        "en": ("About Meridian | Entity, Method, Team, Scope",
-               "Who we are, how we work, who does what, and the engagements we do not take."),
+        "zh": ("关于我们｜子午企业服务",
+               "子午企业服务（苏州）有限公司的主体信息、做事方式、人员分工与业务边界，以及我们不做哪些客户。"),
+        "en": ("About | Meridian",
+               "Company name, how we work, who does what, and the engagements we do not take."),
     },
     "privacy": {
-        "zh": ("隐私与条款｜资料怎么收、怎么存、谁能看｜子午企业服务",
+        "zh": ("隐私与条款｜子午企业服务",
                "我们收集哪些资料、用于什么、存在哪里、谁能看到，以及服务条款与责任边界。"),
-        "en": ("Privacy and Terms | How We Collect and Hold Your Data | Meridian",
+        "en": ("Privacy & Terms | Meridian",
                "What we collect, why, where it is stored, who can see it, and the terms of engagement."),
     },
 }
 
-NAV_CLASS = {"services": "nav-list", "legal": "drop-t", "guides": "nav-guides", "about": "nav-about"}
+NAV_CLASS = {"home": "nav-home", "services": "nav-services", "legal": "nav-legal", "guides": "nav-guides", "about": "nav-about"}
 
 
 def page_dir(page, lang):
@@ -372,7 +372,7 @@ EXTRA_CSS = """
 .cf-t{font-family:var(--serif);font-size:14px;color:var(--ink);letter-spacing:.04em}
 .cf-l{display:grid;gap:7px;font-size:11.5px;letter-spacing:.12em;color:var(--grey);font-family:var(--en-sans);text-transform:uppercase}
 .cf-l input,.cf-l select,.cf-l textarea{font-family:var(--sans);font-size:13.5px;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:11px 13px;letter-spacing:0;outline:none;width:100%;border-radius:0;-webkit-appearance:none;appearance:none}
-.cf-l select{background-image:linear-gradient(45deg,transparent 50%,var(--grey) 50%),linear-gradient(135deg,var(--grey) 50%,transparent 50%);background-position:calc(100% - 18px) 19px,calc(100% - 13px) 19px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:34px}
+.cf-l select{background-image:linear-gradient(45deg,transparent 50%,var(--grey) 50%),linear-gradient(135deg,var(--grey) 50%,transparent 50%);background-position:calc(100% - 18px) 19px,calc(100% - 13px) 19px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-:34px}
 .cf-l textarea{resize:vertical;line-height:1.8}
 .cf-l input:focus,.cf-l select:focus,.cf-l textarea:focus{border-color:var(--red)}
 .cf-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -386,13 +386,13 @@ EXTRA_CSS = """
 .sla .sla-t th:nth-child(1),.sla .sla-t td:nth-child(1){width:21%}
 .sla .sla-t th:nth-child(2),.sla .sla-t td:nth-child(2){width:45%}
 .sla .sla-t th:nth-child(3),.sla .sla-t td:nth-child(3){width:34%}
-.sla .sla-t td:nth-child(1){font-family:var(--serif);font-size:13.5px;color:var(--ink);letter-spacing:.04em;padding-right:20px}
-.sla .sla-t td:nth-child(2){color:var(--ink-2);font-family:var(--sans);font-size:13px;line-height:1.85;padding-right:26px;letter-spacing:0}
+.sla .sla-t td:nth-child(1){font-family:var(--serif);font-size:13.5px;color:var(--ink);letter-spacing:.04em;padding-:20px}
+.sla .sla-t td:nth-child(2){color:var(--ink-2);font-family:var(--sans);font-size:13px;line-height:1.85;padding-:26px;letter-spacing:0}
 .sla .sla-t td:nth-child(3){font-size:12px;color:var(--grey);line-height:1.8}
 .sla-n{margin-top:16px;font-size:12.5px;color:var(--grey);line-height:1.95;max-width:860px}
 .sla-n b{color:var(--ink);font-weight:600}
 
-/* ---- 署名 / 接着看 ---- */
+/* ---- 署名 / 相关页面 ---- */
 .byline{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:20px;font-size:11.5px;color:var(--grey);letter-spacing:.04em}
 .byline span{position:relative}
 .rel{margin:56px 0 18px;padding-top:30px;border-top:1px solid var(--line);display:grid;gap:0}
@@ -404,9 +404,9 @@ EXTRA_CSS = """
 
 /* ---- multipage ---- */
 a.lang{text-decoration:none;display:inline-flex}
-.navlinks a.on::after{right:0}
+.navlinks a.on::after{:0}
 .faq-a{overflow:hidden}
-@media(max-width:420px){.nav-in{gap:10px}.nav-right{gap:12px}.lang{font-size:12px;padding:6px 9px}.brand-txt b{font-size:15px}}
+@media(max-width:420px){.nav-in{gap:10px}.nav-{gap:12px}.lang{font-size:12px;padding:6px 9px}.brand-txt b{font-size:15px}}
 
 /* ---- 面包屑 ---- */
 .crumb{background:var(--bone);border-bottom:1px solid var(--line-2)}
@@ -448,7 +448,7 @@ a.lang{text-decoration:none;display:inline-flex}
 /* ---- 移动端固定联系条 ---- */
 .mbar{display:none}
 @media(max-width:960px){
-  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;gap:10px;
+  .mbar{display:flex;position:fixed;left:0;:0;bottom:0;z-index:70;gap:10px;
         background:rgba(255,253,248,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);
         padding:9px 14px calc(9px + env(safe-area-inset-bottom))}
   .mbar a{flex:1;text-align:center;padding:11px 0;font-size:13.5px;color:var(--ink);border:1px solid var(--line)}
@@ -470,7 +470,7 @@ CAL = {}
 CAL["zh"] = """<div class="cal-sec">
         <div class="sec-head">
           <div><span class="num">申报日历</span><h2 style="margin-top:10px">一年里哪些日子不能错过</h2></div>
-          <p class="note">按苏州工业园区常见口径整理，遇法定节假日顺延；以电子税务局与社保经办机构的当期公告为准。</p>
+          <p class="note">苏州工业园区口径。遇法定节假日顺延。</p>
         </div>
         <table class="cal">
           <thead><tr><th>事项</th><th>期限</th><th>容易踩的坑</th></tr></thead>
@@ -488,20 +488,20 @@ CAL["zh"] = """<div class="cal-sec">
       </div>"""
 CAL["en"] = """<div class="cal-sec">
         <div class="sec-head">
-          <div><span class="num">Filing calendar</span><h2 style="margin-top:10px">The dates that cannot slip</h2></div>
-          <p class="note">Based on common practice in Suzhou Industrial Park. Deadlines move to the next working day after public holidays; the e-tax bureau notice for the period governs.</p>
+          <div><span class="num">Filing calendar</span><h2 style="margin-top:10px">Filing calendar</h2></div>
+          <p class="note">Suzhou Industrial Park practice. Public holidays shift deadlines.</p>
         </div>
         <table class="cal">
-          <thead><tr><th>Item</th><th>Deadline</th><th>Where it goes wrong</th></tr></thead>
+          <thead><tr><th>Item</th><th>Deadline</th><th>Notes</th></tr></thead>
           <tbody>
-            <tr><td>VAT and surcharges (general taxpayer)</td><td>By the 15th of the next month</td><td>Input invoices that arrive late cannot be credited that month; do not leave them all to December</td></tr>
-            <tr><td>VAT (small-scale taxpayer)</td><td>By the 15th after quarter end</td><td>Monthly or quarterly follows your tax registration and can change mid-year</td></tr>
-            <tr><td>Corporate income tax prepayment</td><td>By the 15th after quarter end</td><td>Filed with VAT; filing VAT alone does not cover it</td></tr>
-            <tr><td>Payroll individual income tax</td><td>By the 15th of the next month</td><td>A new hire missing from the roster needs a written explanation when filed late</td></tr>
-            <tr><td>Social insurance and housing fund changes</td><td>Within the next month's window</td><td>Back payments across months go offline; a break affects settlement and purchase eligibility</td></tr>
-            <tr><td>Annual corporate income tax settlement</td><td>By 31 May of the next year</td><td>Loss carry-forward and R&amp;D super-deduction need the file a month early</td></tr>
-            <tr><td>Annual business registration report</td><td>By 30 June each year</td><td>Miss it and you enter the abnormal operations list; removal takes a procedure</td></tr>
-            <tr><td>Export tax refund filing</td><td>No fixed monthly deadline</td><td>File in the month the documents are complete; clear cross-year files before the April window</td></tr>
+            <tr><td>VAT and surcharges (general taxpayer)</td><td>By the 15th of the next month</td><td>Verify input invoices promptly</td></tr>
+            <tr><td>VAT (small-scale taxpayer)</td><td>By the 15th after quarter end</td><td>Per tax registration</td></tr>
+            <tr><td>Corporate income tax prepayment</td><td>By the 15th after quarter end</td><td>Same period as VAT</td></tr>
+            <tr><td>Payroll individual income tax</td><td>By the 15th of the next month</td><td>Add new hires promptly</td></tr>
+            <tr><td>Social insurance and housing fund changes</td><td>Within the next month's window</td><td>Cross-month back payment offline</td></tr>
+            <tr><td>Annual corporate income tax settlement</td><td>By 31 May of the next year</td><td>Prepare one month early</td></tr>
+            <tr><td>Annual business registration report</td><td>By 30 June each year</td><td>Late filing: abnormal operations list</td></tr>
+            <tr><td>Export tax refund filing</td><td>No fixed monthly deadline</td><td>File when documents complete</td></tr>
           </tbody>
         </table>
       </div>"""
@@ -512,18 +512,18 @@ PREP["zh"] = """<div class="prep">
           <ol>
             <li><b>营业执照</b><span>拍照就行，不用带原件。</span></li>
             <li><b>最近三个月申报表</b><span>或者账套备份，能看出做什么行业、票怎么开。</span></li>
-            <li><b>最近一次对公流水</b><span>看收付节奏，比听描述准。</span></li>
+            <li><b>对公账户流水</b><span>看收付节奏，比听描述准。</span></li>
           </ol>
           <p class="hint">手上没有也不要紧，先说清情况，我们判断要不要往下走。</p>
         </div>"""
 PREP["en"] = """<div class="prep">
-          <span class="k">For a first conversation, bring three things</span>
+          <span class="k">Documents for first meeting</span>
           <ol>
-            <li><b>Business licence</b><span>A photo is enough; no original needed.</span></li>
-            <li><b>Last three months of filings</b><span>Or a bookkeeping backup, which shows the trade and how invoices are issued.</span></li>
-            <li><b>Latest company bank statement</b><span>The payment rhythm tells us more than a description does.</span></li>
+            <li><b>Business licence</b><span></span></li>
+            <li><b>Last three months of filings</b><span></span></li>
+            <li><b>Bank statement</b><span></span></li>
           </ol>
-          <p class="hint">If you do not have them yet, tell us the situation first and we will say whether it is worth going further.</p>
+          <p class="hint"></p>
         </div>"""
 
 
@@ -535,163 +535,163 @@ SLA = {}
 SLA["zh"] = """<div class="sla" id="sla">
         <div class="sec-head">
           <div><span class="num">服务标准</span><h2 style="margin-top:10px">写下来才算标准</h2></div>
-          <p class="note">“及时响应、专业高效”不是标准。下面十一条都带具体天数、具体交付物，也都留痕，季度复盘时逐条对。</p>
+          <p class="note">“及时响应、专业高效”不是标准。下面十一条都带具体天数、具体交付物，也都留痕，季度沟通时逐条对。</p>
         </div>
         <table class="cal sla-t">
           <thead><tr><th>事项</th><th>我们的承诺</th><th>你怎么核对</th></tr></thead>
           <tbody>
             <tr><td>交件提醒</td><td>每月 1 日发当月清单与截止日（3 日）；4 日还没到的，逐项点名</td><td>清单与提醒记录在共享目录里，随时可查</td></tr>
-            <tr><td>申报</td><td>申报期内不压最后一天：截止前 3 个工作日完成提交</td><td>申报回执与提交时间，随月度报表一起给</td></tr>
+            <tr><td>申报</td><td>申报期内不压最后一天：截止前 3 个工作日完成提交</td><td>申报回执</td></tr>
             <tr><td>出表</td><td>资料齐备后 3 个工作日内出月报与三张报表。资料交得早，表就出得早；交得晚则顺延，但不会晚于当月申报截止日</td><td>出表日在你交齐资料后 3 个工作日内，与申报截止日对得起来</td></tr>
             <tr><td>申报前确认</td><td>提交前把应纳税额、关键调整、异常项发你确认；未回复的按上期口径处理并留痕</td><td>确认消息留在双方沟通记录里</td></tr>
             <tr><td>回复</td><td>工作日 18:00 前收到的当日回；之后收到的次日上午回。当天答不清的，直接给结论时间</td><td>电话、邮件、微信记录都在，不靠回忆</td></tr>
             <tr><td>出错更正</td><td>发现差错 2 个工作日内出更正方案；涉及申报的，当月申报期内完成更正</td><td>更正说明书面留档，写清原因与处理</td></tr>
             <tr><td>人员变动</td><td>更换主办会计，提前 5 个工作日书面通知，交接清单双方签字</td><td>交接单给你一份，名字和日期都在上面</td></tr>
             <tr><td>终止与交接</td><td>结束合作后 10 个工作日内交付：账套备份、纸质凭证、申报记录清单、账号交接清单</td><td>交接单列明件数与介质，签收即完成</td></tr>
-            <tr><td>政策与口径</td><td>影响你申报或税负的变化，3 个工作日内书面告知</td><td>附文件名称与文号，你可以自己核</td></tr>
+            <tr><td>政策与口径</td><td>影响你申报或税负的变化，3 个工作日内书面告知</td><td>，你可以自己核</td></tr>
             <tr><td>年度排期</td><td>汇算、工商年报、退税年度节点，提前 30 天启动，给待办清单</td><td>年初给一次全年排期表</td></tr>
             <tr><td>外勤与取件</td><td>苏州工业园区内上门取件，提前一个工作日约；园区外按次报价，路费实报</td><td>取件签收单，写清件数与日期</td></tr>
           </tbody>
         </table>
-        <p class="sla-n"><b>责任划分：</b>因我方原因造成的滞纳金、罚款由我方承担；因资料迟延、信息不实造成的由你方承担。这一条写进委托合同，不只在网页上写着好看。</p>
+        <p class="sla-n"><b>责任划分</b>因我方原因造成的滞纳金、罚款由我方承担；因资料迟延、信息不实造成的由你方承担。这一条写进委托合同，不只在网页上写着好看。</p>
         <p class="sla-n">标准以上面的天数与交付物为准；遇法定节假日与税务机关系统调整，顺延并在事前告知。</p>
       </div>"""
 SLA["en"] = """<div class="sla" id="sla">
         <div class="sec-head">
-          <div><span class="num">Service standards</span><h2 style="margin-top:10px">A standard is something in writing</h2></div>
-          <p class="note">“Prompt and professional” is not a standard. The eleven items below carry specific working days and specific deliverables, all logged, and every one is checked line by line at the quarterly review.</p>
+          <div><span class="num">Service standards</span><h2 style="margin-top:10px"></h2></div>
+          <p class="note"></p>
         </div>
         <table class="cal sla-t">
-          <thead><tr><th>Item</th><th>What we commit to</th><th>How you check it</th></tr></thead>
+          <thead><tr><th>Item</th><th>Standard</th><th>Record</th></tr></thead>
           <tbody>
-            <tr><td>Document reminder</td><td>The month's checklist and deadline (the 3rd) go out on the 1st; anything missing is named item by item on the 4th</td><td>Checklists and reminders sit in the shared folder</td></tr>
-            <tr><td>Filing</td><td>Nothing waits for the last day: filed by 3 working days before the deadline</td><td>Filing receipts and timestamps come with the monthly pack</td></tr>
-            <tr><td>Reporting</td><td>The monthly pack and the three statements within 3 working days of receiving complete documents. Send documents early and the pack comes early; send them late and it moves, but never past that month's filing deadline</td><td>The delivery date falls within 3 working days of the day your documents were complete, and always before the deadline</td></tr>
-            <tr><td>Pre-filing confirmation</td><td>Tax payable, key adjustments and exceptions are sent for your confirmation; without a reply we follow the prior period and keep the record</td><td>The confirmation stays in the shared thread</td></tr>
-            <tr><td>Response</td><td>Messages received before 18:00 on a working day are answered the same day; later ones the next morning. If it cannot be answered that day, you get a time when it will be</td><td>Phone, email and chat records — not memory</td></tr>
-            <tr><td>Correction</td><td>A correction plan within 2 working days of finding an error; where a filing is involved, corrected within that month's window</td><td>A written correction note stating cause and fix</td></tr>
-            <tr><td>Staff changes</td><td>5 working days' written notice before the preparer changes, with a handover list signed by both sides</td><td>You get a copy of the handover sheet</td></tr>
-            <tr><td>End of engagement</td><td>Within 10 working days: ledger backup, paper vouchers, filing record list, account handover list</td><td>The handover sheet states counts and media, signed on receipt</td></tr>
-            <tr><td>Rules and practice</td><td>Changes affecting your filings or tax burden are notified in writing within 3 working days</td><td>The document title and number are supplied so you can check</td></tr>
-            <tr><td>Annual calendar</td><td>Settlement, annual report and refund year-end start 30 days ahead, with a to-do list</td><td>A full-year calendar is given in January</td></tr>
-            <tr><td>Collection visits</td><td>Pickup inside Suzhou Industrial Park on one working day's notice; pickup outside the park arranged in advance</td><td>A signed pickup slip stating items and date</td></tr>
+            <tr><td>Document reminder</td><td>Checklist on the 1st, cutoff 3rd, reminder 4th</td><td>Checklist, reminder records</td></tr>
+            <tr><td>Filing</td><td>Filed 3 working days before deadline</td><td>Filing receipts</td></tr>
+            <tr><td>Reporting</td><td>Within 3 working days of complete documents</td><td></td></tr>
+            <tr><td>Pre-filing confirmation</td><td>Tax payable, adjustments, exceptions confirmed before filing</td><td>Confirmation record</td></tr>
+            <tr><td>Response</td><td>Before 18:00 same day; after, next morning</td><td></td></tr>
+            <tr><td>Correction</td><td>Correction plan within 2 working days</td><td>Correction note</td></tr>
+            <tr><td>Staff changes</td><td>5 working days' written notice</td><td>Handover list</td></tr>
+            <tr><td>End of engagement</td><td>Within 10 working days: ledgers, vouchers, lists</td><td></td></tr>
+            <tr><td>Rules and practice</td><td>Policy changes notified within 3 working days</td><td></td></tr>
+            <tr><td>Annual calendar</td><td>Annual items start 30 days ahead</td><td>Annual calendar</td></tr>
+            <tr><td>Collection visits</td><td>One working day's notice in SIP</td><td></td></tr>
           </tbody>
         </table>
-        <p class="sla-n"><b>Where responsibility sits:</b> late fees and penalties caused by us are ours; those caused by late or inaccurate documents are yours. This sits in the engagement letter, not just on a web page.</p>
-        <p class="sla-n">The days and deliverables above govern. Public holidays and tax system changes shift them, and you are told in advance.</p>
+        <p class="sla-n"><b>Responsibility</b> Penalties caused by us are borne by us; those from late or inaccurate documents by the client.</p>
+        <p class="sla-n">Public holidays shift deadlines.</p>
       </div>"""
 
 DOCS_DATA = {
  "zh": ("从开户到退出，每一件都给你一张纸",
-        "下面按环节列：交什么、什么时候交、你拿什么核。签合同时它作为附件；每次交付按它对件，件数不对当场说。",
+        "下面按环节列：提交资料、什么时候交、你拿什么核。签合同时它作为附件；每次交付按它对件，件数不对当场说。",
         [
-  ("A · 设立与开户", [
-    ("执照与章程", "营业执照正副本、公司章程、股东会决议、法人及股东身份信息登记表", "核名后 3–5 个工作日", "执照上的名称、地址、经营范围与申请完全一致"),
-    ("五枚印章", "公章、财务章、法人章、发票章、合同章，附公安备案回执", "执照下来后 1–2 个工作日", "当场把每枚章盖在回执空白处比对，留存印模"),
-    ("银行基本户", "基本存款账户信息、预留印鉴卡、网银 U 盾与密码函、对账单开通回执", "预约后 1–3 个工作日", "登录网银看账户状态与支付限额，U 盾密码当场改"),
-    ("税务登记", "纳税人识别号与主管税务机关确认表、税种与征收方式核定、申报期起点", "开户后 5 个工作日内", "电子税务局「纳税人信息」与核定表逐项对上"),
-    ("发票资质", "票种核定结果、开票设备或电子发票额度、首次领票回执", "与税务登记同批", "开票系统里核对限额、税率与购方信息"),
-    ("社保与公积金", "单位社保账户、公积金账户开户回执、增减员权限", "首名员工入职前", "登录确认单位编号与扣款账户"),
-    ("收口件", "《开户与登记完成清单》一页：账号、税号、税种、申报期、密码封存袋", "全部办结当日", "对着这张纸逐项打勾，双方签字"),
+  ("设立与开户", [
+    ("执照与章程", "营业执照、公司章程、股东会决议", "核名后 3–5 个工作日", ""),
+    ("五枚印章", "公章、财务章、法人章、发票章、合同章", "执照后 1–2 个工作日", "当场把每枚章盖在回执空白处比对，留存印模"),
+    ("银行基本户", "基本户信息、印鉴卡、网银 U 盾", "预约后 1–3 个工作日", "登录网银看账户状态与支付限额，U 盾密码当场改"),
+    ("税务登记", "纳税人识别号、税种核定", "开户后 5 个工作日内", ""),
+    ("发票资质", "票种核定、电子发票额度", "与税务登记同批", ""),
+    ("社保与公积金", "社保账户、公积金账户", "首名员工入职前", ""),
+    ("收口件", "《开户与登记完成清单》", "全部办结当日", "对着这张纸逐项打勾，双方签字"),
   ]),
-  ("B · 每个月", [
-    ("月度报表", "资产负债表、利润表（含上月与去年同期）", "资料齐备后 3 个工作日内，不晚于当月申报截止日", "与银行流水、开票数据对一遍，差异有说明"),
-    ("申报与完税", "纳税申报表、完税凭证或零申报回执", "申报当日", "回执上的申报日期与税款所属期要能对上"),
-    ("银行调节", "银行存款余额调节表", "与报表同批", "未达账项逐笔列示，超过 3 笔要说明原因"),
-    ("单据回销", "原始单据回销清单：收了多少张、退回多少张、还缺哪张", "交件后 3 个工作日", "缺件清单直接当待办，不用你回忆"),
-    ("发票台账", "开票与认证台账（已开、已认证、作废与红冲）", "每月", "已开票金额与账面收入的差异有逐笔解释"),
+  ("每月", [
+    ("月度报表", "资产负债表、利润表", "资料齐备后 3 个工作日内", ""),
+    ("申报与完税", "纳税申报表、完税凭证", "申报当日", ""),
+    ("银行调节", "银行存款余额调节表", "与报表同批", ""),
+    ("单据回销", "单据回销清单", "交件后 3 个工作日", "缺件清单直接当待办，不用你回忆"),
+    ("发票台账", "开票、认证、作废、红冲台账", "每月", ""),
   ]),
-  ("C · 每季", [
-    ("季度申报", "季度申报回执、企业所得税预缴表", "季度终了 15 日内", "预缴税额与账面利润的差异有测算说明"),
-    ("季度复盘", "一页纸：税负率、毛利率、异常项、下季要动的三件事", "季度终了 20 日内", "上季写的动作，这季看是否落地"),
+  ("每季", [
+    ("季度申报", "季度申报回执、预缴表", "季度终了 15 日内", ""),
+    ("季度沟通", "一页纸：税负率、毛利率、异常项、下季要动的三件事", "季度终了 20 日内", "上季写的动作，这季看是否落地"),
   ]),
-  ("D · 每年", [
-    ("汇算清缴", "年度财务报表、企业所得税年度申报表、纳税调整明细", "次年 5 月 31 日前", "申报表主表与财务报表勾稽一致，调整项各有底稿"),
-    ("备查资料", "备查资料清单与归集表（研发加计、资产损失、优惠事项）", "随汇算交付", "每个优惠或调整项对应一份留存材料"),
-    ("工商年报", "年报回执或公示截图", "6 月 30 日前", "公示系统里能查到当期年报"),
-    ("社保年检", "社保与公积金年度申报回执、残保金申报（如适用）", "按当地时限", "人数、工资总额与账面一致"),
-    ("纸质档案（含原始凭证）", "原始凭证（发票、银行回单、合同与单据）按月装订成册，附记账凭证、账册、报表与档案目录；电子档同步留一份", "原始凭证由我方按月保管，每年集中寄还一次（随年度资料一并寄出）", "寄出前给件数清单与快递单号；签收时按册点件，目录留一份"),
+  ("每年", [
+    ("汇算清缴", "年度财务报表、汇算清缴申报表", "次年 5 月 31 日前", ""),
+    ("备查资料", "备查资料清单、归集表", "随汇算交付", ""),
+    ("工商年报", "年报回执", "6 月 30 日前", ""),
+    ("社保年检", "社保、公积金年度申报回执", "按当地时限", ""),
+    ("纸质档案", "原始凭证按月装订，附记账凭证、账册、报表、目录", "每年寄还一次", ""),
   ]),
-  ("E · 出口业务（有就交）", [
-    ("退税申报", "出口退税申报汇总表、进货与出口明细表", "每批次申报后", "退税额与申报表合计一致"),
-    ("单证备案", "备案目录：报关单、进项发票、装箱单、提单、收汇凭证", "申报同时", "目录编号与纸质/电子档一一对应，抽查能翻到"),
-    ("函调", "函调答复稿与往来记录", "收到函调后 5 个工作日内", "答复口径与账、单、货三者一致"),
-    ("退税款", "退税款到账凭证与到账比对表", "到账后 3 个工作日", "到账金额等于申报应退，差额有解释"),
+  ("出口业务", [
+    ("退税申报", "退税申报汇总表、明细表", "每批次申报后", ""),
+    ("单证备案", "报关单、进项发票、装箱单、提单、收汇凭证", "申报同时", ""),
+    ("函调", "函调答复稿", "收到函调后 5 个工作日内", ""),
+    ("退税款", "到账凭证、比对表", "到账后 3 个工作日", ""),
   ]),
-  ("F · 变更", [
-    ("工商变更", "变更核准通知书、新执照、章程修正案、股东名册更新", "核准后 1–2 个工作日", "变更项逐条核对，看是否全部落地"),
-    ("三方同步", "税务信息变更回执、银行信息变更回执", "变更后 5 个工作日内", "工商、税务、银行三处信息一致"),
-    ("股权事项", "股权转让完税凭证、股东名册与出资信息更新", "与变更同期", "转让价与协议、评估报告一致"),
+  ("变更", [
+    ("工商变更", "变更核准通知书、新营业执照", "核准后 1–2 个工作日", ""),
+    ("三方同步", "税务、银行变更回执", "变更后 5 个工作日内", ""),
+    ("股权事项", "完税凭证、股东名册", "与变更同期", ""),
   ]),
-  ("G · 退出", [
-    ("清税", "清税证明", "注销申请前", "电子税务局状态显示清税完毕"),
-    ("注销", "注销登记核准通知书", "核准后", "公示期起止日与核准日能对上"),
-    ("账户销户", "银行销户回执、社保与公积金销户回执", "执照注销后", "账户余额清零、无欠费"),
-    ("印章缴销", "印章缴销回执", "与销户同批", "五枚章逐一核对，缺一枚写明原因"),
-    ("账套移交", "账套备份、凭证与报表移交清单（凭证与账簿 30 年，年报永久，申报表 10 年）", "最后一次交接", "按年度、按册数点清并签字"),
+  ("退出", [
+    ("清税", "清税证明", "注销申请前", ""),
+    ("注销", "注销核准通知书", "核准后", ""),
+    ("账户销户", "银行、社保、公积金销户回执", "执照注销后", ""),
+    ("印章缴销", "印章缴销回执", "与销户同批", ""),
+    ("账套移交", "账套备份、移交清单。凭证与账簿保存 30 年，申报表 10 年。", "最后一次交接", ""),
   ]),
-  ("H · 专项（按需）", [
-    ("汇算专项", "纳税调整明细、研发加计归集表与备查资料", "交付时", "加计金额与研发辅助账一致"),
-    ("稽查应对", "事实与政策对照说明、补税测算表、陈述申辩稿", "约定期限内", "每个事实点挂着证据编号"),
-    ("融资与投标", "对方清单对应的资料包与已盖章件", "按对方截止日倒排", "对方清单逐项签收，缺项提前说"),
-    ("商标与专利", "受理通知书、注册证或专利证书、缴费凭证", "受理后 / 授权后", "名称、类别、权利人逐项核对"),
-    ("合同审查", "批注稿、风险要点一页纸", "约定时限内", "每处改动都写了理由"),
+  ("专项", [
+    ("汇算专项", "纳税调整明细、研发加计归集表", "交付时", ""),
+    ("稽查应对", "说明材料、补税测算表、陈述申辩稿", "约定期限内", "每个事实点挂着证据编号"),
+    ("融资与投标", "资料包", "按对方截止日倒排", ""),
+    ("商标与专利", "受理通知书、证书、缴费凭证", "受理后 / 授权后", ""),
+    ("合同审查", "批注稿、风险要点一页纸", "约定时限内", ""),
   ]),
  ]),
- "en": ("From account opening to exit, every step ends with paper",
-        "Listed by stage: what you receive, when, and how to check it. This table is an annex to the engagement letter; every delivery is counted against it.",
+ "en": ("Deliverables",
+        "",
         [
-  ("A · SET-UP AND ACCOUNT OPENING", [
-    ("Licence and articles", "Business licence (original and copy), articles of association, shareholder resolution, officer identity forms", "3–5 working days after name approval", "Name, address and scope on the licence match the application exactly"),
-    ("Five seals", "Company, finance, legal representative, invoice and contract seals, with the police filing receipt", "1–2 working days after the licence", "Stamp each seal on the receipt on the spot and keep the imprint"),
-    ("Bank account", "Basic deposit account details, specimen signature card, online banking token and password letter, statement activation receipt", "1–3 working days after booking", "Log in to confirm account status and payment limits; change the token PIN immediately"),
-    ("Tax registration", "Taxpayer ID and competent tax office confirmation, tax types and collection method, first filing period", "Within 5 working days of account opening", "Check the e-tax portal record line by line against the confirmation"),
-    ("Invoice capability", "Approved invoice types, invoicing device or e-invoice quota, first collection receipt", "Same batch as tax registration", "Confirm quota, rates and buyer details in the invoicing system"),
-    ("Social insurance and housing fund", "Employer social insurance account, housing fund account receipts, add/remove staff permission", "Before the first hire", "Log in and confirm unit numbers and the debit account"),
-    ("Closing sheet", "One-page set-up checklist: account numbers, tax ID, tax types, filing periods, sealed password envelope", "On the day everything is done", "Tick every line with us and both sides sign"),
+  ("Set-up and account opening", [
+    ("Licence and articles", "Licence, articles, shareholder resolution", "3–5 working days after name approval", ""),
+    ("Five seals", "Company name, finance, legal representative, invoice, contract seals", "1–2 working days after the licence", ""),
+    ("Bank account", "Account details, specimen card, online banking token", "1–3 working days after booking", ""),
+    ("Tax registration", "Taxpayer ID, tax types", "Within 5 working days of account opening", ""),
+    ("Invoice capability", "Invoice types, e-invoice quota", "Same batch as tax registration", ""),
+    ("Social insurance and housing fund", "Social insurance account, housing fund account", "Before the first hire", ""),
+    ("Closing sheet", "Set-up checklist", "On the day everything is done", ""),
   ]),
-  ("B · EVERY MONTH", [
-    ("Monthly statements", "Balance sheet and income statement, with prior month and same month last year", "Within 3 working days of complete documents; never past the filing deadline", "Tie to bank statements and invoicing data; differences explained"),
-    ("Filings and payment", "Tax returns, payment receipts or nil-filing receipts", "On the filing day", "Filing date and tax period on the receipt must match"),
-    ("Bank reconciliation", "Bank reconciliation statement", "Same batch as statements", "Unreconciled items listed one by one; over three needs a reason"),
-    ("Document return sheet", "Count of documents received, returned and still missing", "3 working days after hand-over", "The missing list is your to-do, no memory needed"),
-    ("Invoice ledger", "Issued, verified, voided and red-flushed invoices", "Monthly", "Any gap between invoiced amount and revenue is explained"),
+  ("Monthly", [
+    ("Monthly statements", "Balance sheet, income statement", "Within 3 working days of complete documents", ""),
+    ("Filings and payment", "Tax returns, payment receipts", "On the filing day", ""),
+    ("Bank reconciliation", "Bank reconciliation statement", "Same batch as statements", ""),
+    ("Document return sheet", "Document return list", "3 working days after hand-over", ""),
+    ("Invoice ledger", "Issued, verified, voided, red-flushed invoices", "Monthly", ""),
   ]),
-  ("C · EVERY QUARTER", [
-    ("Quarterly filing", "Quarterly filing receipts, corporate income tax prepayment form", "Within 15 days of quarter end", "Difference between prepaid tax and book profit is calculated and explained"),
-    ("Quarterly review", "One page: tax burden, gross margin, exceptions, three actions for next quarter", "Within 20 days of quarter end", "Check last quarter's actions against what actually happened"),
+  ("Quarterly", [
+    ("Quarterly filing", "Quarterly receipts, prepayment form", "Within 15 days of quarter end", ""),
+    ("Quarterly meeting", "Tax burden, gross margin, open items", "Within 20 days of quarter end", ""),
   ]),
-  ("D · EVERY YEAR", [
-    ("Annual settlement", "Annual financial statements, annual CIT return, tax adjustment schedule", "By 31 May of the following year", "Return ties to the statements; every adjustment has a working paper"),
-    ("Supporting file", "Retention list for R&D super-deduction, asset losses and incentives", "Delivered with the settlement", "Each incentive or adjustment has its own document"),
-    ("Annual report", "Annual filing receipt or publication screenshot", "By 30 June", "The current year is visible on the public register"),
-    ("Social insurance review", "Annual social insurance and housing fund filings, disability fund return where applicable", "Per local deadlines", "Headcount and payroll total match the books"),
-    ("Paper archive (with source documents)", "Source documents (invoices, bank advices, contracts) bound by month, plus accounting vouchers, ledgers, statements and an archive index; a digital copy is kept alongside", "We hold the source documents month by month and return them once a year with the annual pack", "Count list and courier number before dispatch; count by volume on receipt and keep the index"),
+  ("Annual", [
+    ("Annual settlement", "Annual statements, CIT return", "By 31 May of the following year", ""),
+    ("Supporting file", "Retention list, schedules", "Delivered with the settlement", ""),
+    ("Annual report", "Annual filing receipt", "By 30 June", ""),
+    ("Social insurance review", "Annual social insurance, housing fund filings", "Per local deadlines", ""),
+    ("Paper archive", "Source documents bound monthly, with vouchers, ledgers, statements, index", "Returned once a year", ""),
   ]),
-  ("E · EXPORT WORK (WHERE APPLICABLE)", [
-    ("Refund filing", "Refund summary schedule, purchase and export detail schedules", "After each batch", "Refund total equals the sum of the schedules"),
-    ("Document filing", "Index of declarations, input invoices, packing lists, bills of lading, foreign exchange receipts", "At filing", "Index numbers match the paper or digital files; a spot check can find any one"),
-    ("Enquiry response", "Draft response and correspondence record", "Within 5 working days of the enquiry", "The story matches books, documents and goods"),
-    ("Refund receipt", "Bank credit advice and comparison sheet", "3 working days after receipt", "Amount received equals amount claimed; gaps explained"),
+  ("Export", [
+    ("Refund filing", "Refund summary, detail schedules", "After each batch", ""),
+    ("Document filing", "Declarations, input invoices, packing lists, bills of lading, FX receipts", "At filing", ""),
+    ("Enquiry response", "Draft response", "Within 5 working days of the enquiry", ""),
+    ("Refund receipt", "Credit advice, comparison sheet", "3 working days after receipt", ""),
   ]),
-  ("F · CHANGES", [
-    ("Registration change", "Approval notice, new licence, amended articles, updated shareholder register", "1–2 working days after approval", "Check each changed item actually landed"),
-    ("Three-way sync", "Tax registration change receipt, bank change receipt", "Within 5 working days", "Registration, tax and bank records agree"),
-    ("Equity", "Tax payment certificate for the transfer, updated shareholder and capital records", "Same period", "Price agrees with the agreement and any valuation"),
+  ("Changes", [
+    ("Registration change", "Approval notice, new licence", "1–2 working days after approval", ""),
+    ("Three-way sync", "Tax and bank change receipts", "Within 5 working days", ""),
+    ("Equity", "Tax payment certificate, shareholder register", "Same period", ""),
   ]),
-  ("G · EXIT", [
-    ("Tax clearance", "Tax clearance certificate", "Before applying to deregister", "The e-tax portal shows clearance complete"),
-    ("Deregistration", "Deregistration approval notice", "After approval", "Public notice dates line up with the approval date"),
-    ("Account closure", "Bank closure receipt, social insurance and housing fund closure receipts", "After the licence is cancelled", "Zero balances, no arrears"),
-    ("Seal surrender", "Seal surrender receipt", "Same batch", "All five seals checked; any missing one explained in writing"),
-    ("Records hand-over", "Accounting file backup, voucher and report hand-over list (vouchers and ledgers 30 years, annual reports permanent, returns 10 years)", "Final hand-over", "Counted by year and by volume, signed"),
+  ("Exit", [
+    ("Tax clearance", "Tax clearance certificate", "Before applying to deregister", ""),
+    ("Deregistration", "Deregistration approval notice", "After approval", ""),
+    ("Account closure", "Bank, social insurance, housing fund closure receipts", "After the licence is cancelled", ""),
+    ("Seal surrender", "Seal surrender receipt", "Same batch", ""),
+    ("Records hand-over", "File backup, hand-over list. Vouchers and ledgers 30 years, returns 10 years.", "Final hand-over", ""),
   ]),
-  ("H · PROJECT WORK (AS NEEDED)", [
-    ("Annual settlement project", "Adjustment schedule, R&D super-deduction schedule and supporting file", "On delivery", "Deduction agrees with the R&D auxiliary ledger"),
-    ("Tax audit support", "Facts-to-policy memo, additional tax calculation, statement of defence", "Within the agreed period", "Every fact carries an evidence reference"),
-    ("Financing and tenders", "Document pack matching the counterparty's list, stamped where required", "Working back from their deadline", "Their list signed off item by item; gaps flagged early"),
-    ("Trademarks and patents", "Filing receipt, registration certificate, fee receipts", "After filing / grant", "Name, classes and proprietor checked item by item"),
-    ("Contract review", "Marked-up draft and one-page risk note", "Within the agreed time", "Every change carries its reason"),
+  ("Project work", [
+    ("Annual settlement project", "Adjustment schedule, R&D schedule", "On delivery", ""),
+    ("Tax audit support", "Memo, tax calculation, statement of defence", "Within the agreed period", ""),
+    ("Financing and tenders", "Document pack", "Working back from their deadline", ""),
+    ("Trademarks and patents", "Filing receipt, certificate, fee receipts", "After filing / grant", ""),
+    ("Contract review", "Marked-up draft", "Within the agreed time", ""),
   ]),
  ]),
 }
@@ -701,9 +701,9 @@ def doc_section(lang):
     out = ['<div class="docs" id="docs">',
            '  <div class="sec-head" style="border-top:1px solid var(--line);padding-top:38px">',
            '    <div><span class="num">%s</span><h2 style="margin-top:10px">%s</h2></div>' % (
-               "附录 · 交件清单" if lang == "zh" else "ANNEX · DELIVERABLES", title),
+               "交付清单" if lang == "zh" else "Deliverables", title),
            '    <p class="note">%s <a class="docs-dl" href="{p}assets/deliverables-checklist.pdf" download>%s</a></p>' % (
-               lead, "下载一页版 PDF ↓" if lang == "zh" else "One-page PDF ↓"),
+               lead, "下载 PDF" if lang == "zh" else "Download PDF"),
            '  </div>']
     for gt, rows in groups:
         out.append('  <div class="dxg"><div class="dxg-t">%s</div>' % gt)
@@ -712,14 +712,14 @@ def doc_section(lang):
                        '<div class="dxi-t">%s</div><div class="dxi-c">%s</div></div>' % (h, b, t, c))
         out.append('  </div>')
     out.append('  <p class="docs-n"><b>%s</b>%s</p>' % (
-        "原件寄还后怎么存" if lang == "zh" else "Keeping the originals",
+        "原件寄还后怎么存" if lang == "zh" else "Originals",
         DOCS_NOTE[lang]))
     out.append('</div>')
     return "\n".join(out)
 
 DOCS_NOTE = {
- "zh": "原件寄还后请妥善保存：装订册按年度、月份顺序放进干燥的档案柜，避免拆册、散页、受潮。我们同步留有扫描件，查账、审计、税务核查时可随时调取；但扫描件只能作为参考，不能替代原件——原件遗失会影响税前扣除与稽查举证的责任认定。需要复印或调取，说一声即可，不另外收费。",
- "en": "Once the originals are back with you, keep them properly: bound volumes in year and month order, in a dry cabinet, not unbound or split. We keep a scanned copy and can pull it for bookkeeping queries, audits or tax checks at any time; scans are for reference only and do not replace originals — losing originals affects the burden of proof for deductions and audits. Ask us for copies at any time; no charge.",
+ "zh": "原件寄还后请妥善保存：装订册按年度、月份顺序放进干燥的档案柜，避免拆册、散页、受潮。我们同步留有扫描件，查账、审计、税务核查时可随时调取；但扫描件只能作为参考，不能替代原件——原件遗失会影响税前扣除与稽查举证的责任认定。需要复印或调取时可联系我方。",
+ "en": "Keep originals by year and month. Scanned copies retained by us.",
 }
 DOCS = {k: doc_section(k) for k in ("zh", "en")}
 
@@ -736,12 +736,12 @@ FORM["zh"] = """<form class="cform" id="cform" autocomplete="off">
             <label class="cf-l">主体数量<select name="ent"><option>1 家</option><option>2 家</option><option>3 家以上</option></select></label>
           </div>
           <label class="cf-l">最想先解决的一件事<textarea name="q" rows="3" placeholder="例：换所接手，历史账有半年没补；退税卡在函调；两个主体想合并看数"></textarea></label>
-          <button type="submit" class="cf-btn">生成这封邮件 →</button>
+          <button type="submit" class="cf-btn">发送邮件</button>
           <p class="cf-n">点一下会打开你的邮件客户端，正文已按上面填好，你确认后发出即可。不习惯用邮件，直接打上面的电话。</p>
         </form>"""
 FORM["en"] = """<form class="cform" id="cform" autocomplete="off">
-          <span class="cf-t">Tell us these five things and we can say whether it fits</span>
-          <label class="cf-l">Company<input name="co" type="text" placeholder="Suzhou ... Trading Co., Ltd." required></label>
+          <span class="cf-t">Enquiry</span>
+          <label class="cf-l">Company name<input name="co" type="text" placeholder="Suzhou ... Trading Co., Ltd." required></label>
           <div class="cf-2">
             <label class="cf-l">Industry<select name="ind"><option>Export trading</option><option>Cross-border e-commerce</option><option>Manufacturing</option><option>Import and domestic sales</option><option>Services and technology</option><option>Not sure yet</option></select></label>
             <label class="cf-l">Taxpayer status<select name="tax"><option>Small-scale</option><option>General taxpayer</option><option>Not yet registered</option></select></label>
@@ -750,29 +750,29 @@ FORM["en"] = """<form class="cform" id="cform" autocomplete="off">
             <label class="cf-l">Documents per month<select name="vol"><option>Under 50</option><option>50–200</option><option>Over 200</option></select></label>
             <label class="cf-l">Entities<select name="ent"><option>One</option><option>Two</option><option>Three or more</option></select></label>
           </div>
-          <label class="cf-l">The one thing you want solved first<textarea name="q" rows="3" placeholder="e.g. taking over from another firm with six months unfiled; refund stuck in an enquiry; two entities need consolidated reporting"></textarea></label>
-          <button type="submit" class="cf-btn">Draft this email →</button>
-          <p class="cf-n">This opens your mail client with the body filled in; send it once you have read it. If email is not your habit, call the number above.</p>
+          <label class="cf-l">Matter<textarea name="q" rows="3" placeholder="e.g. taking over from another firm with six months unfiled; refund stuck in an enquiry; two entities need consolidated reporting"></textarea></label>
+          <button type="submit" class="cf-btn">Send email</button>
+          <p class="cf-n"></p>
         </form>"""
 
 BYLINE = {}
-BYLINE["zh"] = '<div class="byline"><span>编写：子午财税团队</span><span>最近更新：2026 年 12 月</span><span>口径：苏州工业园区</span></div>'
-BYLINE["en"] = '<div class="byline"><span>Written by the Meridian tax team</span><span>Last updated December 2026</span><span>Basis: Suzhou Industrial Park practice</span></div>'
+BYLINE["zh"] = '<div class="byline"><span>子午企业服务</span><span>最近更新：2026 年 12 月</span><span>苏州工业园区</span></div>'
+BYLINE["en"] = '<div class="byline"><span>Meridian Corporate Services</span><span>Updated December 2026</span><span>Suzhou Industrial Park</span></div>'
 
 REL = {}
 REL["zh"] = """<div class="rel">
-        <span class="k">接着看</span>
+        <span class="k">相关页面</span>
         <a href="{p}services/"><b>服务清单</b><span>设立到退出，五个阶段各做什么</span></a>
-        <a href="{p}services/#docs"><b>交件清单</b><span>从开户到退出，每一件交什么、怎么核</span></a>
-        <a href="{p}services/#sla"><b>服务标准</b><span>十一条带天数的承诺，附核对方式</span></a>
+        <a href="{p}services/#docs"><b>交件清单</b><span>从开户到退出，每一件提交资料、怎么核</span></a>
+        <a href="{p}services/#sla"><b>服务标准</b><span>十一条带天数的承诺，附记录</span></a>
         <a href="{p}about/"><b>执业与边界</b><span>谁做账、谁复核、我们不接什么</span></a>
       </div>"""
 REL["en"] = """<div class="rel">
         <span class="k">Next</span>
-        <a href="{p}en/services/"><b>Service list</b><span>Formation to exit, five stages</span></a>
-        <a href="{p}en/services/#docs"><b>Deliverables</b><span>From account opening to exit, what arrives and how to check it</span></a>
-        <a href="{p}en/services/#sla"><b>Service standards</b><span>Eleven dated commitments, with how to check each</span></a>
-        <a href="{p}en/about/"><b>Practice and limits</b><span>Who prepares, who reviews, what we decline</span></a>
+        <a href="{p}en/services/"><b>Service list</b><span>Set-up, running, change, exit, project work</span></a>
+        <a href="{p}en/services/#docs"><b>Deliverables</b><span>Deliverables and checks</span></a>
+        <a href="{p}en/services/#sla"><b>Service standards</b><span>Standards and deadlines</span></a>
+        <a href="{p}en/about/"><b>Practice and limits</b><span>Division of work, scope</span></a>
       </div>"""
 
 def crumb(page, lang, prefix):
