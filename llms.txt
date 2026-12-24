@@ -29,3 +29,19 @@
 - R&D super-deduction: https://www.ziwugroup.com/en/rd-credit/
 - 出口退税: https://www.ziwugroup.com/refund/（备案、免退税与免抵退税核算、单证核对、退税申报、函调应对）
 - Export tax refunds: https://www.ziwugroup.com/en/refund/
+- 行业·外贸出口企业: https://www.ziwugroup.com/industries/export/
+- Industry · Exporters: https://www.ziwugroup.com/en/industries/export/
+- 行业·跨境电商: https://www.ziwugroup.com/industries/crossborder/
+- Industry · Cross-border e-commerce: https://www.ziwugroup.com/en/industries/crossborder/
+- 行业·小型制造企业: https://www.ziwugroup.com/industries/manufacturing/
+- Industry · Small manufacturers: https://www.ziwugroup.com/en/industries/manufacturing/
+- 行业·进口内销企业: https://www.ziwugroup.com/industries/import/
+- Industry · Importers: https://www.ziwugroup.com/en/industries/import/
+- 行业·科技企业: https://www.ziwugroup.com/industries/tech/
+- Industry · Tech companies: https://www.ziwugroup.com/en/industries/tech/
+- 行业·商贸零售企业: https://www.ziwugroup.com/industries/retail/
+- Industry · Retail & trading: https://www.ziwugroup.com/en/industries/retail/
+- 行业·专业服务企业: https://www.ziwugroup.com/industries/professional/
+- Industry · Professional services: https://www.ziwugroup.com/en/industries/professional/
+- 行业·初创企业: https://www.ziwugroup.com/industries/startup/
+- Industry · Startups: https://www.ziwugroup.com/en/industries/startup/
