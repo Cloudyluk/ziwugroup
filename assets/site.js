@@ -101,8 +101,8 @@ document.querySelectorAll('.pr2-range').forEach(function(r){
     btn:'ZIWU 财务分析AI',title:'ZIWU 财务分析AI',sub:'Bookkeeping · Tax · Refunds',
     hello:'Hello, this is ZIWU 财务分析AI. Ask about bookkeeping, tax filing, export refunds or fees.',
     quick:['Why is revenue up but cash flow down?','What would two more hires cost?','Which expenses grow faster than revenue?'],
-    ph:'Ask ZIWU 财务分析AI',note:'Automated replies. For complex questions, scan the WeChat QR or call 176 2530 9818.',
-    contact:'Phone / WeChat: 176 2530 9818. Email: service@ziwugroup.com.',
+    ph:'Ask ZIWU 财务分析AI',note:'Automated replies. For complex questions, scan the WeChat QR or call +86 176 2530 9818.',
+    contact:'Phone / WeChat: +86 176 2530 9818. Email: service@ziwugroup.com.',
     rules:[
       [['revenue','cash flow','cash'], 'Revenue up with cash down usually means receivables or inventory grew faster than collections. Our monthly brief lists receivables, inventory and refund progress. Send your figures on WeChat for a closer look.'],
       [['hire','hiring','staff','employee','headcount'], 'Two more hires: salary plus social insurance, housing fund and individual income tax withholding, itemised monthly and yearly. Share the salary levels on WeChat and we will work it out.'],
@@ -113,15 +113,15 @@ document.querySelectorAll('.pr2-range').forEach(function(r){
       [['fee','fees','price','pricing','cost','charge'], 'Fees depend on taxpayer type, document volume, customs declarations and number of entities. See the Pricing page, or call us for a quote.'],
       [['company','register','registration','set up','incorporat'], 'Company formation: name check, registration, seals, bank account, tax registration, customs and foreign-exchange filings.'],
       [['legal','contract','trademark','patent'], 'Legal and IP: contract review, receivables, employment compliance, trademarks and patents, handled with partner law and patent firms.'],
-      [['contact','phone','wechat','email','address','where'], 'Suzhou Industrial Park, 11 Yangfu Rd, W02 Building 9F Rm 901-133. Phone / WeChat 176 2530 9818, email service@ziwugroup.com.']
+      [['contact','phone','wechat','email','address','where'], 'Suzhou Industrial Park, 11 Yangfu Rd, W02 Building 9F Rm 901-133. Phone / WeChat +86 176 2530 9818, email service@ziwugroup.com.']
     ],
     fallback:'Noted. This is an automated reply and cannot cover every case. Please scan the WeChat QR or call us and we will answer directly.'
   }:{
     btn:'ZIWU 财务分析AI',title:'ZIWU 财务分析AI',sub:'代理记账 · 纳税申报 · 出口退税',
     hello:'您好，这里是ZIWU 财务分析AI。代理记账、纳税申报、出口退税、收费方式，都可以直接问。',
     quick:['为什么销售额上升，现金流却下降？','再招两个人，成本多少？','哪些支出增长快于收入？'],
-    ph:'问ZIWU 财务分析AI',note:'自动答复，复杂问题请扫码咨询。电话 / 微信 176 2530 9818',
-    contact:'电话 / 微信：176 2530 9818。邮箱：service@ziwugroup.com。',
+    ph:'问ZIWU 财务分析AI',note:'自动答复，复杂问题请扫码咨询。电话 / 微信 +86 176 2530 9818',
+    contact:'电话 / 微信：+86 176 2530 9818。邮箱：service@ziwugroup.com。',
     rules:[
       [['销售额','现金流','现金'], '销售额上升、现金减少，常见原因是应收账款和存货增长快于回款。月度简报会列明应收、存货与退税进度。把近三个月数据发微信，可逐项核对。'],
       [['招人','招两','员工','人员','社保'], '新增人员成本包括工资、社保、公积金与个税扣缴，月度和年度金额分别列明。把拟定工资发微信，即可测算。'],
@@ -132,7 +132,7 @@ document.querySelectorAll('.pr2-range').forEach(function(r){
       [['收费','费用多少','价格','多少钱'], '收费按纳税人类型、票据量、报关单量和主体数量核定。收费方式页列明计价依据，具体金额电话或微信确认。'],
       [['注册公司','公司设立','开户','营业执照'], '公司设立：核名、工商注册与印章、银行开户、税务信息确认、海关与外汇备案。'],
       [['法律','合同','商标','专利','知识产权'], '法律与知识产权：合同审查、应收账款、用工合规、商标与专利，由合作律所、专利代理机构办理。'],
-      [['联系','电话','微信','邮箱','地址','在哪'], '地址：苏州工业园区扬富路11号W02幢9楼901-133室。电话 / 微信 176 2530 9818，邮箱 service@ziwugroup.com。'],
+      [['联系','电话','微信','邮箱','地址','在哪'], '地址：苏州工业园区扬富路11号W02幢9楼901-133室。电话 / 微信 +86 176 2530 9818，邮箱 service@ziwugroup.com。'],
       [['申报','纳税','增值税','个税'], '纳税申报：增值税一般纳税人每月15日前、小规模纳税人按季季后15日前；企业所得税季预缴、个税扣缴按期申报，申报期前提醒缺件。']
     ],
     fallback:'已收到。自动答复覆盖有限，复杂问题请扫码加微信或直接来电，我们当面答复。'
