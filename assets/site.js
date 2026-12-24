@@ -1,0 +1,49 @@
+
+(function () {
+  var links = document.getElementById('navLinks');
+  var burger = document.getElementById('burger');
+  if (burger && links) {
+    burger.addEventListener('click', function () {
+      links.classList.toggle('open');
+      var en = document.documentElement.lang === 'en';
+      burger.textContent = links.classList.contains('open') ? (en ? 'Close' : '关闭') : (en ? 'Menu' : '菜单');
+    });
+  }
+  // 移动端：先展开「服务」子菜单再进页面
+  var narrow = window.matchMedia('(max-width:960px)');
+  document.querySelectorAll('.navlinks .drop > a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var drop = a.parentElement;
+      if (narrow.matches && !drop.classList.contains('open')) {
+        e.preventDefault();
+        drop.classList.add('open');
+      }
+    });
+  });
+  document.querySelectorAll('#navLinks a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (links && !narrow.matches) links.classList.remove('open');
+    });
+  });
+  // FAQ 手风琴
+  document.addEventListener('click', function (e) {
+    var q = e.target.closest && e.target.closest('.faq-q');
+    if (!q) return;
+    var item = q.parentElement, wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(function (i) { i.classList.remove('open'); });
+    if (!wasOpen) item.classList.add('open');
+  });
+  // 服务页左侧阶段导航跟随
+  var idx = document.getElementById('svIndex');
+  if (idx) {
+    var stages = [].slice.call(document.querySelectorAll('#svList .stage'));
+    var marks = [].slice.call(idx.querySelectorAll('a'));
+    var tick = function () {
+      var cur = stages.length ? stages[0].id : '';
+      stages.forEach(function (st) { if (st.getBoundingClientRect().top <= 160) cur = st.id; });
+      marks.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + cur); });
+    };
+    window.addEventListener('scroll', tick, { passive: true });
+    tick();
+  }
+})();

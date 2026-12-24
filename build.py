@@ -30,9 +30,9 @@ META = {
     },
     "services": {
         "zh": ("服务清单｜代理记账 · 出口退税 · 汇算清缴 · 设立与注销｜子午企业服务",
-               "按阶段列出的服务清单与价格：建账、日常记账、出口退税、汇算清缴、变更与注销、专项加购，月费与按件价目公开。"),
+               "按阶段列出的服务清单：建账、日常记账、出口退税、汇算清缴、变更与注销、专项服务。"),
         "en": ("Services | Bookkeeping, Export Tax Refund, Annual Filing | Meridian",
-               "Services and prices by stage: set-up, monthly bookkeeping, export tax refund, annual filing, changes and deregistration, plus add-on projects."),
+               "Services by stage: set-up, monthly bookkeeping, export tax refund, annual filing, changes and deregistration, plus add-on projects."),
     },
     "legal": {
         "zh": ("法律与知识产权｜合同审查 · 债权 · 用工 · 商标 · 专利｜子午企业服务",
@@ -528,98 +528,8 @@ PREP["en"] = """<div class="prep">
 
 
 FEEEX = {}
-FEEEX["zh"] = """<div class="feex">
-        <div class="sec-head">
-          <div><span class="num">费用怎么算</span><h2 style="margin-top:10px">六种情形，先自己对一遍</h2></div>
-          <p class="note">月费由四件事决定：纳税人身份、票据量、主体数量、有没有出口。下面按最常见的六种情形列出落位，对不上就把你的数报过来，我们按你的数算。</p>
-        </div>
-        <div class="fcalc">
-          <span class="k">估算顺序</span>
-          <ol>
-            <li><b>定档位</b><span>看纳税人身份与业务类型：小规模、一般纳税人、外贸出口三档</span></li>
-            <li><b>乘主体</b><span>每多一个主体按同档另计；合并报表不另收</span></li>
-            <li><b>加一次性</b><span>汇算、退税申报、变更、注销、知产按下表另算</span></li>
-          </ol>
-        </div>
-        <table class="cal feex-t">
-          <thead><tr><th>情形</th><th>你的数</th><th>月费落位 / 另外要算的</th></tr></thead>
-          <tbody>
-            <tr><td>新设公司 · 首年</td><td>刚领执照，暂未开票或月开票 10 张以内</td><td><b>¥300–500</b><br>含建账、税种核定、开票辅导；首年工商年报按 ¥300–600 另计</td></tr>
-            <tr><td>贸易公司 · 小规模纳税人</td><td>月开票 40 张左右，无进出口</td><td><b>¥300–500</b><br>年报 ¥300–600；这一档一般不需要另做汇算</td></tr>
-            <tr><td>制造企业 · 一般纳税人</td><td>月票据约 120 张，两条产品线</td><td><b>¥800–1,500</b><br>汇算 ¥1,000–3,000；有研发另计 ¥2,000–6,000</td></tr>
-            <tr><td>两个主体 · 一小规模 + 一一般纳税人</td><td>两家各自开票，需要合并看数</td><td><b>¥1,100–2,000</b><br>按主体分别计费后相加；合并报表、内部往来对账不另收</td></tr>
-            <tr><td>外贸出口 · 一般纳税人</td><td>年出口 800 万，每月单证约 25 套</td><td><b>¥1,500–2,500</b><br>退税申报 ¥300–800/票，或按退税额 0.8–1.5%</td></tr>
-            <tr><td>接手 · 历史账有缺口</td><td>换所接手，往年有未补月份</td><td><b>同档月费</b><br>补账按月单列，先出诊断报告再报价；当期申报照常走，不停</td></tr>
-          </tbody>
-        </table>
-        <p class="feex-n">以上为不含税报价区间，实际按体检结果定。开票超份数、税局代开、外勤取票另计，明细见下表。</p>
-
-        <div class="feex-sub">
-          <h3>一次性的几笔，怎么加在一起</h3>
-          <p class="note">一次性项目不在月费里，但也不会临时加价——签合同前就按这三组把总账算给你。</p>
-        </div>
-        <table class="cal feex-t feex-t2">
-          <thead><tr><th>你的打算</th><th>包含哪几项</th><th>合计大致</th></tr></thead>
-          <tbody>
-            <tr><td>年底把账收干净</td><td>汇算清缴 ¥1,000–3,000 ＋ 工商年报 ¥300–600（年费含则免）＋ 有审计需求的审计配合包 ¥2,000–5,000</td><td><b>¥1,300–8,600</b><br>多数企业落在 1,300–3,600</td></tr>
-            <tr><td>准备融资或投标</td><td>贷款材料包 ¥3,000–6,000 ＋ 审计配合包 ¥2,000–5,000 ＋ 需要时的报表梳理（含在包内）</td><td><b>¥5,000–11,000</b><br>按银行或招标方的清单裁剪</td></tr>
-            <tr><td>公司不做了，退干净</td><td>一般注销（含清税、公告）¥3,000–8,000 ＋ 海关注销 ¥1,000–2,500（有进出口权才收）＋ 社保减员与银行销户（含在注销内）</td><td><b>¥3,000–10,500</b><br>简易注销条件符合时为 ¥1,500–3,000</td></tr>
-            <tr><td>换个区或换个股东</td><td>跨区迁移 ¥2,000–4,000 ／ 股权转让 ¥800–2,000 ＋ 变更登记 ¥500–1,500</td><td><b>¥1,300–5,500</b><br>迁移与股权转让同时做的按两项相加</td></tr>
-          </tbody>
-        </table>
-        <p class="feex-n">区间上限对应复杂情形：多税种欠申报、跨区、外资股东、需要登报公告等。报价前给你一页明细，写清做什么、做几次、超出怎么算，有效期 30 天。</p>
-
-        <div class="feex-sub">
-          <h3>单项价目</h3>
-          <p class="note">不打包时怎么收。月费客户按此表执行，不因单次委托另设门槛。</p>
-        </div>
-      </div>"""
-FEEEX["en"] = """<div class="feex">
-        <div class="sec-head">
-          <div><span class="num">How the fee is built</span><h2 style="margin-top:10px">Six cases, check your own numbers</h2></div>
-          <p class="note">Four things set the monthly fee: taxpayer status, document volume, number of entities and whether you export. Six common cases are below. If yours is not among them, send your figures and we will quote against them.</p>
-        </div>
-        <div class="fcalc">
-          <span class="k">How to estimate</span>
-          <ol>
-            <li><b>Pick the tier</b><span>Small-scale, general taxpayer or exporter</span></li>
-            <li><b>Multiply by entities</b><span>Each additional entity is charged at the same tier; consolidated reporting is included</span></li>
-            <li><b>Add one-offs</b><span>Settlement, refund filings, changes, deregistration and IP are priced separately</span></li>
-          </ol>
-        </div>
-        <table class="cal feex-t">
-          <thead><tr><th>Situation</th><th>Your numbers</th><th>Where the monthly fee lands / extras</th></tr></thead>
-          <tbody>
-            <tr><td>Newly incorporated · first year</td><td>Licence just issued, no invoicing yet or under 10 a month</td><td><b>¥300–500</b><br>Includes set-up, tax registration and invoicing coaching; first annual report ¥300–600</td></tr>
-            <tr><td>Trading company · small-scale</td><td>About 40 invoices a month, no imports or exports</td><td><b>¥300–500</b><br>Annual report ¥300–600; no separate settlement fee at this scale</td></tr>
-            <tr><td>Manufacturer · general taxpayer</td><td>About 120 documents a month, two product lines</td><td><b>¥800–1,500</b><br>Settlement ¥1,000–3,000; R&amp;D claim ¥2,000–6,000 if applicable</td></tr>
-            <tr><td>Two entities · one small-scale, one general</td><td>Both invoice separately, consolidated view needed</td><td><b>¥1,100–2,000</b><br>Each entity charged at its own tier and added; consolidated statements and intercompany reconciliation included</td></tr>
-            <tr><td>Exporter · general taxpayer</td><td>¥8m exports a year, about 25 document sets a month</td><td><b>¥1,500–2,500</b><br>Refund filing ¥300–800 per set, or 0.8–1.5% of the refund</td></tr>
-            <tr><td>Takeover · gaps in the history</td><td>Switching firms, prior months not closed</td><td><b>Same tier</b><br>Backlog priced per month after a diagnostic; current filings continue meanwhile</td></tr>
-          </tbody>
-        </table>
-        <p class="feex-n">Ranges exclude tax and are set after the diagnostic. Excess invoicing, bureau-issued invoices and site visits are charged separately, as listed below.</p>
-
-        <div class="feex-sub">
-          <h3>How the one-off items add up</h3>
-          <p class="note">One-offs sit outside the monthly fee, and they are not added later as a surprise. Before signing, we total them up in one of these three ways.</p>
-        </div>
-        <table class="cal feex-t feex-t2">
-          <thead><tr><th>What you are doing</th><th>What it includes</th><th>Rough total</th></tr></thead>
-          <tbody>
-            <tr><td>Closing the year properly</td><td>Settlement ¥1,000–3,000 + annual report ¥300–600 (waived if in the annual fee) + audit support pack ¥2,000–5,000 if an audit is needed</td><td><b>¥1,300–8,600</b><br>Most companies land at 1,300–3,600</td></tr>
-            <tr><td>Raising finance or tendering</td><td>Loan pack ¥3,000–6,000 + audit support pack ¥2,000–5,000 + statement clean-up, included in the packs</td><td><b>¥5,000–11,000</b><br>Trimmed to the bank or tender checklist</td></tr>
-            <tr><td>Closing the company down</td><td>Ordinary deregistration incl. tax clearance and notice ¥3,000–8,000 + customs closure ¥1,000–2,500 (exporters only) + social insurance and bank closure, included</td><td><b>¥3,000–10,500</b><br>Simplified route where eligible: ¥1,500–3,000</td></tr>
-            <tr><td>Moving district or changing shareholders</td><td>Cross-district move ¥2,000–4,000 / equity transfer ¥800–2,000 + registration change ¥500–1,500</td><td><b>¥1,300–5,500</b><br>Doing both: add the two together</td></tr>
-          </tbody>
-        </table>
-        <p class="feex-n">The top of each range covers complexity: multiple unfiled periods, cross-district moves, foreign shareholders, newspaper notices. A one-page breakdown comes before the quote, stating what is done, how many times, and how overruns are charged. Valid 30 days.</p>
-
-        <div class="feex-sub">
-          <h3>Item prices</h3>
-          <p class="note">How single items are charged when they are not bundled. Monthly-fee clients are billed against this list, with no separate minimum.</p>
-        </div>
-      </div>"""
+FEEEX["zh"] = ""
+FEEEX["en"] = ""
 
 SLA = {}
 SLA["zh"] = """<div class="sla" id="sla">
@@ -664,7 +574,7 @@ SLA["en"] = """<div class="sla" id="sla">
             <tr><td>End of engagement</td><td>Within 10 working days: ledger backup, paper vouchers, filing record list, account handover list</td><td>The handover sheet states counts and media, signed on receipt</td></tr>
             <tr><td>Rules and practice</td><td>Changes affecting your filings or tax burden are notified in writing within 3 working days</td><td>The document title and number are supplied so you can check</td></tr>
             <tr><td>Annual calendar</td><td>Settlement, annual report and refund year-end start 30 days ahead, with a to-do list</td><td>A full-year calendar is given in January</td></tr>
-            <tr><td>Collection visits</td><td>Pickup inside Suzhou Industrial Park on one working day's notice; outside the park quoted per visit, travel at cost</td><td>A signed pickup slip stating items and date</td></tr>
+            <tr><td>Collection visits</td><td>Pickup inside Suzhou Industrial Park on one working day's notice; pickup outside the park arranged in advance</td><td>A signed pickup slip stating items and date</td></tr>
           </tbody>
         </table>
         <p class="sla-n"><b>Where responsibility sits:</b> late fees and penalties caused by us are ours; those caused by late or inaccurate documents are yours. This sits in the engagement letter, not just on a web page.</p>
@@ -853,7 +763,6 @@ REL = {}
 REL["zh"] = """<div class="rel">
         <span class="k">接着看</span>
         <a href="{p}services/"><b>服务清单</b><span>设立到退出，五个阶段各做什么</span></a>
-        <a href="{p}#pricing"><b>费用怎么算</b><span>三档常见情形，先对一遍你的数</span></a>
         <a href="{p}services/#docs"><b>交件清单</b><span>从开户到退出，每一件交什么、怎么核</span></a>
         <a href="{p}services/#sla"><b>服务标准</b><span>十一条带天数的承诺，附核对方式</span></a>
         <a href="{p}about/"><b>执业与边界</b><span>谁做账、谁复核、我们不接什么</span></a>
@@ -861,7 +770,6 @@ REL["zh"] = """<div class="rel">
 REL["en"] = """<div class="rel">
         <span class="k">Next</span>
         <a href="{p}en/services/"><b>Service list</b><span>Formation to exit, five stages</span></a>
-        <a href="{p}en/#pricing"><b>How the fee is built</b><span>Three common cases to check against</span></a>
         <a href="{p}en/services/#docs"><b>Deliverables</b><span>From account opening to exit, what arrives and how to check it</span></a>
         <a href="{p}en/services/#sla"><b>Service standards</b><span>Eleven dated commitments, with how to check each</span></a>
         <a href="{p}en/about/"><b>Practice and limits</b><span>Who prepares, who reviews, what we decline</span></a>
