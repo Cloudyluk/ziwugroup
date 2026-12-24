@@ -1433,3 +1433,25 @@ footer{padding:72px 0 0}
 .smb-year-item p{margin:0;padding:2px 48px 36px 114px;font-size:17px;line-height:1.9;color:#2C3D45}
 @media(max-width:900px){.smb-year{padding:64px 0}.smb-year-grid{grid-template-columns:1fr;gap:48px}.smb-year-l{padding-top:0}.smb-year-l h2{font-size:36px}.smb-year-l p{margin-bottom:36px}}
 @media(max-width:640px){.smb-year-item summary{gap:20px;padding:24px 2px}.smb-year-ic{width:60px;height:60px}.smb-year-ic svg{width:34px;height:34px}.smb-year-label{font-size:22px}.smb-year-item p{padding:0 8px 30px 82px}}
+
+/* smb industries screenshot layout */
+.smb-industries{background:#FFFDF8;padding:96px 0;text-align:left}
+.smb-ind-grid{display:grid;grid-template-columns:44% 1fr;gap:72px;align-items:center}
+.smb-ind-art{display:block;width:100%;max-width:540px;height:auto;margin:0 0 36px}
+.smb-industries .smb-ind-l h2{font-size:46px;line-height:1.32;margin:0;color:#A2312C;text-align:left}
+.smb-ind-r{display:grid;grid-template-columns:1fr 1fr;gap:58px 44px}
+.smb-ind-item{display:flex;align-items:center;gap:28px;font-size:22px;line-height:1.45;color:#1C2A31}
+.smb-ind-ic{flex:none;width:88px;height:88px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#F7F4ED;border:1.5px solid #A2312C;border-radius:10px;color:#A2312C}
+.smb-ind-ic svg{width:46px;height:46px}
+@media(max-width:900px){.smb-industries{padding:64px 0}.smb-ind-grid{grid-template-columns:1fr;gap:52px}.smb-ind-art{max-width:480px}.smb-industries .smb-ind-l h2{font-size:36px}}
+@media(max-width:640px){.smb-ind-r{gap:36px 22px}.smb-ind-item{gap:16px;font-size:18px}.smb-ind-ic{width:62px;height:62px}.smb-ind-ic svg{width:34px;height:34px}}
+
+/* smb offer details screenshot layout */
+.smb-offer{background:#F7F4ED;padding:96px 0}
+.smb-offer-wrap{max-width:1120px}
+.smb-offer-eyebrow{margin:0 0 22px;font-size:17px;font-weight:600;letter-spacing:.04em;color:#A2312C}
+.smb-offer h2{margin:0 0 48px;font-size:64px;line-height:1.18;color:#1C2A31;text-align:left}
+.smb-offer p:not(.smb-offer-eyebrow){margin:0 0 40px;font-size:21px;line-height:1.9;color:#2C3D45}
+.smb-offer p:last-child{margin-bottom:0}
+.smb-offer a{color:#A2312C;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){.smb-offer{padding:64px 0}.smb-offer h2{font-size:40px;margin-bottom:36px}.smb-offer p:not(.smb-offer-eyebrow){font-size:18px;margin-bottom:32px}}
