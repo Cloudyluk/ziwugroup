@@ -1202,3 +1202,11 @@ a.bk-res-card:hover h3{color:#A2312C}
 .tx-stack-link{margin-top:auto;align-self:flex-start;color:#A2312C;font-size:17px;text-decoration:none;border-bottom:1.5px solid #A2312C;padding-bottom:5px}
 .tx-stack-link:hover{color:#8A2723;border-color:#8A2723}
 @media(max-width:900px){.tx-stack{padding:64px 0}.tx-stack h2{font-size:32px}.tx-stack-grid{grid-template-columns:1fr}.tx-stack-card{padding:44px 32px 36px}.tx-stack-card+.tx-stack-card{border-left:none;border-top:1px solid #E3DDD0}}
+
+/* Operations page: core cards (Pilot frame, Chinese style) */
+.op-core .bk-partner-card h3{color:#1C2A31;margin-bottom:6px}
+.op-ic{width:52px;height:52px;color:#1C2A31;margin-bottom:28px}
+.op-ic .acc{fill:#A2312C;stroke:none}
+.op-sub{font-size:15px!important;color:#7A7568!important;margin:0 0 18px!important}
+.op-steps .tx-plan-grid,.op-tools .tx-plan-grid{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.op-steps .tx-plan-grid,.op-tools .tx-plan-grid{grid-template-columns:1fr}}
