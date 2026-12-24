@@ -1799,3 +1799,62 @@ footer{padding:72px 0 0}
 @media(max-width:1100px){.bk-exp-board,.bk-cf-board{padding:36px}.bk-exp-ui,.bk-cf-ui{width:76%}.bk-exp-float,.bk-cf-float{margin-right:-28%}}
 @media(max-width:860px){.bk-exp-ui,.bk-cf-ui{width:84%}.bk-exp-float,.bk-cf-float{margin-right:-14%}}
 @media(max-width:560px){.bk-exp-board,.bk-cf-board{padding:30px 20px 34px}.bk-exp-ui,.bk-cf-ui{width:100%}.bk-exp-float{margin:18px -6px 16px -8px}.bk-cf-float{margin:20px -6px -40px -8px}.hm-big-pair{height:92px}}
+
+/* expense frame squeeze fix: full-width UI card, column minimums, overlay protrudes right only */
+.bk-expense-frame .wrap,.bk-cash-frame .wrap{align-items:center}
+.bk-exp-board{padding:44px 72px 44px 44px}
+.bk-cf-board{padding:44px 72px 76px 44px}
+.bk-exp-ui,.bk-cf-ui{width:100%;min-height:0}
+.bk-exp-float{margin:18px -52px 16px -16px}
+.bk-cf-float{margin:22px -52px -52px -16px}
+.bk-exp-heads,.bk-exp-row{grid-template-columns:minmax(190px,1fr) 72px 72px 84px;column-gap:14px}
+.bk-exp-desc{min-width:0}
+.bk-exp-desc strong,.bk-exp-desc ul{overflow-wrap:normal;word-break:normal}
+.bk-exp-lower .bk-exp-row{padding:14px 0}
+.bk-exp-side,.bk-cf-side,.hm-frame-txt{align-self:center}
+.bk-cf-metric{padding:13px 10px 15px}
+.bk-cf-metric strong{font-size:13px}
+.hm-frame-vis>.tx-ui{width:calc(100% - 88px);margin:44px}
+.hm-frame-vis>.tx-ui .tx-ui-row>span{min-width:0}
+@media(max-width:1180px){
+.bk-expense-frame .wrap,.bk-cash-frame .wrap,.hm-frame-vis{gap:40px}
+.bk-exp-board{padding:36px 60px 36px 36px}
+.bk-cf-board{padding:36px 60px 64px 36px}
+.bk-exp-float{margin-right:-44px}
+.bk-cf-float{margin-right:-44px}
+.bk-exp-heads,.bk-exp-row{grid-template-columns:minmax(160px,1fr) 60px 64px 76px;column-gap:12px}
+.bk-exp-plane,.bk-cf-icon{width:104px;margin-bottom:28px}
+.bk-exp-side h2,.bk-cf-side h2{font-size:34px}
+.bk-cf-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hm-frame-vis::before{width:calc((100% - 40px)*2/3)}
+.hm-frame-vis>.tx-ui{width:calc(100% - 72px);margin:36px}
+}
+@media(max-width:1100px){
+.bk-expense-frame .wrap,.bk-cash-frame .wrap{grid-template-columns:1fr;gap:40px}
+.bk-exp-side{order:-1}
+.hm-frame-vis{grid-template-columns:1fr;gap:36px}
+.hm-frame-vis::before{width:100%;bottom:auto;height:calc(100% - 210px)}
+}
+@media(max-width:760px){
+.bk-exp-heads,.bk-exp-row{grid-template-columns:minmax(150px,1fr) 48px 56px 68px;column-gap:10px}
+.bk-exp-trend{gap:2px}
+.bk-exp-trend i{width:6px}
+.bk-exp-amount{font-size:12.5px}
+}
+@media(max-width:640px){
+.bk-exp-board{padding:24px 28px 28px 16px}
+.bk-cf-board{padding:24px 28px 56px 16px}
+.bk-exp-float{margin:16px -12px 14px -8px;padding:18px 16px 14px}
+.bk-cf-float{margin:18px -12px -40px -8px;padding:18px 16px 14px}
+.bk-exp-heads,.bk-exp-row{grid-template-columns:minmax(150px,1fr) 78px;column-gap:12px}
+.bk-exp-heads span:nth-child(2),.bk-exp-heads span:nth-child(3){display:none}
+.bk-exp-row>.bk-exp-trend,.bk-exp-row>.bk-exp-amount:not(.bk-exp-current){display:none}
+.bk-exp-desc strong{font-size:13.5px}
+.bk-exp-desc ul{font-size:11.5px}
+.bk-exp-lower .bk-exp-row{padding:12px 0}
+.hm-frame-vis>.tx-ui{width:auto;margin:24px 16px}
+.hm-frame-vis::before{height:calc(100% - 230px)}
+}
+@media(max-width:420px){
+.bk-exp-heads,.bk-exp-row{grid-template-columns:minmax(130px,1fr) 72px}
+}

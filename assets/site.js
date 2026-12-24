@@ -167,3 +167,11 @@ document.querySelectorAll('.pr2-range').forEach(function(r){
   panel.querySelector('.zwai-close').addEventListener('click',function(){panel.classList.remove('open');});
   form.addEventListener('submit',function(e){e.preventDefault();var q=input.value.trim();input.value='';ask(q);});
 })();
+
+// 电话号码点击弹微信二维码（居中弹窗，请扫码咨询，可关闭）
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="tel:"]');
+  if (!a) return;
+  var d = document.getElementById('wxqr');
+  if (d && d.showModal) { e.preventDefault(); if (!d.open) d.showModal(); }
+});
