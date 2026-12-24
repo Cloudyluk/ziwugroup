@@ -228,7 +228,7 @@ def ld_home(lang):
            "address": {"@type": "PostalAddress", "streetAddress": "扬富路 11 号 W02 幢 9 楼 901-133 室",
                        "addressLocality": "苏州", "addressRegion": "江苏", "postalCode": "215000",
                        "addressCountry": "CN"},
-           "areaServed": ["苏州", "无锡", "常州", "上海"], "priceRange": "¥300-2500/月"}
+           "areaServed": ["苏州", "无锡", "常州", "上海"], }
     return [svc, faq]
 
 
