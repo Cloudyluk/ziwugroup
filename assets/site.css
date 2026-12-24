@@ -1740,3 +1740,62 @@ footer{padding:72px 0 0}
 .bk-cf-float{margin:24px -6px -44px -8px}
 .hm-frame-vis>.tx-ui{width:auto;margin:28px 20px}
 }
+
+/* Tax hero — centred screenshot layout */
+.tx-hero-shot{background:var(--paper);padding:96px 24px 88px;text-align:center}
+.tx-hero-shot-in{max-width:1120px;margin:0 auto}
+.tx-hero-shot h1{font-family:var(--sans);font-size:64px;font-weight:700;line-height:1.18;letter-spacing:.01em;color:var(--ink);max-width:980px;margin:0 auto}
+.tx-hero-shot h1 span{display:block}
+.tx-hero-shot p{font-size:19px;line-height:1.75;color:var(--ink-2);max-width:980px;margin:36px auto 0}
+.tx-hero-shot p a{color:var(--red);text-decoration:underline;text-underline-offset:4px}
+.tx-hero-form{display:flex;align-items:center;gap:8px;max-width:640px;margin:48px auto 0;padding:6px;background:#fff;border:1px solid var(--line);border-radius:999px}
+.tx-hero-form:focus-within{border-color:var(--red);box-shadow:0 0 0 3px rgba(162,49,44,.12)}
+.tx-hero-form input{flex:1;min-width:0;border:0;background:transparent;padding:14px 24px;font:inherit;font-size:16px;color:var(--ink);outline:none}
+.tx-hero-form button{flex:none;border:0;border-radius:999px;background:var(--red);color:#fff;padding:16px 34px;font:inherit;font-size:16px;cursor:pointer}
+.tx-hero-form button:hover{background:var(--red-2)}
+.tx-hero-form .bk-hero-tip{flex-basis:100%}
+.tx-hero-shot .contact-line{justify-content:center;margin-top:18px;font-size:14px}
+.tx-hero-demo{display:inline-block;margin-top:28px;color:var(--red);font-size:16px;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:900px){.tx-hero-shot{padding:72px 20px 64px}.tx-hero-shot h1{font-size:46px}.tx-hero-shot p{font-size:17px}}
+@media(max-width:640px){.tx-hero-shot{padding:56px 20px 52px}.tx-hero-shot h1{font-size:34px}.tx-hero-shot p{font-size:16px;margin-top:28px}.tx-hero-form{flex-direction:column;align-items:stretch;border-radius:28px;padding:10px;margin-top:36px}.tx-hero-form input{text-align:center;padding:12px}.tx-hero-form button{width:100%}}
+
+/* table height proportion fix: hero card + expense frame */
+.hm-big-card{line-height:1.4;padding:22px 28px 16px}
+.hm-big-head h2{margin-bottom:4px}
+.hm-big-head p{margin-bottom:12px}
+.hm-big-bal{margin-bottom:16px}
+.hm-big-bal span{margin-bottom:4px}
+.hm-big-chart-t{margin-bottom:10px}
+.hm-big-pair{height:92px}
+.hm-big-y{padding-bottom:26px}
+.hm-big-g>span{padding:6px 0 8px}
+.hm-big-legend{margin:10px 0 6px}
+.hm-big-table{line-height:1.4}
+.hm-big-table th,.hm-big-table td{padding:5px}
+.hm-big-note{margin-top:10px}
+.hm-big-float{line-height:1.4}
+.hm-big-mini{height:46px}
+.hm-big-tax ul{line-height:1.7}
+.bk-exp-board,.bk-cf-board{padding:44px}
+.bk-exp-ui,.bk-cf-ui{width:72%;min-height:0;line-height:1.45}
+.bk-exp-rail{padding:22px 0;gap:20px}
+.bk-exp-main,.bk-cf-main{padding:22px 24px 18px 20px}
+.bk-exp-main>h3{font-size:19px;margin-bottom:16px}
+.bk-exp-tab{padding-bottom:10px}
+.bk-exp-float{padding:20px 24px 16px;margin:18px -38% 16px -16px}
+.bk-exp-float h4{font-size:16px;margin-bottom:12px}
+.bk-exp-heads{margin-bottom:8px}
+.bk-exp-desc strong{font-size:14px;margin-bottom:5px}
+.bk-exp-desc ul{font-size:12px;line-height:1.5}
+.bk-exp-lower .bk-exp-row{padding:14px 40px 14px 0}
+.bk-exp-plane,.bk-cf-icon{width:118px;margin-bottom:32px}
+.bk-exp-side h2,.bk-cf-side h2{font-size:38px;margin-bottom:16px}
+.bk-exp-side p,.bk-cf-side p{font-size:18px}
+.bk-cf-main>h3{font-size:19px;margin-bottom:20px}
+.bk-cf-books{margin-bottom:18px}
+.bk-cf-float{padding:22px 26px 18px;margin:22px -38% -48px -16px}
+.bk-cf-y,.bk-cf-bars{height:140px}
+.bk-cf-main .bk-exp-note{margin-top:60px}
+@media(max-width:1100px){.bk-exp-board,.bk-cf-board{padding:36px}.bk-exp-ui,.bk-cf-ui{width:76%}.bk-exp-float,.bk-cf-float{margin-right:-28%}}
+@media(max-width:860px){.bk-exp-ui,.bk-cf-ui{width:84%}.bk-exp-float,.bk-cf-float{margin-right:-14%}}
+@media(max-width:560px){.bk-exp-board,.bk-cf-board{padding:30px 20px 34px}.bk-exp-ui,.bk-cf-ui{width:100%}.bk-exp-float{margin:18px -6px 16px -8px}.bk-cf-float{margin:20px -6px -40px -8px}.hm-big-pair{height:92px}}
