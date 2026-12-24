@@ -2576,3 +2576,62 @@ header.nav .mega-pane{width:100%;box-sizing:border-box;padding:20px 24px 24px;co
   .why-sup-bars{display:flex;height:128px}
   .fx-bars{display:flex;height:110px}
 }
+
+/* ---------- mobile recheck 2026-12-25 r2: crumb/tabs/forms/dialog/tables/icons/footer ---------- */
+@media(max-width:700px){
+  .promo-bar{padding:9px 16px;font-size:13px}
+  .crumb .wrap{flex-wrap:wrap;padding:11px 20px;row-gap:3px}
+  .crumb b{overflow-wrap:break-word}
+  /* tab bars never exceed screen */
+  .why-tabs{flex-wrap:wrap;gap:2px 4px;margin:28px 0 40px}
+  .why-tab{flex:1 1 0;min-width:0;padding:12px 6px;font-size:15.5px;white-space:normal}
+  .pr3-seg{max-width:100%;flex-wrap:wrap;border-radius:24px}
+  .pr3-seg-btn{flex:1 1 auto;padding:10px 16px;font-size:15px;white-space:normal}
+  .pr2-tabs{max-width:100%}
+  .cal-tab,.price-tab{padding:11px 18px;font-size:15px;max-width:100%}
+  .pr3-controls{max-width:100%}
+  /* hero consult forms stack full width */
+  .bk-hero-form,.hm-big-form{flex-direction:column;align-items:stretch}
+  .bk-hero-form input,.hm-big-form input{flex:none;width:100%;max-width:none;min-width:0;box-sizing:border-box}
+  .bk-hero-form button,.hm-big-form button{width:100%;padding:16px 24px;white-space:normal}
+  /* bookkeeping inline flex children (min-width:300px) fit 320px screens */
+  div[style*="min-width:300px"]{min-width:0!important}
+  /* WeChat QR dialog fits small screens incl. padding */
+  dialog#wxqr{box-sizing:border-box!important;width:calc(100vw - 32px)!important;max-width:320px!important;padding:24px 20px!important}
+  dialog#wxqr img{max-width:100%;height:auto}
+  /* wide tables scroll inside, columns not squeezed */
+  .lib-table tbody,.bk-table tbody{display:table;width:100%;min-width:540px;border-collapse:collapse}
+  .bk-ai-table tbody{display:table;width:100%;min-width:460px;border-collapse:collapse}
+  .lib-table th,.lib-table td,.bk-table th,.bk-table td{white-space:normal}
+  /* industry icon list one column, icon proportion kept */
+  .smb-ind-r{grid-template-columns:minmax(0,1fr);gap:26px}
+  .smb-ind-item{gap:18px;font-size:18px;min-width:0}
+  .smb-ind-ic{width:60px;height:60px;flex:0 0 60px}
+  .smb-ind-ic svg{width:32px;height:32px}
+  /* interface mock side rail narrower, main keeps room */
+  .mr-ui-body{grid-template-columns:78px minmax(0,1fr)}
+  .mr-ui-side div{padding:9px 10px;font-size:12.5px;overflow-wrap:break-word}
+  .mr-ui-main{padding:16px 14px;min-width:0}
+  .mr-ui-bar{padding:12px 14px;gap:10px;flex-wrap:wrap}
+  /* charts: bars shrink, labels wrap */
+  .bk-bars{gap:8px}
+  .bk-bar{width:11px}
+  .bk-bar-g{min-width:0}
+  .bk-bar-g span{overflow-wrap:break-word}
+  .hm-big-legend{flex-wrap:wrap;row-gap:4px}
+  .hm-big-legend span{margin-left:0}
+  .bk-bubble{padding:18px 20px;font-size:16px}
+  .bk-bubble.q{margin-left:8%}
+  .bk-bubble.a{margin-right:8%}
+  /* footer social icons bigger tap/visual, wrap */
+  .f-soc{width:36px;height:36px}
+  .f-socials{flex-wrap:wrap}
+  /* form controls */
+  .te-checks label{padding:10px 14px;min-height:44px;box-sizing:border-box}
+  details summary{min-height:44px}
+}
+@media(max-width:420px){
+  header.nav .mega-tab{padding:11px 4px;font-size:15px}
+  .why-tab{font-size:14.5px}
+  .lib-table tbody,.bk-table tbody{min-width:500px}
+}
