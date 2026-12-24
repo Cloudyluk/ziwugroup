@@ -1689,3 +1689,8 @@ footer{padding:72px 0 0}
 .hm-big-line{justify-content:center;margin:0}
 @media(max-width:1280px){.hm-big-profit{right:-24px}.hm-big-tax{left:-24px}.hm-big-ai{right:-8px}}
 @media(max-width:900px){.hm-big-hero{padding:48px 0 56px}.hm-big-hero h1{font-size:38px;margin-bottom:32px}.hm-big-stage{margin-bottom:36px}.hm-big-card{padding:24px 18px 18px;overflow-x:auto}.hm-big-pair{height:110px}.hm-big-float{position:static;width:auto;margin-top:18px}.hm-big-form input{max-width:none}.hm-big-form button{flex:1}}
+
+.bk-intro-shot{background:#F7F4ED;padding:96px 24px}
+.bk-intro-shot h2{font-size:52px;max-width:980px;margin-bottom:32px}
+.bk-intro-shot p{max-width:1040px;font-size:20px;line-height:1.8}
+@media(max-width:900px){.bk-intro-shot{padding:64px 20px}.bk-intro-shot h2{font-size:34px}.bk-intro-shot p{font-size:17px}}
