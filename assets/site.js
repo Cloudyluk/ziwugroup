@@ -47,3 +47,17 @@
     tick();
   }
 })();
+
+// pilot mega menu tabs
+document.querySelectorAll('.mega-panel').forEach(function(panel){
+  var tabs=panel.querySelectorAll('.mega-tab'), panes=panel.querySelectorAll('.mega-pane');
+  tabs.forEach(function(tab){
+    var act=function(){
+      tabs.forEach(function(t){t.classList.toggle('on',t===tab)});
+      panes.forEach(function(p){p.classList.toggle('on',p.dataset.pane===tab.dataset.mega)});
+    };
+    tab.addEventListener('mouseenter',act);
+    tab.addEventListener('click',act);
+    tab.addEventListener('focus',act);
+  });
+});
