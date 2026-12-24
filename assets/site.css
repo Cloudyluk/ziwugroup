@@ -882,3 +882,27 @@ a.bk-tool{text-decoration:none;color:#1C2A31}
 a.bk-tool:hover{border-color:#A2312C}
 .bk-stmts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px}
 @media(max-width:900px){.bk-hero .wrap,.bk-split .wrap{flex-direction:column}.bk-hero-l{flex:none}.bk-hero h1{font-size:36px}.bk-grid3,.bk-grid6,.bk-stmts{grid-template-columns:1fr}.bk-bubble.q{margin-left:6%}.bk-bubble.a{margin-right:6%}}
+
+/* bookkeeping partner + resources frames (screenshot replica, Chinese palette) */
+.bk-partner{background:#F1EDE2;padding:96px 0;text-align:center}
+.bk-partner h2,.bk-resources h2{font-size:44px;line-height:1.25;margin:0 auto 18px;color:#1C2A31}
+.bk-partner-sub{font-size:19px;color:#2C3D45;margin:0 auto 56px;max-width:720px;line-height:1.7}
+.bk-partner-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:left}
+.bk-partner-card{background:#FFFDF8;border-radius:28px;padding:72px 44px 48px;display:flex;flex-direction:column;box-shadow:0 10px 32px rgba(28,42,49,.06)}
+.bk-partner-card h3{font-size:26px;font-weight:600;color:#A2312C;margin:0 0 22px}
+.bk-partner-card p{font-size:17px;line-height:1.85;color:#2C3D45;margin:0 0 36px}
+.bk-partner-link{margin-top:auto;align-self:flex-start;color:#A2312C;font-size:17px;text-decoration:none;border-bottom:1.5px solid #A2312C;padding-bottom:5px}
+.bk-partner-link:hover{color:#8A2723;border-color:#8A2723}
+.bk-resources{background:#F7F4ED;padding:96px 0;text-align:center}
+.bk-resources h2{margin-bottom:56px}
+.bk-res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;text-align:left}
+.bk-res-card{background:#FFFDF8;border-top:6px solid #A2312C;padding:64px 44px 44px;display:flex;flex-direction:column;text-decoration:none;color:#1C2A31;box-shadow:0 10px 32px rgba(28,42,49,.06)}
+.bk-res-card.top-ink{border-top-color:#1C2A31}
+.bk-res-card+.bk-res-card{border-left:1px solid #EDE7DA}
+.bk-res-tag{display:inline-flex;align-items:center;gap:10px;font-size:20px;font-weight:600;color:#A2312C;margin-bottom:34px}
+.bk-res-card.top-ink .bk-res-tag{color:#1C2A31}
+.bk-res-card h3{font-size:32px;line-height:1.35;margin:0 0 22px;color:#1C2A31}
+.bk-res-card p{font-size:17px;line-height:1.8;color:#2C3D45;margin:0 0 64px}
+.bk-res-cat{margin-top:auto;font-size:15px;color:#6B7A80}
+a.bk-res-card:hover h3{color:#A2312C}
+@media(max-width:900px){.bk-partner,.bk-resources{padding:64px 0}.bk-partner h2,.bk-resources h2{font-size:32px}.bk-partner-grid,.bk-res-grid{grid-template-columns:1fr}.bk-partner-card{padding:44px 32px 36px}.bk-res-card{padding:44px 32px 36px}.bk-res-card+.bk-res-card{border-left:none;border-top-width:6px}}
