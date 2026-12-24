@@ -168,10 +168,28 @@ document.querySelectorAll('.pr2-range').forEach(function(r){
   form.addEventListener('submit',function(e){e.preventDefault();var q=input.value.trim();input.value='';ask(q);});
 })();
 
-// 电话号码点击弹微信二维码（居中弹窗，请扫码咨询，可关闭）
+// 电话号码点击：手机直接拨号；电脑、iPad/平板弹微信二维码（居中弹窗，请扫码咨询，可关闭）
+function zwIsPhone() {
+  var ua = navigator.userAgent || '';
+  // iPad（含 iPadOS 桌面 UA）与安卓平板：扫码，不按触摸判断
+  if (/iPad/i.test(ua)) return false;
+  if (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1) return false;
+  if (/Android/i.test(ua) && !/Mobile/i.test(ua)) return false;
+  if (/Tablet|PlayBook|Silk/i.test(ua)) return false;
+  // 手机：iPhone/iPod、安卓手机及其他移动系统
+  if (/iPhone|iPod|Windows Phone|BlackBerry|BB10|webOS|Opera Mini|IEMobile/i.test(ua)) return true;
+  if (/Android/i.test(ua) && /Mobile/i.test(ua)) return true;
+  if (navigator.userAgentData && typeof navigator.userAgentData.mobile === 'boolean') {
+    return navigator.userAgentData.mobile;
+  }
+  // 未知 UA 兜底：触摸设备且屏幕短边为手机尺寸（横屏短边不变，仍拨号）
+  var shortSide = Math.min(window.screen.width || 9999, window.screen.height || 9999);
+  return navigator.maxTouchPoints > 0 && shortSide < 600;
+}
 document.addEventListener('click', function (e) {
   var a = e.target.closest && e.target.closest('a[href^="tel:"]');
   if (!a) return;
+  if (zwIsPhone()) return; // 手机端走 tel: 直接拨号
   var d = document.getElementById('wxqr');
   if (d && d.showModal) { e.preventDefault(); if (!d.open) d.showModal(); }
 });
