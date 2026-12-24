@@ -2414,3 +2414,35 @@ header.nav .mega-pane{width:100%;box-sizing:border-box;padding:20px 24px 24px;co
 @media(max-width:1080px){header.nav .mega-panel{width:min(560px,calc(100vw - 32px))}}
 @media(max-width:1024px){header.nav .mega-panel{width:min(520px,calc(100vw - 32px))}}
 @media(max-width:960px){header.nav .mega-panel{position:static;width:100%;max-width:100%}header.nav .mega-tabs{padding:0 4px}header.nav .mega-pane{padding:8px 4px;grid-template-columns:1fr}}
+
+/* ---------- mobile menu fix 2026-12-25: icon+text one row, scrollable, clear of bottom bar ---------- */
+@media(max-width:960px){
+  header.nav .navlinks.open{
+    max-height:calc(100dvh - 64px - 78px - env(safe-area-inset-bottom));
+    overflow-y:auto;overflow-x:hidden;
+    -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+    padding-bottom:24px;box-sizing:border-box;
+  }
+  header.nav .navlinks.open .drop{width:100%;min-width:0}
+  header.nav .navlinks.open .drop.open .mega-panel{
+    display:flex;flex-direction:column;position:static;transform:none;
+    width:100%;max-width:100%;min-width:0;box-sizing:border-box;
+  }
+  header.nav .mega-tabs{display:flex;flex-direction:row;flex:none;width:100%;box-sizing:border-box}
+  header.nav .mega-tab{flex:1 1 0;min-width:0}
+  header.nav .mega-pane{display:none}
+  header.nav .mega-pane.on{
+    display:grid;grid-template-columns:minmax(0,1fr);
+    width:100%;min-width:0;box-sizing:border-box;padding:8px 4px;
+  }
+  header.nav a.mega-item{
+    display:flex!important;flex-direction:row;align-items:center;
+    gap:12px;width:100%;min-width:0;box-sizing:border-box;
+    min-height:48px;padding:8px 4px;font-size:16px;line-height:1.4;
+  }
+  header.nav a.mega-item>svg.mega-ic{
+    width:26px!important;height:26px!important;
+    flex:0 0 26px!important;max-width:26px;max-height:26px;display:block;
+  }
+  header.nav a.mega-item>span{flex:1 1 auto;min-width:0}
+}
