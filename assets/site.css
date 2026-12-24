@@ -1189,3 +1189,16 @@ a.bk-res-card:hover h3{color:#A2312C}
 .tx-addtable tbody th a{color:#1C2A31;text-decoration:underline;text-underline-offset:4px}
 .tx-addtable tbody th a:hover{color:#A2312C}
 @media(max-width:900px){.tx-addtable .tx-addhead th{font-size:26px}.tx-addtable th,.tx-addtable td{padding:16px 18px}}
+
+/* Tax page: complete finance stack (Pilot frame, Chinese style) */
+.tx-stack{background:#EAF4F4;padding:96px 0;text-align:center}
+.tx-stack h2{font-size:44px;line-height:1.25;margin:0 auto 18px;color:#1C2A31}
+.tx-stack-sub{font-size:19px;color:#2C3D45;margin:0 auto 64px;max-width:820px;line-height:1.7}
+.tx-stack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;text-align:left;border:1px solid #E3DDD0;background:#FFFDF8}
+.tx-stack-card{background:#FFFDF8;padding:64px 44px 48px;display:flex;flex-direction:column}
+.tx-stack-card+.tx-stack-card{border-left:1px solid #E3DDD0}
+.tx-stack-card h3{font-size:28px;font-weight:600;color:#1C2A31;margin:0 0 22px}
+.tx-stack-card p{font-size:17px;line-height:1.85;color:#2C3D45;margin:0 0 40px}
+.tx-stack-link{margin-top:auto;align-self:flex-start;color:#A2312C;font-size:17px;text-decoration:none;border-bottom:1.5px solid #A2312C;padding-bottom:5px}
+.tx-stack-link:hover{color:#8A2723;border-color:#8A2723}
+@media(max-width:900px){.tx-stack{padding:64px 0}.tx-stack h2{font-size:32px}.tx-stack-grid{grid-template-columns:1fr}.tx-stack-card{padding:44px 32px 36px}.tx-stack-card+.tx-stack-card{border-left:none;border-top:1px solid #E3DDD0}}
