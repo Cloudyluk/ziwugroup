@@ -10,10 +10,9 @@
 
 用法：python3 build.py [--rebuild-dumps]
 """
-import os, re, sys, json, shutil, posixpath, subprocess, html
+import os, re, sys, json, posixpath, subprocess, html
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "dist")          # 站点产物：Cloudflare Pages 只发布这一层
 SINGLE = os.path.join(HERE, "_src", "single.html")
 DUMP_TPL = os.path.join(HERE, "_src", "dump-{lang}.html")
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -225,7 +224,7 @@ def ld_home(lang):
     svc = {"@context": "https://schema.org", "@type": "AccountingService",
            "name": "子午企业服务（苏州）有限公司",
            "alternateName": "Meridian Corporate Services (Suzhou) Co., Ltd.",
-           "url": BASE, "email": "service@ziwugroup.com", "telephone": "+86-176-2501-8006",
+           "url": BASE, "email": "service@ziwugroup.com", "telephone": "+86-176-2530-9818",
            "address": {"@type": "PostalAddress", "streetAddress": "扬富路 11 号 W02 幢 9 楼 901-133 室",
                        "addressLocality": "苏州", "addressRegion": "江苏", "postalCode": "215000",
                        "addressCountry": "CN"},
@@ -880,9 +879,9 @@ def crumb(page, lang, prefix):
 
 def mbar(lang):
     if lang == "zh":
-        return ('<div class="mbar"><a class="p" href="tel:+8617625018006">打电话</a>'
+        return ('<div class="mbar"><a class="p" href="tel:+8617625309818">打电话</a>'
                 '<a href="mailto:service@ziwugroup.com">发邮件</a></div>\n')
-    return ('<div class="mbar"><a class="p" href="tel:+8617625018006">Call</a>'
+    return ('<div class="mbar"><a class="p" href="tel:+8617625309818">Call</a>'
             '<a href="mailto:service@ziwugroup.com">Email</a></div>\n')
 
 
@@ -894,16 +893,9 @@ def main():
     ids_by_page = {lang: {p: ids_of(DATA[lang][2][p]) for p in PAGES} for lang in LANGS}
 
     css = slice_between(open(SINGLE, encoding="utf-8").read(), "<style>", "</style>")[7:] + EXTRA_CSS
-    os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
-    # 源素材（og 图、PDF）从仓库 assets/ 拷进 dist/assets/，再由下面生成 css/js
-    for name in sorted(os.listdir(os.path.join(HERE, "assets"))):
-        if name in ("site.css", "site.js"):
-            continue
-        src_fp = os.path.join(HERE, "assets", name)
-        if os.path.isfile(src_fp):
-            shutil.copy2(src_fp, os.path.join(OUT, "assets", name))
-    open(os.path.join(OUT, "assets", "site.css"), "w", encoding="utf-8").write(css)
-    open(os.path.join(OUT, "assets", "site.js"), "w", encoding="utf-8").write(JS)
+    os.makedirs(os.path.join(HERE, "assets"), exist_ok=True)
+    open(os.path.join(HERE, "assets", "site.css"), "w", encoding="utf-8").write(css)
+    open(os.path.join(HERE, "assets", "site.js"), "w", encoding="utf-8").write(JS)
 
     written = 0
     for lang in LANGS:
@@ -937,7 +929,7 @@ def main():
             ) % ("zh-CN" if lang == "zh" else "en", head_for(page, lang, prefix), page,
                  header, crumb(page, lang, prefix), body, footer, mbar(lang), prefix)
 
-            out_dir = os.path.join(OUT, page_dir(page, lang).rstrip("/") or ".")
+            out_dir = os.path.join(HERE, page_dir(page, lang).rstrip("/") or ".")
             os.makedirs(out_dir, exist_ok=True)
             open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8").write(doc)
             written += 1
@@ -950,18 +942,14 @@ def main():
                         '<xhtml:link rel="alternate" hreflang="en" href="%s"/>'
                         '<xhtml:link rel="alternate" hreflang="x-default" href="%s"/></url>'
                         % (canonical(page, lang), canonical(page, "zh"), canonical(page, "en"), canonical(page, "zh")))
-    open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(
+    open(os.path.join(HERE, "sitemap.xml"), "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
         'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n")
-    open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write(
+    open(os.path.join(HERE, "robots.txt"), "w", encoding="utf-8").write(
         "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % BASE)
-    open(os.path.join(OUT, "404.html"), "w", encoding="utf-8").write(NOTFOUND)
-    open(os.path.join(OUT, ".nojekyll"), "w").write("")
-    for name in ("_headers",):
-        src_fp = os.path.join(HERE, "_src", name)
-        if os.path.exists(src_fp):
-            shutil.copy2(src_fp, os.path.join(OUT, name))
+    open(os.path.join(HERE, "404.html"), "w", encoding="utf-8").write(NOTFOUND)
+    open(os.path.join(HERE, ".nojekyll"), "w").write("")
     print("pages written:", written)
 
 
@@ -1029,11 +1017,11 @@ NOTFOUND = """<!DOCTYPE html>
 <main style="max-width:760px;margin:16vh auto;padding:0 28px">
 <p style="font-family:var(--en);font-size:12px;letter-spacing:.24em;color:var(--grey-2)">404</p>
 <h1 class="n404-zh" style="font-family:var(--serif);font-size:32px;letter-spacing:.06em;margin:18px 0 12px">这一页不在子午线上</h1>
-<p class="n404-zh" style="color:var(--grey);line-height:1.9">链接可能已经调整。回到首页，或者直接打电话 <a href="tel:+8617625018006" style="color:var(--red)">+86 176 2501 8006</a>。</p>
+<p class="n404-zh" style="color:var(--grey);line-height:1.9">链接可能已经调整。回到首页，或者直接打电话 <a href="tel:+8617625309818" style="color:var(--red)">+86 176 2530 9818</a>。</p>
 <p class="n404-zh" style="margin-top:26px"><a id="home" href="/" style="color:var(--red)">返回首页 →</a></p>
 
 <h1 class="n404-en" style="font-family:var(--serif);font-size:30px;letter-spacing:.02em;margin:18px 0 12px">This page is not on the meridian</h1>
-<p class="n404-en" style="color:var(--grey);line-height:1.9">The link may have moved. Go back to the home page, or call <a href="tel:+8617625018006" style="color:var(--red)">+86 176 2501 8006</a>.</p>
+<p class="n404-en" style="color:var(--grey);line-height:1.9">The link may have moved. Go back to the home page, or call <a href="tel:+8617625309818" style="color:var(--red)">+86 176 2530 9818</a>.</p>
 <p class="n404-en" style="margin-top:26px"><a id="home-en" href="/en/" style="color:var(--red)">Back to home →</a></p>
 <hr style="margin:34px 0;border:0;border-top:1px solid var(--line)">
 <p style="font-size:11.5px;color:var(--grey-2);letter-spacing:.06em">子午企业服务（苏州）有限公司 · Meridian Corporate Services (Suzhou) Co., Ltd.<br>service@ziwugroup.com</p>
