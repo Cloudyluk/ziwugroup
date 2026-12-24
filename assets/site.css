@@ -1303,3 +1303,12 @@ header.nav .nav-cta{padding:10px 18px;font-size:14px}
  .cta-band .contact-cta{flex-basis:100%;margin-left:0}
  .contact-cta--panel{padding:28px 22px;margin-top:48px}
 }
+
+/* SMB growth plan (booster) */
+.bst-proof{background:#F7F4ED;padding:28px 0;text-align:center}
+.bst-proof p{margin:0;font-size:17px;letter-spacing:.06em;color:#2C3D45}
+.bst-ind{background:#F1EDE2;padding:96px 0;text-align:center}
+.bst-ind h2{font-size:44px;line-height:1.25;margin:0 auto 18px;color:#1C2A31}
+.bst-tags{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:36px}
+.bst-tags span{background:#FFFDF8;border:1px solid #E3DDD0;border-radius:999px;padding:12px 26px;font-size:17px;color:#1C2A31}
+@media(max-width:900px){.bst-ind{padding:56px 0}.bst-ind h2{font-size:32px}}
