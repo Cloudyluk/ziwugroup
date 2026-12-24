@@ -2668,3 +2668,25 @@ header.nav .mega-pane{width:100%;box-sizing:border-box;padding:20px 24px 24px;co
   .rd2-calc-btn *,.smb-year-btn *,.nav-cta *,.why-sup-btn *,.why-tbtn *,
   .fx-btn *,.pr3-seg-btn *,.mbar a *{color:inherit!important;-webkit-text-fill-color:inherit}
 }
+
+/* ---------- mobile Chrome bar chart fix 2026-12-25 r3: bars visible, months in a row, legend separated ---------- */
+@media(max-width:960px){
+  .hm-big-card{display:block!important;background:#FFFDF8!important;color:#1C2A31!important;border-radius:16px!important;padding:20px 16px 16px!important;box-shadow:0 18px 42px rgba(0,0,0,.28)!important;overflow:hidden!important;max-width:100%!important;box-sizing:border-box!important}
+  .hm-big-chart{display:flex!important;flex-direction:row!important;gap:10px!important;align-items:stretch!important;width:100%!important}
+  .hm-big-y{display:flex!important;flex-direction:column!important;justify-content:space-between!important;flex:0 0 36px!important;font-size:11px!important;padding:2px 0 30px!important;text-align:right!important}
+  .hm-big-y span{display:block!important;white-space:nowrap!important}
+  .hm-big-bars{flex:1 1 auto!important;min-width:0!important;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px!important;align-items:end!important;border-bottom:1px solid #EDE7DA!important}
+  .hm-big-g{display:block!important;min-width:0!important;text-align:center!important}
+  .hm-big-pair{display:flex!important;flex-direction:row!important;gap:3px!important;align-items:flex-end!important;justify-content:center!important;height:104px!important}
+  .hm-big-pair i{display:block!important;flex:0 0 13px!important;width:13px!important;min-width:10px!important;max-width:16px!important;border-radius:4px 4px 0 0!important}
+  .hm-big-pair i.in{background:#A2312C!important}
+  .hm-big-pair i.out{background:#B9CBD1!important}
+  .hm-big-g>span{display:block!important;font-size:12px!important;padding:7px 0 9px!important;white-space:nowrap!important;text-align:center!important}
+  .hm-big-legend{display:flex!important;flex-direction:row!important;align-items:center!important;flex-wrap:wrap!important;gap:6px 10px!important;font-size:13px!important;margin:12px 0 8px!important}
+  .hm-big-legend i{display:inline-block!important;flex:0 0 12px!important;width:12px!important;height:12px!important;border-radius:3px!important;margin:0!important}
+  .hm-big-legend i.in{background:#A2312C!important}
+  .hm-big-legend i.out{background:#B9CBD1!important;margin-left:10px!important}
+  .hm-big-legend span{margin-left:auto!important;white-space:nowrap!important}
+  .hm-big-bal{display:block!important}
+  .hm-big-bal>div{display:flex!important;flex-wrap:wrap!important;gap:4px 8px!important;align-items:baseline!important;margin-bottom:8px!important}
+}
