@@ -1549,3 +1549,58 @@ footer{padding:72px 0 0}
 @media(max-width:1080px){.mr2-four{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){.mr2-four-sec,.mr2-steps-sec{padding:56px 0}.mr2-four-sec h2,.mr2-steps-sec h2{font-size:32px}.mr2-steps-grid{grid-template-columns:1fr;gap:40px}.mr2-hero .mr-ui-body{min-height:0}}
 @media(max-width:640px){.mr2-four{grid-template-columns:1fr}.mr2-card{min-height:0;padding:36px 28px}}
+
+/* rd-credit Pilot frame replica: light hero, definition, why, process, pricing calculator */
+.rd2-hero{background:#F7F4ED;padding:96px 0 104px}
+.rd2-hero-grid{display:grid;grid-template-columns:52% 1fr;gap:72px;align-items:start}
+.rd2-hero h1{font-size:56px;line-height:1.25;color:#A2312C;margin:0;letter-spacing:.01em}
+.rd2-benefit{font-size:24px;line-height:1.6;font-weight:700;color:#1C2A31;margin:6px 0 24px}
+.rd2-benefit em{font-style:normal;color:#A2312C}
+.rd2-hero-r>p{font-size:19px;line-height:1.85;color:#2C3D45;margin:0 0 36px}
+.rd2-hero .bk-hero-form input{border:1px solid #D8D2C4}
+.rd2-hero .bk-hero-tip{color:#A2312C}
+.rd2-hero .contact-line{color:#2C3D45}
+.rd2-hero .contact-line a{color:#A2312C}
+.rd2-sec{padding:96px 0}
+.rd2-sec.alt{background:#F7F4ED}
+.rd2-sec h2{font-size:40px;line-height:1.35;color:#A2312C;margin:0 0 28px}
+.rd2-sec .rd2-sub{font-size:19px;line-height:1.85;color:#2C3D45;margin:0 0 48px;max-width:46em}
+.rd2-def{display:grid;grid-template-columns:38% 1fr;gap:72px;align-items:start}
+.rd2-def h2{margin:0}
+.rd2-def-r p{font-size:19px;line-height:1.9;color:#2C3D45;margin:0 0 28px}
+.rd2-def-r p:last-child{margin-bottom:0}
+.rd2-def-r a{color:#A2312C;text-decoration:underline;text-underline-offset:4px}
+.rd2-dots{display:flex;gap:10px;margin-top:64px}
+.rd2-dots i{width:10px;height:10px;border-radius:50%;background:#D8D2C4}
+.rd2-dots i:first-child{background:#A2312C}
+.rd2-points{list-style:none;margin:0 0 56px;padding:0;max-width:880px}
+.rd2-points li{position:relative;padding:16px 0 16px 44px;font-size:19px;line-height:1.75;color:#2C3D45;border-bottom:1px solid #EDE7DA}
+.rd2-points li::before{content:"→";position:absolute;left:4px;color:#A2312C;font-weight:700}
+.rd2-points a{color:#A2312C;text-decoration:underline;text-underline-offset:4px}
+.rd2-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rd2-card{background:#FFFDF8;border:1px solid rgba(28,42,49,.1);border-radius:28px;padding:48px 40px;box-shadow:0 10px 32px rgba(28,42,49,.05)}
+.rd2-card .rd2-ic{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:18px;background:#F7F4ED;color:#A2312C;margin-bottom:32px}
+.rd2-card h3{font-size:26px;line-height:1.4;color:#1C2A31;margin:0 0 18px}
+.rd2-card p{font-size:17px;line-height:1.85;color:#2C3D45;margin:0 0 14px}
+.rd2-card p:last-child{margin-bottom:0}
+.rd2-card a{color:#A2312C;text-decoration:underline;text-underline-offset:4px}
+.rd2-steps{max-width:880px}
+.rd2-step{display:grid;grid-template-columns:64px 1fr;gap:28px;padding:36px 0;border-bottom:1px solid #EDE7DA}
+.rd2-step:first-child{padding-top:8px}
+.rd2-step-n{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:#A2312C;color:#FFFDF8;font-size:22px;font-weight:700}
+.rd2-step h3{font-size:24px;color:#1C2A31;margin:10px 0 12px}
+.rd2-step p{font-size:18px;line-height:1.85;color:#2C3D45;margin:0}
+.rd2-price-core{font-size:24px;line-height:1.7;font-weight:700;color:#1C2A31;margin:0 0 48px;max-width:40em}
+.rd2-price-core em{font-style:normal;color:#A2312C}
+.rd2-calc{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#FFFDF8;border:1px solid rgba(28,42,49,.12);border-radius:28px;overflow:hidden;box-shadow:0 18px 48px rgba(28,42,49,.08)}
+.rd2-calc-l{padding:52px 48px}
+.rd2-calc-r{padding:52px 48px;background:#F7F4ED}
+.rd2-calc label{display:block;font-weight:600;color:#1C2A31;margin-bottom:24px;font-size:17px}
+.rd2-calc input,.rd2-calc select{display:block;width:100%;margin-top:10px;padding:16px 18px;border:1px solid rgba(28,42,49,.25);border-radius:12px;font-size:19px;background:#fff;color:#1C2A31;box-sizing:border-box}
+.rd2-calc-out-label{font-size:17px;font-weight:600;color:#1C2A31;margin:0 0 16px}
+.rd2-calc-big{font-size:52px;line-height:1.2;font-weight:700;color:#A2312C;margin:0 0 14px}
+.rd2-calc-fee{font-size:18px;line-height:1.8;color:#2C3D45;margin:0 0 32px}
+.rd2-calc-btn{display:inline-block;background:#A2312C;color:#FFFDF8;text-decoration:none;border-radius:10px;padding:18px 44px;font-size:17px;font-weight:600}
+.rd2-calc-btn:hover{background:#8A2723}
+.rd2-calc-note{font-size:15px;line-height:1.8;color:#6B7A80;margin:28px 0 0}
+@media(max-width:900px){.rd2-hero{padding:64px 0 72px}.rd2-hero-grid,.rd2-def{grid-template-columns:1fr;gap:44px}.rd2-hero h1{font-size:38px}.rd2-benefit{font-size:21px}.rd2-sec{padding:56px 0}.rd2-sec h2{font-size:32px}.rd2-cards{grid-template-columns:1fr}.rd2-card{padding:40px 32px}.rd2-calc{grid-template-columns:1fr}.rd2-calc-l,.rd2-calc-r{padding:36px 28px}.rd2-calc-big{font-size:40px}.rd2-step{grid-template-columns:48px 1fr;gap:18px}.rd2-step-n{width:44px;height:44px;font-size:18px}}
