@@ -1145,3 +1145,37 @@ a.bk-res-card:hover h3{color:#A2312C}
 .bk-expert-btn{display:inline-block;background:#FFFDF8;color:#A2312C;font-size:18px;font-weight:600;padding:16px 44px;border-radius:999px;text-decoration:none}
 .bk-expert-btn:hover{background:#F7F4ED}
 @media(max-width:640px){.bk-expert{margin:0 8px;padding:64px 20px;border-radius:20px}.bk-slogan{padding:56px 16px 48px}}
+
+/* ---------- tax page (Pilot /tax frames, China) ---------- */
+.tx-ui{background:#FFFDF8;border-radius:20px;padding:28px 28px 22px;box-shadow:0 24px 60px rgba(0,0,0,.28);color:#1C2A31}
+.tx-ui-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #E3DDD0;padding-bottom:14px;margin-bottom:6px}
+.tx-ui-head b{font-size:19px}
+.tx-ui-head span{font-size:12px;color:#8A7F6A;letter-spacing:.08em}
+.tx-ui-row{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid #EDE7DA;font-size:15px}
+.tx-ui-row em{font-style:normal;color:#2C3D45;white-space:nowrap}
+.tx-ui-row em.tx-done{color:#1C2A31;font-weight:600}
+.tx-ui-row em.tx-pend{color:#A2312C;font-weight:600}
+.tx-ui-foot{display:flex;gap:10px;flex-wrap:wrap;padding-top:16px}
+.tx-pill{background:#A2312C;color:#FFFDF8;border-radius:999px;padding:6px 14px;font-size:13px}
+.tx-pill-soft{background:#F1EDE2;color:#1C2A31}
+.tx-plan{background:#FFFDF8;padding:96px 0;text-align:center}
+.tx-plan h2,.tx-pricing h2,.tx-faq h2{font-size:44px;line-height:1.25;margin:0 auto 18px;color:#1C2A31}
+.tx-plan-sub{font-size:19px;color:#2C3D45;margin:0 auto 56px;max-width:760px;line-height:1.7}
+.tx-plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:left}
+.tx-plan-card{background:#F7F4ED;border:1px solid #E3DDD0;border-radius:20px;padding:36px 32px}
+.tx-plan-card h3{font-size:21px;color:#A2312C;margin:0 0 14px;line-height:1.4}
+.tx-plan-card p{font-size:16px;line-height:1.75;color:#2C3D45;margin:0}
+.tx-note{max-width:880px;margin:44px auto 0;text-align:left;border-left:3px solid #A2312C;padding:4px 0 4px 20px;font-size:16px;line-height:1.8;color:#2C3D45}
+.tx-pricing{background:#F7F4ED;padding:96px 0;text-align:center}
+.tx-pricing .pr2-grid{text-align:left}
+.tx-add{font-size:14px;color:#8A7F6A;line-height:1.7;margin:18px 0 0}
+.tx-faq{background:#FFFDF8;padding:96px 0}
+.tx-faq h2{text-align:center;margin-bottom:48px}
+.tx-faq details{border-top:1px solid #E3DDD0;padding:22px 4px;max-width:880px;margin:0 auto}
+.tx-faq details:last-child{border-bottom:1px solid #E3DDD0}
+.tx-faq summary{cursor:pointer;font-weight:600;font-size:18px;color:#1C2A31;list-style:none}
+.tx-faq summary::-webkit-details-marker{display:none}
+.tx-faq summary::after{content:"+";float:right;color:#A2312C;font-size:22px;line-height:1}
+.tx-faq details[open] summary::after{content:"\2212"}
+.tx-faq p{margin:14px 0 0;font-size:16px;line-height:1.8;color:#2C3D45;max-width:800px}
+@media(max-width:900px){.tx-plan-grid{grid-template-columns:1fr}.tx-plan h2,.tx-pricing h2,.tx-faq h2{font-size:32px}.tx-plan,.tx-pricing,.tx-faq{padding:56px 0}.tx-ui{margin-top:36px}}
