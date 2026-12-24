@@ -1528,3 +1528,24 @@ footer{padding:72px 0 0}
 .rd-calc input,.rd-calc select{display:block;width:100%;margin-top:8px;padding:14px 16px;border:1px solid rgba(28,42,49,.25);border-radius:12px;font-size:17px;background:#fff;color:#1C2A31;box-sizing:border-box}
 .rd-calc-out{margin:8px 0 4px}
 @media(max-width:900px){.rd-points{grid-template-columns:1fr}.rd-three,.rd-four{grid-template-columns:1fr}.rd-calc{padding:28px 22px}}
+
+/* meridian page: unified replica layout (dark hero, proof, four cards, three steps, FAQ, CTA) */
+.mr2-hero .mr-ui{border-radius:28px;border:none;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.mr2-hero .mr-ui-body{min-height:340px}
+.mr2-pills{margin-top:18px}
+.mr2-four-sec{background:#F7F4ED;padding:96px 0;text-align:center}
+.mr2-four-sec h2,.mr2-steps-sec h2{font-size:44px;line-height:1.25;margin:0 auto 18px;color:#1C2A31}
+.mr2-four{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:left;margin-top:8px}
+.mr2-card{background:#FFFDF8;border-radius:28px;padding:44px 32px;min-height:280px;box-shadow:0 10px 32px rgba(28,42,49,.06)}
+.mr2-card h3{font-size:24px;line-height:1.35;color:#A2312C;margin:0 0 18px}
+.mr2-card ul{margin:0;padding:0;list-style:none}
+.mr2-card li{font-size:17px;line-height:1.85;color:#2C3D45;padding-left:22px;position:relative}
+.mr2-card li::before{content:"✓";position:absolute;left:0;color:#A2312C;font-weight:700}
+.mr2-steps-sec{background:#FFFDF8;padding:96px 0}
+.mr2-steps-grid{display:grid;grid-template-columns:38% 1fr;gap:72px;align-items:start}
+.mr2-steps-sec h2{margin:0 0 18px}
+.mr2-steps-sub{font-size:19px;line-height:1.8;color:#2C3D45;margin:0;max-width:26em}
+.mr2-steps-sec .bk-steps li:first-child{padding-top:6px}
+@media(max-width:1080px){.mr2-four{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.mr2-four-sec,.mr2-steps-sec{padding:56px 0}.mr2-four-sec h2,.mr2-steps-sec h2{font-size:32px}.mr2-steps-grid{grid-template-columns:1fr;gap:40px}.mr2-hero .mr-ui-body{min-height:0}}
+@media(max-width:640px){.mr2-four{grid-template-columns:1fr}.mr2-card{min-height:0;padding:36px 28px}}
