@@ -1359,3 +1359,40 @@ footer{padding:72px 0 0}
 .tx-matters-row{padding:18px 0;font-size:17px}
 .tx-matters-note{font-size:17px;line-height:1.8;margin-top:28px}
 @media(max-width:900px){.tx-intro{padding:56px 0}.tx-intro-h2{font-size:36px;margin-bottom:48px}.tx-intro-grid{grid-template-columns:1fr;gap:44px}.tx-intro-seg{padding-bottom:40px}.tx-intro-seg h3{font-size:28px}.tx-matters{padding:44px 32px}}
+
+/* SMB accelerator: Pilot smb-booster frame proportions, Chinese palette */
+.smb-hero{padding:96px 0 104px}
+.smb-hero .wrap{gap:48px;align-items:center}
+.smb-hero .bk-hero-l{flex:1 1 auto;min-width:0}
+.smb-hero .bk-hero-r{flex:0 0 45%;min-width:0}
+.smb-hero h1{font-size:56px;line-height:1.22}
+.smb-hero .tx-ui{border-radius:28px;padding:40px 40px 32px}
+.smb-hero .tx-ui-head{padding-bottom:18px;margin-bottom:8px}
+.smb-hero .tx-ui-head b{font-size:21px}
+.smb-hero .tx-ui-row{padding:18px 0;font-size:17px}
+.smb-hero .tx-ui-foot{padding-top:22px}
+.smb-proof{padding:34px 0}
+.smb-proof p{font-size:18px;font-weight:600;color:#1C2A31}
+.smb-first{background:#F7F4ED}
+.smb-first .tx-plan-grid{grid-template-columns:repeat(4,1fr);gap:24px}
+.smb-first .tx-plan-card{background:#FFFDF8;border-radius:28px;padding:44px 32px;min-height:280px;box-shadow:0 10px 32px rgba(28,42,49,.06)}
+.smb-first .tx-plan-card h3{font-size:24px;margin-bottom:18px}
+.smb-first .tx-plan-card p{font-size:17px;line-height:1.85}
+.smb-industries{padding:88px 0}
+.smb-industries .bst-tags{max-width:920px;margin:40px auto 0;gap:16px}
+.smb-industries .bst-tags span{padding:14px 30px;font-size:18px;background:#FFFDF8}
+.smb-pricing .pr2-grid{gap:24px}
+.smb-pricing .pr2-card{border-radius:28px;padding:48px 38px 40px;box-shadow:0 10px 32px rgba(28,42,49,.05)}
+.smb-pricing .pr2-card.hot{box-shadow:0 18px 44px rgba(28,42,49,.12)}
+.smb-value .tx-stack-grid{gap:24px;border:none;background:transparent}
+.smb-value .tx-stack-card{border-radius:28px;padding:64px 44px 48px;box-shadow:0 10px 32px rgba(28,42,49,.06)}
+.smb-value .tx-stack-card+.tx-stack-card{border-left:none}
+.smb-resources .tx-plan-grid{grid-template-columns:repeat(3,1fr);gap:24px}
+.smb-resources .tx-plan-card{border-radius:28px;padding:48px 40px;min-height:320px;display:flex;flex-direction:column}
+.smb-resources .tx-plan-card h3{font-size:28px;line-height:1.35;color:#1C2A31;margin-bottom:20px}
+.smb-resources .tx-plan-card p:last-child{margin-top:auto!important;padding-top:36px}
+.smb-faq details{max-width:880px}
+.smb-cta{padding:88px 0}
+@media(max-width:1080px){.smb-first .tx-plan-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.smb-hero{padding:64px 0 72px}.smb-hero .wrap{flex-direction:column;align-items:stretch;gap:44px}.smb-hero .bk-hero-l,.smb-hero .bk-hero-r{flex:none;width:100%}.smb-hero h1{font-size:38px}.smb-hero .tx-ui{margin-top:0;padding:32px 28px 26px}.smb-pricing .pr2-grid,.smb-value .tx-stack-grid,.smb-resources .tx-plan-grid{grid-template-columns:1fr}.smb-value .tx-stack-card+.tx-stack-card{border-top:none}.smb-industries{padding:56px 0}.smb-cta{padding:64px 0}}
+@media(max-width:640px){.smb-first .tx-plan-grid{grid-template-columns:1fr}.smb-first .tx-plan-card{min-height:0}.smb-resources .tx-plan-card{min-height:0;padding:40px 32px}}
