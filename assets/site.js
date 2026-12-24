@@ -193,3 +193,27 @@ document.addEventListener('click', function (e) {
   var d = document.getElementById('wxqr');
   if (d && d.showModal) { e.preventDefault(); if (!d.open) d.showModal(); }
 });
+
+/* pr3 pricing cycle text, advisory seg, slider hints */
+document.querySelectorAll('.pr2-switch').forEach(function(sw){
+  sw.addEventListener('click',function(){
+    var year=sw.classList.contains('year');
+    document.querySelectorAll('[data-cycle-m]').forEach(function(e){e.hidden=year});
+    document.querySelectorAll('[data-cycle-y]').forEach(function(e){e.hidden=!year});
+  });
+});
+document.querySelectorAll('.pr3-seg-btn').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.pr3-seg-btn').forEach(function(x){x.classList.toggle('on',x===b)});
+    var y=b.dataset.advCycle==='y';
+    document.querySelectorAll('[data-adv-q]').forEach(function(e){e.hidden=y});
+    document.querySelectorAll('[data-adv-y]').forEach(function(e){e.hidden=!y});
+  });
+});
+document.querySelectorAll('.pr2-range[data-hint-low]').forEach(function(r){
+  r.addEventListener('input',function(){
+    var hint=r.closest('.pr2-slider').querySelector('.pr3-slider-hint');if(!hint)return;
+    var v=+r.value,mn=+r.min,mx=+r.max,t=(v-mn)/(mx-mn);
+    hint.textContent=t<0.25?r.dataset.hintLow:(t>0.75?r.dataset.hintHigh:r.dataset.hintMid);
+  });
+});
