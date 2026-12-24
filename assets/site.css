@@ -1133,3 +1133,15 @@ a.bk-res-card:hover h3{color:#A2312C}
 @media(max-width:1100px){.bk-ai-frame .wrap{gap:42px}.bk-ai-board{padding:44px 44px 84px}.bk-ai-side h2{font-size:36px}.bk-ai-side p{font-size:19px}}
 @media(max-width:860px){.bk-ai-frame{padding:64px 0}.bk-ai-frame .wrap{grid-template-columns:1fr}.bk-ai-side{order:-1}.bk-ai-side h2{margin-bottom:24px}}
 @media(max-width:560px){.bk-ai-frame .wrap{padding-left:18px;padding-right:18px}.bk-ai-board{border-radius:22px;padding:30px 16px 78px}.bk-ai-ui{padding:26px 18px 22px}.bk-ai-ask{max-width:92%;font-size:13.5px}.bk-ai-table{font-size:12px}.bk-ai-tip{left:14px;font-size:15px;padding:15px 20px}.bk-ai-side h2{font-size:32px}.bk-ai-side p{font-size:18px}}
+
+/* bk slogan + expert 2026-12-25 */
+.bk-slogan{padding:88px 20px 72px}
+.bk-slogan h2{font-size:clamp(30px,4.2vw,52px);letter-spacing:.02em}
+.bk-slogan-line{display:block;width:min(900px,88vw);height:24px;margin:18px auto 0}
+.bk-expert{border-radius:28px;margin:0 12px;padding:96px 24px;text-align:center}
+.bk-expert-eyebrow{color:#D8D2C4;font-size:16px;letter-spacing:.18em;margin:0 auto 20px}
+.bk-expert h2{font-size:clamp(32px,4.4vw,54px);margin:0 0 28px;line-height:1.3}
+.bk-expert .bk-expert-p{color:#EDE8DA;font-size:19px;line-height:1.9;max-width:900px;margin:0 auto 40px}
+.bk-expert-btn{display:inline-block;background:#FFFDF8;color:#A2312C;font-size:18px;font-weight:600;padding:16px 44px;border-radius:999px;text-decoration:none}
+.bk-expert-btn:hover{background:#F7F4ED}
+@media(max-width:640px){.bk-expert{margin:0 8px;padding:64px 20px;border-radius:20px}.bk-slogan{padding:56px 16px 48px}}
