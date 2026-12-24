@@ -234,10 +234,16 @@ document.querySelectorAll('.pr2-range[data-hint-low]').forEach(function(r){
     document.querySelectorAll('[data-taxpayer-tax]').forEach(function(c){
       c.classList.toggle('is-selected',c.dataset.taxpayerTax===type);
     });
+    var sw=document.querySelector('[data-taxpayer-switch]');
+    if(sw){sw.classList.toggle('right',type==='general');
+      sw.setAttribute('aria-checked',type==='general'?'true':'false');}
   }
   btns.forEach(function(b){
     b.addEventListener('click',function(){setTaxpayer(b.dataset.taxpayerBtn);});
   });
+  var tsw=document.querySelector('[data-taxpayer-switch]');
+  if(tsw)tsw.addEventListener('click',function(){
+    setTaxpayer(tsw.classList.contains('right')?'small':'general');});
   var init=document.querySelector('[data-taxpayer-btn].on');
   setTaxpayer(init?init.dataset.taxpayerBtn:'general');
 })();
@@ -259,16 +265,23 @@ document.querySelectorAll('.pr2-range[data-hint-low]').forEach(function(r){
       e.hidden=e.dataset.invoiceNote!==inv;
     });
   }
-  btns.forEach(function(b){
-    b.addEventListener('click',function(){
-      btns.forEach(function(x){
-        var on=x===b;
-        x.classList.toggle('on',on);
-        x.setAttribute('aria-selected',on?'true':'false');
-      });
-      apply();
+  function setInvoice(inv){
+    btns.forEach(function(x){
+      var on=x.dataset.invoiceBtn===inv;
+      x.classList.toggle('on',on);
+      x.setAttribute('aria-selected',on?'true':'false');
     });
+    var isw=document.querySelector('[data-invoice-switch]');
+    if(isw){isw.classList.toggle('right',inv==='yes');
+      isw.setAttribute('aria-checked',inv==='yes'?'true':'false');}
+    apply();
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){setInvoice(b.dataset.invoiceBtn);});
   });
+  var isw2=document.querySelector('[data-invoice-switch]');
+  if(isw2)isw2.addEventListener('click',function(){
+    setInvoice(isw2.classList.contains('right')?'no':'yes');});
   document.querySelectorAll('.pr2-switch').forEach(function(sw){
     sw.addEventListener('click',apply);
   });
