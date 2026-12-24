@@ -1253,3 +1253,17 @@ header.nav .nav-cta{padding:10px 18px;font-size:14px}
  header.nav .lang{padding:6px 9px}
  header.nav .burger{padding:8px 11px}
 }
+
+/* CFO page: credentials / situations / foundation contrast / resources (Pilot frame, Chinese style) */
+.cfo-cred .tx-plan-grid{grid-template-columns:repeat(4,1fr)}
+.cfo-sit{background:#F1EDE2;padding:96px 0;text-align:center}
+.cfo-sit h2{font-size:44px;line-height:1.25;margin:0 auto 18px;color:#1C2A31}
+.cfo-vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;text-align:left}
+.cfo-vs-card{background:#F7F4ED;border:1px solid #E3DDD0;border-radius:20px;padding:44px 40px}
+.cfo-vs-card.hot{background:#FFFDF8;border:1.5px solid #A2312C}
+.cfo-vs-card h3{font-size:15px;letter-spacing:.14em;color:#7A7568;margin:0 0 16px}
+.cfo-vs-card.hot h3{color:#A2312C}
+.cfo-vs-card .cfo-vs-lead{font-size:24px;font-weight:600;color:#1C2A31;line-height:1.45;margin:0 0 16px}
+.cfo-vs-card p{font-size:16px;line-height:1.8;color:#2C3D45;margin:0}
+.cfo-res .tx-plan-card a{color:#A2312C;text-decoration:none;border-bottom:1.5px solid #A2312C;padding-bottom:4px;font-size:16px}
+@media(max-width:900px){.cfo-cred .tx-plan-grid,.cfo-vs-grid{grid-template-columns:1fr}.cfo-sit{padding:56px 0}.cfo-sit h2{font-size:32px}.cfo-vs-card{padding:36px 28px}}
