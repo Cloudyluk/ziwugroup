@@ -274,3 +274,21 @@ document.querySelectorAll('.pr2-range[data-hint-low]').forEach(function(r){
   });
   apply();
 })();
+
+/* why service tabs */
+(function(){
+  var tabs=document.querySelectorAll('[data-why-tab]');
+  if(!tabs.length)return;
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){
+        var on=x===t;
+        x.classList.toggle('on',on);
+        x.setAttribute('aria-selected',on?'true':'false');
+      });
+      document.querySelectorAll('[data-why-panel]').forEach(function(p){
+        p.hidden=p.dataset.whyPanel!==t.dataset.whyTab;
+      });
+    });
+  });
+})();
