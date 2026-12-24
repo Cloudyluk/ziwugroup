@@ -73,3 +73,23 @@ document.querySelectorAll('.price-tabs').forEach(function(bar){
     });
   });
 });
+
+/* pr2 pricing toggle + slider */
+document.querySelectorAll('.pr2-switch').forEach(function(sw){
+  sw.addEventListener('click',function(){
+    var year=sw.classList.toggle('year');
+    var box=sw.closest('.pr2-toggle');
+    box.querySelectorAll('[data-cycle]').forEach(function(s){
+      s.classList.toggle('on',(s.dataset.cycle==='y')===year)});
+    var note=document.querySelector('.pr2-cycle-note');
+    if(note){var en=document.documentElement.lang.indexOf('en')===0;
+      note.textContent=year?(en?'Yearly engagement, monthly brief, annual reconciliation included.':'按年签约，按月交付简报，含汇算清缴。')
+        :(en?'Monthly engagement, monthly brief.':'按月签约，按月交付简报。');}
+  });
+});
+document.querySelectorAll('.pr2-range').forEach(function(r){
+  r.addEventListener('input',function(){
+    var out=r.closest('.pr2-slider').querySelector('.pr2-slider-out');
+    if(out)out.textContent=r.value+' '+r.dataset.unit;
+  });
+});
