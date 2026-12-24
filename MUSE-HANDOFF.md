@@ -4,6 +4,32 @@
 
 ---
 
+## 0. 当前实际情况（截至 2026-12-24，请以此为准）
+
+**已经好的：**
+
+- 代码完整可用。`main` 最新提交 `d2393ea`，工作区干净，`python3 build.py` 跑通，输出 12 个页面，本地静态服务预览正常。
+- 内容已定稿的部分：12 页中英双语结构、七篇指南、十一条服务标准、八段交件清单、费用示例与价目、法定保管年限、出表口径。
+- 两份一页 A4 交件清单 PDF 已生成并入库：`assets/deliverables-checklist.pdf`（303KB）、`assets/deliverables-checklist-en.pdf`（131KB），服务页有下载入口。
+- 全站联系邮箱已统一为 `service@ziwugroup.com`（31 处 / 13 个文件 / 24 个 mailto）。
+
+**还没好的（都是配置与外部依赖，不是代码问题）：**
+
+1. **没有可访问的线上站。** Cloudflare Pages 项目 `ziwugroup` 尚未创建，`ziwugroup.pages.dev` 不可访问。
+2. **旧的 GitHub Pages 地址已经作废。** `cloudyluk.github.io/ziwugroup/` 现在返回的是 GitHub 用 `README.md` 渲染出的一页说明（因为重构后根目录没有 `index.html`、也没有 `.nojekyll`），**不是本站，不要把它当预览**。
+3. **域名 `ziwugroup.com` 线上不存在。** 当前没有 NS、MX、TXT 任何记录，即域名未注册或未接入 DNS。站内所有 `canonical`、`hreflang`、`og:url` 都指向这个还不存在的域名，这是既定安排，不要改。
+4. **邮箱 `service@ziwugroup.com` 收不到信。** Google Workspace 开户卡在域名所有权验证，且注册时的电话验证被 Google 判定为高风险而反复失败，这条路线已暂停。邮箱方案待定（倾向国内企业邮或 Cloudflare Email Routing）。
+5. **访问统计未启用。** `build.py` 里有 `_beacon()` 钩子，但没有 token（无 `_src/analytics_token.txt`，也没有 `CF_BEACON_TOKEN`），所以产物里根本没有统计代码，**这不影响页面正常显示**。
+
+**因此，接手时的现实约束：**
+
+- 你无法看到"线上效果"，只能在 `dist/` 起本地服务自测（`cd dist && python3 -m http.server 8791`），或用无头浏览器截图。
+- 不要为了让线上地址能访问而擅自改仓库结构、把产物挪回根目录、或加 GitHub Action 发 `gh-pages`。发布方式是已定决策：Cloudflare Pages 取 `dist/`。
+- 不要注册、购买、解析任何域名，也不要尝试登录任何 Google、GitHub、Cloudflare 账号。域名与托管由委派方本人处理。
+- 涉及邮箱地址的改动保持 `service@ziwugroup.com` 不变，即使它现在收不到信；换成别的地址会造成全站不一致。
+
+---
+
 ## 1. 项目是什么
 
 苏州一家代理记账公司（子午企业服务 / Meridian Corporate Services (Suzhou) Co., Ltd.）的中英双语官网，纯静态站，无后端、无框架、无 npm。
