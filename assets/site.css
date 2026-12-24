@@ -585,3 +585,19 @@ section{padding:72px 0}
 .num{color:#A2312C;letter-spacing:.18em}
 .faq-item{border-bottom:1px solid #E3DDD0}
 @media(max-width:760px){.hero{padding:48px 0}section{padding:48px 0}}
+
+/* Pilot逻辑：可点业务卡、客户分区、页底CTA、页脚站点地图 */
+a.svc-card{display:block;color:inherit;text-decoration:none;transition:border-color .15s}
+a.svc-card:hover{border-color:#A2312C}
+a.svc-card:hover .act{color:#A2312C}
+.cl .act{display:inline-block;margin-top:14px;font-size:13px;color:#1C2A31;text-decoration:none;border-bottom:1px solid #A2312C;padding-bottom:2px}
+.cta-band{background:#FFFDF8;border-top:1px solid #1C2A31;padding:56px 0}
+.cta-band .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.cta-band h2{font-family:var(--serif);font-size:28px;margin:0 0 8px}
+.cta-band p{margin:0;color:#5A6B72;font-size:14px}
+.cta-band .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.f-map{display:grid;grid-template-columns:repeat(3,minmax(140px,1fr));gap:32px}
+.f-map h4{font-family:var(--serif);font-size:13px;letter-spacing:.14em;color:#A2312C;margin:0 0 14px}
+.f-map a,.f-map span{display:block;font-size:13.5px;color:inherit;text-decoration:none;padding:4px 0;line-height:1.6}
+.f-map a:hover{color:#A2312C}
+@media(max-width:760px){.f-map{grid-template-columns:1fr 1fr}.cta-band{padding:40px 0}}
