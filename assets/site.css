@@ -1482,3 +1482,16 @@ footer{padding:72px 0 0}
 .stu-price-check svg{width:30px;height:30px}
 @media(max-width:900px){.stu-price{padding:64px 0}.stu-price-grid{grid-template-columns:1fr;gap:48px}.stu-price-l h2{font-size:40px}.stu-price-l p{font-size:18px}}
 @media(max-width:640px){.stu-price-card{padding:40px 30px}.stu-price-card li{gap:18px;font-size:18px}.stu-price-check{width:46px;height:46px}.stu-price-check svg{width:25px;height:25px}}
+
+/* startup booster setup changes deregistration */
+.stu-setup{background:#FFFDF8;padding:96px 0}
+.stu-setup h2{max-width:16em;margin-left:auto;margin-right:auto;text-align:center}
+.stu-setup .tx-plan-sub{text-align:center;max-width:46em;margin-left:auto;margin-right:auto}
+.stu-setup .tx-plan-grid{grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px;align-items:start}
+.stu-setup .tx-plan-card{background:#F7F4ED;border:none;border-radius:28px;padding:56px 44px 48px;box-shadow:0 10px 32px rgba(28,42,49,.05)}
+.stu-setup .tx-plan-card h3{font-size:32px;line-height:1.3;color:#A2312C;margin:0 0 8px}
+.stu-setup .tx-plan-card h4{font-size:17px;color:#1C2A31;margin:26px 0 10px}
+.stu-setup .tx-plan-card ul,.stu-setup .tx-plan-card ol{margin:0;padding-left:20px;font-size:17px;line-height:1.85;color:#2C3D45}
+@media(max-width:1080px){.stu-setup .tx-plan-grid{grid-template-columns:1fr}}
+@media(max-width:900px){.stu-setup{padding:64px 0}}
+@media(max-width:640px){.stu-setup .tx-plan-card{padding:44px 32px 40px}.stu-setup .tx-plan-card h3{font-size:27px}}
