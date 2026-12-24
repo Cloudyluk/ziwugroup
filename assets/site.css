@@ -2635,3 +2635,36 @@ header.nav .mega-pane{width:100%;box-sizing:border-box;padding:20px 24px 24px;co
   .why-tab{font-size:14.5px}
   .lib-table tbody,.bk-table tbody{min-width:500px}
 }
+
+/* ---------- mobile button text colour fix 2026-12-25: red/dark bg white text, light bg dark text ---------- */
+@media(max-width:960px){
+  /* red background -> white text (incl. visited/active/focus, iOS text-fill) */
+  .btn,.btn:visited,.btn:active,.btn:focus,
+  .consult-btn,.consult-btn:visited,.consult-btn:active,.consult-btn:focus,
+  .car-btn,.car-btn:visited,.ab2-btn,.ab2-btn:visited,
+  .hm-advisor .hm-btn-light,.hm-btn-light:visited,
+  .rd2-calc-btn,.rd2-calc-btn:visited,
+  .smb-year-btn,.smb-year-btn:visited,
+  .nav-cta,.nav-cta:visited,
+  .mbar a.p,.mbar a.p:visited{
+    color:#FFFDF8!important;-webkit-text-fill-color:#FFFDF8;opacity:1}
+  /* dark background -> white text */
+  .pr2-btn,.pr2-btn:visited,.pr2-btn:active,.pr2-btn:focus,
+  .why-sup-btn,.why-sup-btn:visited,
+  .pr3-seg-btn.on,.pr3-seg-btn.on:visited,
+  .cta-band .btn.ghost,.cta-band .btn.ghost:visited,
+  .fx-band .fx-btn,.fx-band .fx-btn:visited,
+  .contact-cta--dark .btn.ghost,.contact-cta--dark .btn.ghost:visited{
+    color:#F7F4ED!important;-webkit-text-fill-color:#F7F4ED;opacity:1}
+  /* light / transparent background -> dark text */
+  .btn.ghost,.btn.ghost:visited,.btn.ghost:active,.btn.ghost:focus,
+  .why-tbtn,.why-tbtn:visited,
+  .fx-btn,.fx-btn:visited,
+  .pr3-seg-btn,.pr3-seg-btn:visited,
+  .mbar a,.mbar a:visited{
+    color:#1C2A31!important;-webkit-text-fill-color:#1C2A31;opacity:1}
+  /* button inner text/icons inherit the button colour */
+  .btn *,.consult-btn *,.pr2-btn *,.car-btn *,.ab2-btn *,.hm-btn-light *,
+  .rd2-calc-btn *,.smb-year-btn *,.nav-cta *,.why-sup-btn *,.why-tbtn *,
+  .fx-btn *,.pr3-seg-btn *,.mbar a *{color:inherit!important;-webkit-text-fill-color:inherit}
+}
