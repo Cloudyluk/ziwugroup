@@ -571,3 +571,17 @@ a.lang{text-decoration:none;display:inline-flex}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media print{.nav,.mbar,.crumb,.sv-band,.cta-row,.mega{display:none!important}body{background:#fff;padding:0}section{padding:18px 0!important;break-inside:avoid}}
+
+/* Pilot结构 + 中国机构官网：宣纸骨白、墨色、朱砂、细线 */
+body{background:#F7F4ED;color:#1C2A31}
+.hero{padding:84px 0 72px;background:#FFFDF8;border-bottom:1px solid #E3DDD0}
+.hero h1{font-size:clamp(36px,4.6vw,60px);line-height:1.25}
+.btn{border-radius:2px;background:#1C2A31;color:#FFFDF8;box-shadow:none}
+.btn:hover{background:#A2312C}
+.btn.ghost{background:transparent;color:#1C2A31;border:1px solid #1C2A31}
+section{padding:72px 0}
+.svc-card,.cl,.step,.pk,.tb{background:#FFFDF8;border:1px solid #E3DDD0;border-radius:2px;box-shadow:none}
+.sec-head{border-bottom:1px solid #1C2A31;padding-bottom:18px;margin-bottom:36px}
+.num{color:#A2312C;letter-spacing:.18em}
+.faq-item{border-bottom:1px solid #E3DDD0}
+@media(max-width:760px){.hero{padding:48px 0}section{padding:48px 0}}
