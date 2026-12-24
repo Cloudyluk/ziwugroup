@@ -218,21 +218,30 @@ document.querySelectorAll('.pr2-range[data-hint-low]').forEach(function(r){
   });
 });
 
-/* pr3 invoice toggle: applies to small + general cards, combines with monthly/yearly */
+/* pr3 invoice toggle: base prices small 168/1800, general 500/5000, invoicing add-on */
 (function(){
   var btns=document.querySelectorAll('[data-invoice-btn]');
   if(!btns.length)return;
+  var en=document.documentElement.lang.indexOf('en')===0;
+  var base={
+    small:{m:168,y:1800,invM:50,invY:500},
+    general:{m:500,y:5000,invM:100,invY:1000}
+  };
+  function fmt(n){return n.toLocaleString('en-US');}
   function apply(){
     var yes=document.querySelector('[data-invoice-btn].on');
     var inv=yes?yes.dataset.invoiceBtn:'no';
     var sw=document.querySelector('.pr2-switch');
     var cycle=(sw&&sw.classList.contains('year'))?'y':'m';
-    document.querySelectorAll('[data-price-combo]').forEach(function(e){
-      e.hidden=e.dataset.priceCombo!==cycle+'-'+inv;
-    });
-    document.querySelectorAll('[data-invoice-item]').forEach(function(e){e.hidden=inv!=='yes';});
-    document.querySelectorAll('[data-invoice-note]').forEach(function(e){
-      e.hidden=e.dataset.invoiceNote!==inv;
+    document.querySelectorAll('[data-tier-card]').forEach(function(card){
+      var t=base[card.dataset.tierCard];if(!t)return;
+      var price=card.querySelector('[data-tier-price]');
+      var amt=t[cycle]+(inv==='yes'?(cycle==='y'?t.invY:t.invM):0);
+      if(price)price.textContent='¥'+fmt(amt)+(cycle==='y'?(en?'/year':'/年'):(en?'/month':'/月'));
+      card.querySelectorAll('[data-invoice-item]').forEach(function(e){e.hidden=inv!=='yes';});
+      card.querySelectorAll('[data-invoice-note]').forEach(function(e){
+        e.hidden=e.dataset.invoiceNote!==inv;
+      });
     });
   }
   function setInvoice(inv){
