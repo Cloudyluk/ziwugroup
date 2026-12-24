@@ -284,3 +284,40 @@ document.querySelectorAll('.pr2-range[data-hint-low]').forEach(function(r){
     });
   });
 })();
+
+/* monthly filing reminder in the top promo bar */
+(function(){
+  var bar=document.querySelector('.promo-bar[data-promo-bar]');
+  if(!bar)return;
+  var en=document.documentElement.lang.indexOf('en')===0;
+  var zh=[
+    '申报提醒：工商年报已开始（1 月 1 日至 6 月 30 日）· 企业所得税汇算清缴资料准备',
+    '申报提醒：一般纳税人月度申报 · 工商年报报送中 · 汇算清缴资料归集',
+    '申报提醒：个人所得税综合所得汇算（3 月 1 日至 6 月 30 日）· 经营所得汇算清缴 3 月 31 日前',
+    '申报提醒：一季度申报（小规模增值税、企业所得税预缴）· 上年度出口退税单证与收汇核对',
+    '申报提醒：企业所得税汇算清缴 5 月 31 日前 · 工商年报 6 月 30 日前',
+    '申报提醒：工商年报 6 月 30 日前 · 个人所得税综合所得汇算 6 月 30 日前',
+    '申报提醒：二季度申报（小规模增值税、企业所得税预缴）· 社保公积金基数调整按属地通知',
+    '申报提醒：一般纳税人月度申报 · 残疾人就业保障金等属地事项按窗口核对',
+    '申报提醒：三季度申报准备 · 科技型中小企业与高新技术企业申报窗口按当年通知核对',
+    '申报提醒：三季度申报（小规模增值税、企业所得税预缴）· 研发费用辅助账归集',
+    '申报提醒：一般纳税人月度申报 · 年末账务、发票与往来清点准备',
+    '申报提醒：年末结账，往来对账、存货盘点、合同与证照到期核对 · 次年工商年报准备'
+  ];
+  var enT=[
+    'Filing reminders: business annual report open (Jan 1–Jun 30) · annual tax reconciliation documents',
+    'Filing reminders: monthly filing for general taxpayers · annual report open · reconciliation documents',
+    'Filing reminders: individual income tax annual settlement (Mar 1–Jun 30) · business income settlement by Mar 31',
+    'Filing reminders: Q1 filing (small-scale VAT, corporate income tax prepayment) · prior-year export refund documents',
+    'Filing reminders: corporate income tax reconciliation by May 31 · business annual report by Jun 30',
+    'Filing reminders: business annual report by Jun 30 · individual income tax settlement by Jun 30',
+    'Filing reminders: Q2 filing (small-scale VAT, corporate income tax prepayment) · social insurance base adjustments per local notice',
+    'Filing reminders: monthly filing for general taxpayers · local items such as the disability employment levy per local window',
+    'Filing reminders: Q3 filing preparation · tech SME and high-tech enterprise windows per annual notice',
+    'Filing reminders: Q3 filing (small-scale VAT, corporate income tax prepayment) · R&D auxiliary ledger',
+    'Filing reminders: monthly filing for general taxpayers · year-end accounts, invoices and balances',
+    'Filing reminders: year-end closing, balance confirmations, stock count, contract and licence expiry checks'
+  ];
+  var text=bar.querySelector('.promo-text');
+  if(text)text.textContent=(en?enT:zh)[new Date().getMonth()];
+})();
