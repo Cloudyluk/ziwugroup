@@ -2239,3 +2239,24 @@ img{max-width:100%}
 .f-soc{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border:1px solid rgba(247,244,237,.2);border-radius:50%;color:rgba(247,244,237,.68)}
 .f-soc svg{display:block}
 @media(max-width:640px){.f-bottom{gap:12px}.f-socials{gap:8px}}
+
+/* FAQ page, Pilot grouped accordion frame */
+.faq-hero{background:#F7F4ED;padding:96px 0 72px}
+.faq-wrap{max-width:920px}
+.faq-eyebrow{margin:0 0 18px;color:#A2312C;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.faq-hero h1{margin:0;font-size:56px;line-height:1.12;color:#1C2A31}
+.faq-intro{max-width:760px;margin:24px 0 34px;font-size:20px;line-height:1.75;color:#2C3D45}
+.faq-hero .consult-row{justify-content:flex-start;margin:0 0 18px}
+.faq-hero .contact-line{justify-content:flex-start;color:#2C3D45}
+.faq-sec{background:#FFFDF8;padding:64px 0 8px}
+.faq-sec:last-of-type{padding-bottom:88px}
+.faq-sec h2{margin:0 0 26px;font-size:36px;line-height:1.25;color:#1C2A31}
+.faq-list{display:grid;gap:14px}
+.faq-list details{background:#FFFDF8;border:1px solid #E3DDD0;border-radius:16px;padding:0 26px}
+.faq-list summary{position:relative;cursor:pointer;list-style:none;padding:22px 42px 22px 0;font-size:18px;font-weight:700;line-height:1.55;color:#1C2A31}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"+";position:absolute;right:2px;top:18px;color:#A2312C;font-size:28px;font-weight:400;line-height:1;transition:transform .2s ease}
+.faq-list details[open] summary::after{transform:rotate(45deg)}
+.faq-list details p{margin:0;padding:0 42px 24px 0;color:#2C3D45;line-height:1.8}
+.faq-list a{color:#A2312C;text-underline-offset:4px}
+@media(max-width:640px){.faq-hero{padding:64px 0 52px}.faq-hero h1{font-size:38px}.faq-intro{font-size:17px}.faq-sec{padding-top:48px}.faq-sec h2{font-size:30px}.faq-list details{padding:0 20px}.faq-list summary{font-size:16.5px;padding:19px 36px 19px 0}.faq-list details p{padding-right:0}}
