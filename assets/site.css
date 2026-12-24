@@ -2402,3 +2402,15 @@ header.nav{z-index:999}
 .mega-tab.on{color:#A2312C!important}
 .mega-pane{padding:24px 32px;column-gap:40px;min-width:0}
 @media(max-width:960px){.mega-panel{left:auto;width:100%;max-width:100%}.mega-tabs{flex:none}.mega-pane{padding:8px 4px}}
+
+/* Mega panel: no left blank column, aligned under menu item */
+header.nav .mega-drop{position:relative}
+header.nav .mega-panel{left:0;right:auto;top:100%;transform:none;width:min(640px,calc(100vw - 32px));max-width:calc(100vw - 32px);flex-direction:column;box-sizing:border-box}
+header.nav .mega-tabs{display:flex;flex-direction:row;flex:none;border-right:0;border-bottom:1px solid #e7e2d6;padding:0 24px}
+header.nav .mega-tab{padding:14px 2px 12px;margin-right:24px;border:0;border-bottom:2px solid transparent;font-size:16px;color:#1C2A31!important;background:none}
+header.nav .mega-tab.on{color:#A2312C!important;border-bottom-color:#A2312C}
+header.nav .mega-pane{width:100%;box-sizing:border-box;padding:20px 24px 24px;column-gap:36px;grid-template-columns:1fr 1fr}
+@media(max-width:1240px){header.nav .mega-panel{width:min(600px,calc(100vw - 32px))}}
+@media(max-width:1080px){header.nav .mega-panel{width:min(560px,calc(100vw - 32px))}}
+@media(max-width:1024px){header.nav .mega-panel{width:min(520px,calc(100vw - 32px))}}
+@media(max-width:960px){header.nav .mega-panel{position:static;width:100%;max-width:100%}header.nav .mega-tabs{padding:0 4px}header.nav .mega-pane{padding:8px 4px;grid-template-columns:1fr}}
