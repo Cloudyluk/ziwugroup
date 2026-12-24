@@ -241,3 +241,36 @@ document.querySelectorAll('.pr2-range[data-hint-low]').forEach(function(r){
   var init=document.querySelector('[data-taxpayer-btn].on');
   setTaxpayer(init?init.dataset.taxpayerBtn:'general');
 })();
+
+/* pr3 invoice toggle: combines with taxpayer + monthly/yearly (8 price combos) */
+(function(){
+  var btns=document.querySelectorAll('[data-invoice-btn]');
+  if(!btns.length)return;
+  function apply(){
+    var yes=document.querySelector('[data-invoice-btn].on');
+    var inv=yes?yes.dataset.invoiceBtn:'no';
+    var sw=document.querySelector('.pr2-switch');
+    var cycle=(sw&&sw.classList.contains('year'))?'y':'m';
+    document.querySelectorAll('[data-price-combo]').forEach(function(e){
+      e.hidden=e.dataset.priceCombo!==cycle+'-'+inv;
+    });
+    document.querySelectorAll('[data-invoice-item]').forEach(function(e){e.hidden=inv!=='yes';});
+    document.querySelectorAll('[data-invoice-note]').forEach(function(e){
+      e.hidden=e.dataset.invoiceNote!==inv;
+    });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      btns.forEach(function(x){
+        var on=x===b;
+        x.classList.toggle('on',on);
+        x.setAttribute('aria-selected',on?'true':'false');
+      });
+      apply();
+    });
+  });
+  document.querySelectorAll('.pr2-switch').forEach(function(sw){
+    sw.addEventListener('click',apply);
+  });
+  apply();
+})();
