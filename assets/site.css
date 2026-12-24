@@ -1396,3 +1396,19 @@ footer{padding:72px 0 0}
 @media(max-width:1080px){.smb-first .tx-plan-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){.smb-hero{padding:64px 0 72px}.smb-hero .wrap{flex-direction:column;align-items:stretch;gap:44px}.smb-hero .bk-hero-l,.smb-hero .bk-hero-r{flex:none;width:100%}.smb-hero h1{font-size:38px}.smb-hero .tx-ui{margin-top:0;padding:32px 28px 26px}.smb-pricing .pr2-grid,.smb-value .tx-stack-grid,.smb-resources .tx-plan-grid{grid-template-columns:1fr}.smb-value .tx-stack-card+.tx-stack-card{border-top:none}.smb-industries{padding:56px 0}.smb-cta{padding:64px 0}}
 @media(max-width:640px){.smb-first .tx-plan-grid{grid-template-columns:1fr}.smb-first .tx-plan-card{min-height:0}.smb-resources .tx-plan-card{min-height:0;padding:40px 32px}}
+
+/* SMB accelerator hero: light left copy + cinnabar video card (screenshot replica) */
+.smb-hero{background:#F7F4ED;color:#1C2A31}
+.smb-hero h1{color:#1C2A31}
+.smb-hero p{color:#2C3D45}
+.smb-hero p a{color:#A2312C;text-decoration:underline;text-underline-offset:4px}
+.smb-hero p a:hover{color:#8A2723}
+.smb-hero .bk-hero-form input{border:1px solid #D8D2C4}
+.smb-hero .bk-hero-tip{color:#A2312C}
+.smb-video{position:relative;display:block;aspect-ratio:16/10;border-radius:28px;overflow:hidden;text-decoration:none;color:#FFFDF8;background:radial-gradient(circle at 88% 18%,rgba(247,244,237,.22) 0 3px,transparent 4px) 0 0/26px 26px,linear-gradient(135deg,#A2312C 0%,#8A2723 100%);box-shadow:0 24px 60px rgba(138,39,35,.28);padding:52px 56px;box-sizing:border-box}
+.smb-video-title{display:block;font-size:44px;line-height:1.3;font-weight:700;letter-spacing:.01em;max-width:8.5em}
+.smb-video-play{position:absolute;right:18%;top:52%;transform:translateY(-50%);width:88px;height:88px;border-radius:50%;background:#FFFDF8}
+.smb-video-play:after{content:"";position:absolute;left:36px;top:28px;border-left:26px solid #A2312C;border-top:16px solid transparent;border-bottom:16px solid transparent}
+.smb-video:hover .smb-video-play{background:#F7F4ED}
+.smb-video-brand{position:absolute;left:56px;bottom:44px;font-size:24px;font-weight:600;letter-spacing:.08em}
+@media(max-width:900px){.smb-video{aspect-ratio:4/3;padding:40px 36px}.smb-video-title{font-size:34px}.smb-video-brand{left:36px;bottom:34px;font-size:20px}.smb-video-play{width:72px;height:72px;right:10%}.smb-video-play:after{left:29px;top:22px}}
