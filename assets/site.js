@@ -98,10 +98,10 @@ document.querySelectorAll('.pr2-range').forEach(function(r){
 (function(){
   var en=document.documentElement.lang.indexOf('en')===0;
   var T=en?{
-    btn:'ZIWU 财务分析AI',title:'ZIWU 财务分析AI',sub:'Bookkeeping · Tax · Refunds',
+    btn:'Online chat',title:'ZIWU 财务分析AI',sub:'Bookkeeping · Tax · Refunds',
     hello:'Hello, this is ZIWU 财务分析AI. Ask about bookkeeping, tax filing, export refunds or fees.',
     quick:['Why is revenue up but cash flow down?','What would two more hires cost?','Which expenses grow faster than revenue?'],
-    ph:'Ask ZIWU 财务分析AI',note:'Automated replies. For complex questions, scan the WeChat QR or call +86 176 2530 9818.',
+    ph:'Ask a question',note:'Automated replies. For complex questions, scan the WeChat QR or call +86 176 2530 9818.',
     contact:'Phone / WeChat: +86 176 2530 9818. Email: service@ziwugroup.com.',
     rules:[
       [['revenue','cash flow','cash'], 'Revenue up with cash down usually means receivables or inventory grew faster than collections. Our monthly brief lists receivables, inventory and refund progress. Send your figures on WeChat for a closer look.'],
@@ -117,10 +117,10 @@ document.querySelectorAll('.pr2-range').forEach(function(r){
     ],
     fallback:'Noted. This is an automated reply and cannot cover every case. Please scan the WeChat QR or call us and we will answer directly.'
   }:{
-    btn:'ZIWU 财务分析AI',title:'ZIWU 财务分析AI',sub:'代理记账 · 纳税申报 · 出口退税',
+    btn:'在线咨询',title:'ZIWU 财务分析AI',sub:'代理记账 · 纳税申报 · 出口退税',
     hello:'您好，这里是ZIWU 财务分析AI。代理记账、纳税申报、出口退税、收费方式，都可以直接问。',
     quick:['为什么销售额上升，现金流却下降？','再招两个人，成本多少？','哪些支出增长快于收入？'],
-    ph:'问ZIWU 财务分析AI',note:'自动答复，复杂问题请扫码咨询。电话 / 微信 +86 176 2530 9818',
+    ph:'请输入咨询问题',note:'自动答复，复杂问题请扫码咨询。电话 / 微信 +86 176 2530 9818',
     contact:'电话 / 微信：+86 176 2530 9818。邮箱：service@ziwugroup.com。',
     rules:[
       [['销售额','现金流','现金'], '销售额上升、现金减少，常见原因是应收账款和存货增长快于回款。月度简报会列明应收、存货与退税进度。把近三个月数据发微信，可逐项核对。'],
