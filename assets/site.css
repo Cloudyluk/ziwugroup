@@ -1874,6 +1874,8 @@ footer{padding:72px 0 0}
 .te-card h2{font-size:26px;margin:0 0 8px;color:#1C2A31}
 .te-card .te-sub{color:#5a6a72;font-size:15px;margin:0 0 24px;line-height:1.7}
 .te-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.te-region{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+@media(max-width:900px){.te-region{grid-template-columns:1fr}}
 .te-field{margin:0 0 16px}
 .te-field label{display:block;font-size:14px;font-weight:700;color:#1C2A31;margin:0 0 8px}
 .te-field input,.te-field select,.te-field textarea{width:100%;box-sizing:border-box;border:1px solid #d8d0bf;border-radius:12px;padding:13px 14px;font-size:16px;background:#fff;color:#1C2A31;font-family:inherit}
