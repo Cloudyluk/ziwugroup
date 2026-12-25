@@ -103,6 +103,8 @@ document.querySelectorAll('.pr2-range').forEach(function(r){
     quick:['Why is revenue up but cash flow down?','What would two more hires cost?','Which expenses grow faster than revenue?'],
     ph:'Ask a question',note:'Automated replies. For complex questions, scan the WeChat QR or call +86 176 2530 9818.',
     contact:'Phone / WeChat: +86 176 2530 9818. Email: service@ziwugroup.com.',
+    qrPrompt:'Scan to add us on WeChat. Please note your company name and enquiry. On mobile, long-press the QR code to recognise it.',
+    qrAlt:'Meridian Corporate Services WeChat QR code',
     rules:[
       [['revenue','cash flow','cash'], 'Revenue up with cash down usually means receivables or inventory grew faster than collections. Our monthly brief lists receivables, inventory and refund progress. Send your figures on WeChat for a closer look.'],
       [['hire','hiring','staff','employee','headcount'], 'Two more hires: salary plus social insurance, housing fund and individual income tax withholding, itemised monthly and yearly. Share the salary levels on WeChat and we will work it out.'],
@@ -122,6 +124,8 @@ document.querySelectorAll('.pr2-range').forEach(function(r){
     quick:['为什么销售额上升，现金流却下降？','再招两个人，成本多少？','哪些支出增长快于收入？'],
     ph:'请输入咨询问题',note:'自动答复，复杂问题请扫码咨询。电话 / 微信 +86 176 2530 9818',
     contact:'电话 / 微信：+86 176 2530 9818。邮箱：service@ziwugroup.com。',
+    qrPrompt:'扫码加微信，注明公司名称与咨询事项。手机端长按二维码识别。',
+    qrAlt:'子午企业服务微信二维码',
     rules:[
       [['销售额','现金流','现金'], '销售额上升、现金减少，常见原因是应收账款和存货增长快于回款。月度简报会列明应收、存货与退税进度。把近三个月数据发微信，可逐项核对。'],
       [['招人','招两','员工','人员','社保'], '新增人员成本包括工资、社保、公积金与个税扣缴，月度和年度金额分别列明。把拟定工资发微信，即可测算。'],
@@ -152,12 +156,32 @@ document.querySelectorAll('.pr2-range').forEach(function(r){
   var msgs=panel.querySelector('.zwai-msgs'),quick=panel.querySelector('.zwai-quick'),
       form=panel.querySelector('.zwai-form'),input=panel.querySelector('input');
   function add(text,cls){var d=document.createElement('div');d.className='zwai-msg '+cls;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
+  var qrShown=false;
+  function addQr(){
+    if(qrShown)return;
+    var src=document.querySelector('#wxqr img');
+    if(!src||!src.getAttribute('src'))return;
+    qrShown=true;
+    var d=document.createElement('div');
+    d.className='zwai-msg a zwai-qr';
+    d.style.textAlign='center';
+    var img=document.createElement('img');
+    img.src=src.getAttribute('src');img.alt=T.qrAlt;
+    img.width=160;img.height=160;
+    img.style.cssText='display:block;width:160px;height:160px;max-width:100%;margin:2px auto 8px;border-radius:8px';
+    var cap=document.createElement('div');
+    cap.textContent=T.qrPrompt;
+    cap.style.cssText='font-size:13px;line-height:1.6';
+    d.appendChild(img);d.appendChild(cap);
+    msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+  }
   function answer(q){
     var s=q.toLowerCase(),hit=null;
     for(var i=0;i<T.rules.length;i++){var keys=T.rules[i][0];
       for(var j=0;j<keys.length;j++){if(s.indexOf(keys[j])>=0){hit=T.rules[i][1];break;}}
       if(hit)break;}
     add((hit||T.fallback)+'\n'+T.contact,'a');
+    addQr();
   }
   function ask(q){if(!q)return;add(q,'q');quick.style.display='none';setTimeout(function(){answer(q);},350);}
   add(T.hello,'a');
