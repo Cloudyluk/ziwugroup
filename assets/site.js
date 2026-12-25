@@ -117,7 +117,7 @@ document.querySelectorAll('.pr2-range').forEach(function(r){
       [['bookkeeping','books','accounting'], 'Bookkeeping: monthly closing, subject classification and statements (income statement, balance sheet, cash flow). Documents list at the start of each month; filing within the statutory period.'],
       [['refund','export tax'], 'Export tax refunds: documents checked against customs declarations and input invoices, filed once complete and before the April deadline of the following year; enquiry letters handled with you.'],
       [['annual','reconciliation','settlement'], 'Annual corporate income tax reconciliation is due by 31 May; the business annual report by 30 June. We prepare the working papers and file within the period.'],
-      [['fee','fees','price','pricing','cost','charge'], 'Bookkeeping: small-scale taxpayers ¥168/month or ¥1,800/year; general taxpayers ¥500/month or ¥5,000/year. With invoicing: ¥218/month or ¥2,300/year including up to 20 invoices a month for small-scale, and ¥600/month or ¥6,000/year including up to 50 a month for general taxpayers; invoices beyond the allowance are ¥5 each, with red reversals and voids counted and no carry-over between months. Export trade services and manufacturing cost accounting are charged separately and are not included in the bookkeeping fee. See the Pricing page for other services.'],
+      [['fee','fees','price','pricing','cost','charge'], 'Bookkeeping: small-scale taxpayers ¥368/month or ¥3,600/year; general taxpayers ¥500/month or ¥5,000/year. With invoicing: ¥406/month (invoicing adds ¥38/month) or ¥4,056/year including up to 20 invoices a month for small-scale, and ¥600/month or ¥6,000/year including up to 50 a month for general taxpayers; invoices beyond the allowance are ¥5 each, with red reversals and voids counted and no carry-over between months. Export trade services and manufacturing cost accounting are charged separately and are not included in the bookkeeping fee. See the Pricing page for other services.'],
       [['tax filing','vat','filing deadline','deadline'], 'Tax filing: general VAT taxpayers file monthly by the 15th; small-scale taxpayers file quarterly by the 15th after the quarter. Corporate income tax prepayment and individual income tax withholding are filed on schedule, with missing documents flagged before the filing period.'],
       [['company','register','registration','set up','incorporat'], 'Company formation: name check, registration, seals, bank account, tax registration, customs and foreign-exchange filings.'],
       [['legal','contract','trademark','patent'], 'Legal and IP: contract review, receivables, employment compliance, trademarks and patents, handled with partner law and patent firms.'],
@@ -144,7 +144,7 @@ document.querySelectorAll('.pr2-range').forEach(function(r){
       [['代理记账','记账','账目','报表'], '代理记账：月结、科目分类、月度报表（利润表、资产负债表、现金流量表）。每月初发送资料清单，按申报期提交申报。'],
       [['出口退税','退税'], '出口退税：报关单、进项发票、收汇凭证核对，单证齐备后申报，次年4月申报期截止前完成；函调事项配合应对。'],
       [['汇算清缴','年报','年度'], '企业所得税汇算清缴次年5月31日前，工商年报6月30日前。底稿准备与申报在期限内完成。'],
-      [['收费','费用多少','价格','多少钱'], '代理记账：小规模纳税人168元/月、1,800元/年；一般纳税人500元/月、5,000元/年。含开票：小规模218元/月、2,300元/年，含每月开票20张以内；一般纳税人600元/月、6,000元/年，含每月开票50张以内；超出部分5元/张，红冲、作废计入张数，张数按月计算、不结转。外贸出口服务、制造业成本核算另行收费，不包含在代理记账费内。其他服务见收费方式页。'],
+      [['收费','费用多少','价格','多少钱'], '代理记账：小规模纳税人368元/月、3,600元/年；一般纳税人500元/月、5,000元/年。含开票：小规模406元/月（加开票每月加38元）、4,056元/年，含每月开票20张以内；一般纳税人600元/月、6,000元/年，含每月开票50张以内；超出部分5元/张，红冲、作废计入张数，张数按月计算、不结转。外贸出口服务、制造业成本核算另行收费，不包含在代理记账费内。其他服务见收费方式页。'],
       [['注册公司','公司设立','开户','营业执照'], '公司设立：核名、工商注册与印章、银行开户、税务信息确认、海关与外汇备案。'],
       [['法律','合同','商标','专利','知识产权'], '法律与知识产权：合同审查、应收账款、用工合规、商标与专利，由合作律所、专利代理机构办理。'],
       [['联系','电话','微信','邮箱','地址','在哪'], '地址：苏州工业园区扬富路11号W02幢9楼901-133室。电话 / 微信 +86 176 2530 9818，邮箱 service@ziwugroup.com。'],
@@ -256,13 +256,13 @@ document.querySelectorAll('.pr2-range[data-hint-low]').forEach(function(r){
   });
 });
 
-/* pr3 invoice toggle: base prices small 168/1800, general 500/5000, invoicing add-on */
+/* pr3 invoice toggle: base prices small 368/3600, general 500/5000, invoicing add-on */
 (function(){
   var btns=document.querySelectorAll('[data-invoice-btn]');
   if(!btns.length)return;
   var en=document.documentElement.lang.indexOf('en')===0;
   var base={
-    small:{m:168,y:1800,invM:50,invY:500},
+    small:{m:368,y:3600,invM:38,invY:456},
     general:{m:500,y:5000,invM:100,invY:1000}
   };
   function fmt(n){return n.toLocaleString('en-US');}
