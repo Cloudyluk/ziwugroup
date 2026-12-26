@@ -95,6 +95,88 @@
 <div class="rd2-cards"><article class="rd2-card"><h3>Levy-and-refund (即征即退)</h3><p>For goods or services covered by policy, VAT is levied first and then refunded at the prescribed ratio or limit. Scope, refund ratio and filing conditions follow the current policy catalogue and are checked item by item before filing.</p></article><article class="rd2-card"><h3>Exempt-credit-refund (免抵退税)</h3><p>For manufacturers exporting self-produced goods, directly or through an agent: exports are VAT-exempt, input VAT first offsets domestic output VAT, and any shortfall is refunded as prescribed, with exempt-credit and refund amounts calculated separately.</p></article><article class="rd2-card"><h3>Exempt-refund (免退税)</h3><p>For trading companies exporting purchased goods: exports are VAT-exempt and input VAT borne on purchases is refunded at the applicable refund rate after document checks, with customs declarations, input invoices and FX receipts matched batch by batch.</p></article></div>
 </div></section>
 
+
+<section class="rd2-sec alt fx-sec" data-fx-converter><style>
+.fx-sec .fx-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:0;border:1px solid var(--line);background:var(--paper);margin-top:8px}
+.fx-form{padding:36px}
+.fx-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.fx-row.fx-pair{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end}
+.fx-field label{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--ink-2);margin:0 0 8px}
+.fx-field input,.fx-field select{width:100%;box-sizing:border-box;height:50px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:16px;padding:0 14px;border-radius:2px}
+.fx-field input:focus,.fx-field select:focus{outline:2px solid var(--red);outline-offset:1px;border-color:var(--red)}
+.fx-swap{width:50px;height:50px;border:1px solid var(--line);background:var(--bone);color:var(--red);font-size:20px;cursor:pointer;border-radius:50%}
+.fx-swap:hover{border-color:var(--red)}
+.fx-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.fx-btn{height:48px;padding:0 24px;border:1px solid var(--red);background:var(--red);color:#fff;font-size:15px;font-weight:700;cursor:pointer;border-radius:2px}
+.fx-btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.fx-btn:hover{background:var(--red-2);border-color:var(--red-2);color:#fff}
+.fx-status{font-size:14px;color:var(--grey);margin:16px 0 0;min-height:22px}
+.fx-result{background:linear-gradient(150deg,#2C3D45,#1C2A31 62%,#8A2723 145%);color:#F7F4ED;padding:36px;display:flex;flex-direction:column}
+.fx-result .fx-tag{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#E8B4AE;margin:0 0 18px}
+.fx-main{font-size:34px;line-height:1.3;font-weight:700;margin:0 0 14px;word-break:break-word}
+.fx-lines{font-size:16px;line-height:1.9;color:rgba(247,244,237,.88);margin:0}
+.fx-quick{margin-top:26px;border-top:1px solid rgba(247,244,237,.28);padding-top:18px}
+.fx-quick table{width:100%;border-collapse:collapse;font-size:15px}
+.fx-quick th,.fx-quick td{text-align:right;padding:7px 0;color:rgba(247,244,237,.92)}
+.fx-quick th:first-child,.fx-quick td:first-child{text-align:left}
+.fx-quick th{font-size:13px;letter-spacing:.06em;color:#E8B4AE;border-bottom:1px solid rgba(247,244,237,.28)}
+.fx-note{font-size:14px;line-height:1.75;color:var(--grey);margin:18px 0 0}
+.fx-note b{color:var(--red)}
+@media(max-width:820px){.fx-sec .fx-grid{grid-template-columns:1fr}.fx-form,.fx-result{padding:26px 22px}.fx-main{font-size:27px}}
+@media(max-width:560px){.fx-row{grid-template-columns:1fr}.fx-row.fx-pair{grid-template-columns:1fr}.fx-swap{justify-self:center;transform:rotate(90deg)}}
+</style><div class="wrap">
+<h2>Currency converter</h2>
+<p class="rd2-sub">Export quotes, FX receipt estimates and foreign-currency income translation in one place: pick currencies and a date, and the reference rate fills in. If your bank quote differs, edit the rate field directly.</p>
+<div class="fx-grid">
+<div class="fx-form">
+<div class="fx-row"><div class="fx-field"><label for="fx-amount-en">Amount</label><input id="fx-amount-en" data-fx="amount" type="number" inputmode="decimal" min="0" step="any" value="10000"></div>
+<div class="fx-field"><label for="fx-date-en">Rate date (blank = latest)</label><input id="fx-date-en" data-fx="date" type="date"></div></div>
+<div class="fx-row fx-pair"><div class="fx-field"><label for="fx-from-en">From</label><select id="fx-from-en" data-fx="from"><option value="CNY">CNY · Chinese yuan</option><option value="USD" selected>USD · US dollar</option><option value="EUR">EUR · Euro</option><option value="GBP">GBP · British pound</option><option value="JPY">JPY · Japanese yen</option><option value="HKD">HKD · Hong Kong dollar</option><option value="AUD">AUD · Australian dollar</option><option value="CAD">CAD · Canadian dollar</option><option value="SGD">SGD · Singapore dollar</option><option value="KRW">KRW · South Korean won</option><option value="INR">INR · Indian rupee</option><option value="IDR">IDR · Indonesian rupiah</option><option value="MYR">MYR · Malaysian ringgit</option><option value="PHP">PHP · Philippine peso</option><option value="THB">THB · Thai baht</option><option value="CHF">CHF · Swiss franc</option><option value="NZD">NZD · New Zealand dollar</option><option value="SEK">SEK · Swedish krona</option><option value="NOK">NOK · Norwegian krone</option><option value="DKK">DKK · Danish krone</option><option value="PLN">PLN · Polish zloty</option><option value="CZK">CZK · Czech koruna</option><option value="HUF">HUF · Hungarian forint</option><option value="RON">RON · Romanian leu</option><option value="BGN">BGN · Bulgarian lev</option><option value="TRY">TRY · Turkish lira</option><option value="ILS">ILS · Israeli shekel</option><option value="ISK">ISK · Icelandic krona</option><option value="BRL">BRL · Brazilian real</option><option value="MXN">MXN · Mexican peso</option><option value="ZAR">ZAR · South African rand</option></select></div>
+<button type="button" class="fx-swap" data-fx="swap" aria-label="Swap currencies" title="Swap currencies">⇄</button>
+<div class="fx-field"><label for="fx-to-en">To</label><select id="fx-to-en" data-fx="to"><option value="CNY" selected>CNY · Chinese yuan</option><option value="USD">USD · US dollar</option><option value="EUR">EUR · Euro</option><option value="GBP">GBP · British pound</option><option value="JPY">JPY · Japanese yen</option><option value="HKD">HKD · Hong Kong dollar</option><option value="AUD">AUD · Australian dollar</option><option value="CAD">CAD · Canadian dollar</option><option value="SGD">SGD · Singapore dollar</option><option value="KRW">KRW · South Korean won</option><option value="INR">INR · Indian rupee</option><option value="IDR">IDR · Indonesian rupiah</option><option value="MYR">MYR · Malaysian ringgit</option><option value="PHP">PHP · Philippine peso</option><option value="THB">THB · Thai baht</option><option value="CHF">CHF · Swiss franc</option><option value="NZD">NZD · New Zealand dollar</option><option value="SEK">SEK · Swedish krona</option><option value="NOK">NOK · Norwegian krone</option><option value="DKK">DKK · Danish krone</option><option value="PLN">PLN · Polish zloty</option><option value="CZK">CZK · Czech koruna</option><option value="HUF">HUF · Hungarian forint</option><option value="RON">RON · Romanian leu</option><option value="BGN">BGN · Bulgarian lev</option><option value="TRY">TRY · Turkish lira</option><option value="ILS">ILS · Israeli shekel</option><option value="ISK">ISK · Icelandic krona</option><option value="BRL">BRL · Brazilian real</option><option value="MXN">MXN · Mexican peso</option><option value="ZAR">ZAR · South African rand</option></select></div></div>
+<div class="fx-row"><div class="fx-field"><label for="fx-rate-en">Rate (1 unit of From = To, editable)</label><input id="fx-rate-en" data-fx="rate" type="number" inputmode="decimal" min="0" step="any" placeholder="—"></div>
+<div class="fx-field"><label for="fx-buffer-en">FX buffer % (quote range)</label><input id="fx-buffer-en" data-fx="buffer" type="number" inputmode="decimal" min="0" max="50" step="0.1" value="1"></div></div>
+<div class="fx-actions"><button type="button" class="fx-btn" data-fx="fetch">Get reference rate</button><button type="button" class="fx-btn ghost" data-fx="copy">Copy result</button></div>
+<p class="fx-status" data-fx="status" aria-live="polite"></p>
+</div>
+<div class="fx-result"><p class="fx-tag">Result</p>
+<p class="fx-main" data-fx="main" aria-live="polite">—</p>
+<p class="fx-lines" data-fx="lines"></p>
+<div class="fx-quick"><table><tr><th>From amount</th><th>Converted</th></tr><tr><td data-fx-q="100">100</td><td data-fx-qv="100">—</td></tr><tr><td data-fx-q="1000">1,000</td><td data-fx-qv="1000">—</td></tr><tr><td data-fx-q="10000">10,000</td><td data-fx-qv="10000">—</td></tr><tr><td data-fx-q="100000">100,000</td><td data-fx-qv="100000">—</td></tr></table></div>
+</div></div>
+<p class="fx-note"><b>Basis:</b> reference rates are European Central Bank data via the Frankfurter API, updated on working days — not a bank dealing price. Use this tool to estimate quotes and receipts; bookkeeping, customs and refund translation follow the PBoC central parity on the transaction date and the competent authority's rules, and actual settlement follows your bank's quote.</p>
+</div>
+<script>(function(){var root=document.currentScript.closest('[data-fx-converter]');if(!root)return;
+var L={"loading":"Fetching reference rate…","manual":"Calculated with the rate you entered.","fail":"Reference rate unavailable. Enter your bank quote in the rate field.","same":"From and To are the same currency; rate is 1.","need":"Enter an amount and a rate.","range":"Buffer range","src":"Reference rate date","copied":"Result copied.","locale":"en-US"};
+function q(n){return root.querySelector('[data-fx="'+n+'"]');}
+var amount=q('amount'),from=q('from'),to=q('to'),date=q('date'),rate=q('rate'),buffer=q('buffer'),status=q('status'),main=q('main'),lines=q('lines');
+var nf=new Intl.NumberFormat(L.locale,{minimumFractionDigits:2,maximumFractionDigits:2});
+function fmtRate(r){return Number(r).toLocaleString(L.locale,{maximumSignificantDigits:8});}
+function calc(){var a=parseFloat(amount.value),r=parseFloat(rate.value),b=parseFloat(buffer.value)||0;
+if(!(a>=0)||!(r>0)){main.textContent='—';lines.textContent=L.need;root.querySelectorAll('[data-fx-qv]').forEach(function(c){c.textContent='—';});return;}
+var v=a*r;main.textContent=nf.format(a)+' '+from.value+' = '+nf.format(v)+' '+to.value;
+var s='1 '+from.value+' = '+fmtRate(r)+' '+to.value+'<br>1 '+to.value+' = '+fmtRate(1/r)+' '+from.value;
+if(b>0)s+='<br>'+L.range+' ±'+b+'%：'+nf.format(v*(1-b/100))+' – '+nf.format(v*(1+b/100))+' '+to.value;
+lines.innerHTML=s;
+root.querySelectorAll('[data-fx-qv]').forEach(function(c){c.textContent=nf.format(parseFloat(c.getAttribute('data-fx-qv'))*r)+' '+to.value;});}
+function fetchRate(){if(from.value===to.value){rate.value=1;status.textContent=L.same;calc();return;}
+status.textContent=L.loading;var d=date.value||'latest';
+var urls=['https://api.frankfurter.dev/v1/'+d+'?base='+from.value+'&symbols='+to.value,'https://api.frankfurter.app/'+d+'?from='+from.value+'&to='+to.value];
+(function tryUrl(i){if(i>=urls.length){status.textContent=L.fail;calc();return;}
+fetch(urls[i]).then(function(res){if(!res.ok)throw new Error(res.status);return res.json();}).then(function(data){
+var r=data&&data.rates&&data.rates[to.value];if(!(r>0))throw new Error('no rate');
+rate.value=r;status.textContent=L.src+'：'+(data.date||d);calc();}).catch(function(){tryUrl(i+1);});})(0);}
+[from,to,date].forEach(function(el){el.addEventListener('change',fetchRate);});
+[amount,buffer].forEach(function(el){el.addEventListener('input',calc);});
+rate.addEventListener('input',function(){status.textContent=L.manual;calc();});
+q('fetch').addEventListener('click',fetchRate);
+q('swap').addEventListener('click',function(){var v=from.value;from.value=to.value;to.value=v;fetchRate();});
+q('copy').addEventListener('click',function(){var text=main.textContent;if(!text||text==='—')return;
+function done(){status.textContent=L.copied;}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(function(){});}
+else{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}ta.remove();}});
+date.max=new Date().toISOString().slice(0,10);fetchRate();})();</script>
+</section>
 <section class="rd2-sec"><div class="wrap"><h2>Industry documents and fee boundaries</h2><table class="lib-table"><tr><th>Item</th><th>Basis</th></tr><tr><td>Core documents</td><td>Customs declarations, input invoices, receipts</td></tr><tr><td>Fee boundary</td><td>Export refunds are separate from general-taxpayer bookkeeping fees</td></tr><tr><td>Deadlines</td><td>By filing period in the <a href="../../tax-calendar/">tax compliance calendar</a>, missing items listed in advance</td></tr><tr><td>Related services</td><td><a href="../../bookkeeping/">Bookkeeping</a> · <a href="../../tax/">Tax filing</a> · <a href="../../pricing/">Pricing</a></td></tr></table></div></section><section class="tx-faq"><div class="wrap">
 <h2>Frequently asked questions</h2>
 <details><summary>How do trading and manufacturing exporters differ?</summary><p>Trading companies exporting purchased goods use the exempt-refund method; manufacturers exporting self-produced goods use the exempt-credit-refund method. We confirm company type and goods source first, then calculate accordingly.</p></details><details><summary>What does a first refund require?</summary><p>Actual operating address matching the registered address, with premises, staff and goods in place; business licence, customs and refund registrations, contracts, declarations, invoices and FX receipts prepared to a checklist for tax and customs inspections.</p></details><details><summary>Can we file before FX is received?</summary><p>Handled under current rules and your tax authority’s requirements: filing once documents are complete, outstanding receipts listed and followed up, receipts archived when received. The basis is confirmed item by item before filing.</p></details><details><summary>HS code or refund rate changed — which applies?</summary><p>The code and rate in force on the export date. Declaration codes, invoice descriptions and actual goods must correspond; old codes and rates are not carried over, and classification disputes are settled before filing.</p></details><details><summary>Can you handle refunds only, without bookkeeping?</summary><p>Yes. Provide your books and documents and we check and file on the same basis; combined bookkeeping and refunds draw data directly from monthly books, so gaps surface earlier.</p></details>

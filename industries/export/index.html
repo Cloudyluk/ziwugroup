@@ -95,6 +95,88 @@
 <div class="rd2-cards"><article class="rd2-card"><h3>即征即退</h3><p>对符合政策条件的货物或服务，先按规定征收增值税，再按规定比例或限额退还已征税款。适用范围、退还比例与备案条件以现行政策目录为准，申报前逐项核对资格与资料。</p></article><article class="rd2-card"><h3>免抵退税</h3><p>生产企业自营或委托出口自产货物适用：出口环节免征增值税，进项税额先抵减内销应纳税额，不足抵减部分按规定退还，免抵税额与应退税额分别核算。</p></article><article class="rd2-card"><h3>免退税</h3><p>外贸企业购进出口货物适用：出口环节免征增值税，购进货物已负担的进项税额按退税率与单证核对后退还，报关单、进项发票与收汇凭证逐批对应。</p></article></div>
 </div></section>
 
+
+<section class="rd2-sec alt fx-sec" data-fx-converter><style>
+.fx-sec .fx-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:0;border:1px solid var(--line);background:var(--paper);margin-top:8px}
+.fx-form{padding:36px}
+.fx-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.fx-row.fx-pair{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end}
+.fx-field label{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--ink-2);margin:0 0 8px}
+.fx-field input,.fx-field select{width:100%;box-sizing:border-box;height:50px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:16px;padding:0 14px;border-radius:2px}
+.fx-field input:focus,.fx-field select:focus{outline:2px solid var(--red);outline-offset:1px;border-color:var(--red)}
+.fx-swap{width:50px;height:50px;border:1px solid var(--line);background:var(--bone);color:var(--red);font-size:20px;cursor:pointer;border-radius:50%}
+.fx-swap:hover{border-color:var(--red)}
+.fx-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.fx-btn{height:48px;padding:0 24px;border:1px solid var(--red);background:var(--red);color:#fff;font-size:15px;font-weight:700;cursor:pointer;border-radius:2px}
+.fx-btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.fx-btn:hover{background:var(--red-2);border-color:var(--red-2);color:#fff}
+.fx-status{font-size:14px;color:var(--grey);margin:16px 0 0;min-height:22px}
+.fx-result{background:linear-gradient(150deg,#2C3D45,#1C2A31 62%,#8A2723 145%);color:#F7F4ED;padding:36px;display:flex;flex-direction:column}
+.fx-result .fx-tag{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#E8B4AE;margin:0 0 18px}
+.fx-main{font-size:34px;line-height:1.3;font-weight:700;margin:0 0 14px;word-break:break-word}
+.fx-lines{font-size:16px;line-height:1.9;color:rgba(247,244,237,.88);margin:0}
+.fx-quick{margin-top:26px;border-top:1px solid rgba(247,244,237,.28);padding-top:18px}
+.fx-quick table{width:100%;border-collapse:collapse;font-size:15px}
+.fx-quick th,.fx-quick td{text-align:right;padding:7px 0;color:rgba(247,244,237,.92)}
+.fx-quick th:first-child,.fx-quick td:first-child{text-align:left}
+.fx-quick th{font-size:13px;letter-spacing:.06em;color:#E8B4AE;border-bottom:1px solid rgba(247,244,237,.28)}
+.fx-note{font-size:14px;line-height:1.75;color:var(--grey);margin:18px 0 0}
+.fx-note b{color:var(--red)}
+@media(max-width:820px){.fx-sec .fx-grid{grid-template-columns:1fr}.fx-form,.fx-result{padding:26px 22px}.fx-main{font-size:27px}}
+@media(max-width:560px){.fx-row{grid-template-columns:1fr}.fx-row.fx-pair{grid-template-columns:1fr}.fx-swap{justify-self:center;transform:rotate(90deg)}}
+</style><div class="wrap">
+<h2>汇率换算器</h2>
+<p class="rd2-sub">出口报价、收汇测算与外币收入折算在一处完成：选币种与日期，参考汇率自动带入；银行牌价不同时，直接改汇率一栏。</p>
+<div class="fx-grid">
+<div class="fx-form">
+<div class="fx-row"><div class="fx-field"><label for="fx-amount-zh">金额</label><input id="fx-amount-zh" data-fx="amount" type="number" inputmode="decimal" min="0" step="any" value="10000"></div>
+<div class="fx-field"><label for="fx-date-zh">汇率日期（留空为最新）</label><input id="fx-date-zh" data-fx="date" type="date"></div></div>
+<div class="fx-row fx-pair"><div class="fx-field"><label for="fx-from-zh">原币</label><select id="fx-from-zh" data-fx="from"><option value="CNY">CNY · 人民币</option><option value="USD" selected>USD · 美元</option><option value="EUR">EUR · 欧元</option><option value="GBP">GBP · 英镑</option><option value="JPY">JPY · 日元</option><option value="HKD">HKD · 港元</option><option value="AUD">AUD · 澳元</option><option value="CAD">CAD · 加元</option><option value="SGD">SGD · 新加坡元</option><option value="KRW">KRW · 韩元</option><option value="INR">INR · 印度卢比</option><option value="IDR">IDR · 印尼盾</option><option value="MYR">MYR · 马来西亚林吉特</option><option value="PHP">PHP · 菲律宾比索</option><option value="THB">THB · 泰铢</option><option value="CHF">CHF · 瑞士法郎</option><option value="NZD">NZD · 新西兰元</option><option value="SEK">SEK · 瑞典克朗</option><option value="NOK">NOK · 挪威克朗</option><option value="DKK">DKK · 丹麦克朗</option><option value="PLN">PLN · 波兰兹罗提</option><option value="CZK">CZK · 捷克克朗</option><option value="HUF">HUF · 匈牙利福林</option><option value="RON">RON · 罗马尼亚列伊</option><option value="BGN">BGN · 保加利亚列弗</option><option value="TRY">TRY · 土耳其里拉</option><option value="ILS">ILS · 以色列谢克尔</option><option value="ISK">ISK · 冰岛克朗</option><option value="BRL">BRL · 巴西雷亚尔</option><option value="MXN">MXN · 墨西哥比索</option><option value="ZAR">ZAR · 南非兰特</option></select></div>
+<button type="button" class="fx-swap" data-fx="swap" aria-label="互换币种" title="互换币种">⇄</button>
+<div class="fx-field"><label for="fx-to-zh">目标币</label><select id="fx-to-zh" data-fx="to"><option value="CNY" selected>CNY · 人民币</option><option value="USD">USD · 美元</option><option value="EUR">EUR · 欧元</option><option value="GBP">GBP · 英镑</option><option value="JPY">JPY · 日元</option><option value="HKD">HKD · 港元</option><option value="AUD">AUD · 澳元</option><option value="CAD">CAD · 加元</option><option value="SGD">SGD · 新加坡元</option><option value="KRW">KRW · 韩元</option><option value="INR">INR · 印度卢比</option><option value="IDR">IDR · 印尼盾</option><option value="MYR">MYR · 马来西亚林吉特</option><option value="PHP">PHP · 菲律宾比索</option><option value="THB">THB · 泰铢</option><option value="CHF">CHF · 瑞士法郎</option><option value="NZD">NZD · 新西兰元</option><option value="SEK">SEK · 瑞典克朗</option><option value="NOK">NOK · 挪威克朗</option><option value="DKK">DKK · 丹麦克朗</option><option value="PLN">PLN · 波兰兹罗提</option><option value="CZK">CZK · 捷克克朗</option><option value="HUF">HUF · 匈牙利福林</option><option value="RON">RON · 罗马尼亚列伊</option><option value="BGN">BGN · 保加利亚列弗</option><option value="TRY">TRY · 土耳其里拉</option><option value="ILS">ILS · 以色列谢克尔</option><option value="ISK">ISK · 冰岛克朗</option><option value="BRL">BRL · 巴西雷亚尔</option><option value="MXN">MXN · 墨西哥比索</option><option value="ZAR">ZAR · 南非兰特</option></select></div></div>
+<div class="fx-row"><div class="fx-field"><label for="fx-rate-zh">汇率（1 单位原币 = 目标币，可改）</label><input id="fx-rate-zh" data-fx="rate" type="number" inputmode="decimal" min="0" step="any" placeholder="—"></div>
+<div class="fx-field"><label for="fx-buffer-zh">波动预留 %（报价区间）</label><input id="fx-buffer-zh" data-fx="buffer" type="number" inputmode="decimal" min="0" max="50" step="0.1" value="1"></div></div>
+<div class="fx-actions"><button type="button" class="fx-btn" data-fx="fetch">获取参考汇率</button><button type="button" class="fx-btn ghost" data-fx="copy">复制结果</button></div>
+<p class="fx-status" data-fx="status" aria-live="polite"></p>
+</div>
+<div class="fx-result"><p class="fx-tag">换算结果</p>
+<p class="fx-main" data-fx="main" aria-live="polite">—</p>
+<p class="fx-lines" data-fx="lines"></p>
+<div class="fx-quick"><table><tr><th>原币金额</th><th>折合目标币</th></tr><tr><td data-fx-q="100">100</td><td data-fx-qv="100">—</td></tr><tr><td data-fx-q="1000">1,000</td><td data-fx-qv="1000">—</td></tr><tr><td data-fx-q="10000">10,000</td><td data-fx-qv="10000">—</td></tr><tr><td data-fx-q="100000">100,000</td><td data-fx-qv="100000">—</td></tr></table></div>
+</div></div>
+<p class="fx-note"><b>口径：</b>参考汇率取欧洲央行公布数据（经 Frankfurter 接口），工作日更新，不是银行成交价。报价与收汇测算可用本工具估算；记账、报关与退税折算以交易日中国人民银行公布的人民币汇率中间价及主管机关要求为准，实际结汇以银行牌价为准。</p>
+</div>
+<script>(function(){var root=document.currentScript.closest('[data-fx-converter]');if(!root)return;
+var L={"loading":"正在获取参考汇率…","manual":"已按手动填写的汇率计算。","fail":"参考汇率获取失败，请按银行牌价手动填写汇率一栏。","same":"原币与目标币相同，汇率为 1。","need":"请填写金额与汇率。","range":"波动预留区间","src":"参考汇率日期","copied":"结果已复制。","locale":"zh-CN"};
+function q(n){return root.querySelector('[data-fx="'+n+'"]');}
+var amount=q('amount'),from=q('from'),to=q('to'),date=q('date'),rate=q('rate'),buffer=q('buffer'),status=q('status'),main=q('main'),lines=q('lines');
+var nf=new Intl.NumberFormat(L.locale,{minimumFractionDigits:2,maximumFractionDigits:2});
+function fmtRate(r){return Number(r).toLocaleString(L.locale,{maximumSignificantDigits:8});}
+function calc(){var a=parseFloat(amount.value),r=parseFloat(rate.value),b=parseFloat(buffer.value)||0;
+if(!(a>=0)||!(r>0)){main.textContent='—';lines.textContent=L.need;root.querySelectorAll('[data-fx-qv]').forEach(function(c){c.textContent='—';});return;}
+var v=a*r;main.textContent=nf.format(a)+' '+from.value+' = '+nf.format(v)+' '+to.value;
+var s='1 '+from.value+' = '+fmtRate(r)+' '+to.value+'<br>1 '+to.value+' = '+fmtRate(1/r)+' '+from.value;
+if(b>0)s+='<br>'+L.range+' ±'+b+'%：'+nf.format(v*(1-b/100))+' – '+nf.format(v*(1+b/100))+' '+to.value;
+lines.innerHTML=s;
+root.querySelectorAll('[data-fx-qv]').forEach(function(c){c.textContent=nf.format(parseFloat(c.getAttribute('data-fx-qv'))*r)+' '+to.value;});}
+function fetchRate(){if(from.value===to.value){rate.value=1;status.textContent=L.same;calc();return;}
+status.textContent=L.loading;var d=date.value||'latest';
+var urls=['https://api.frankfurter.dev/v1/'+d+'?base='+from.value+'&symbols='+to.value,'https://api.frankfurter.app/'+d+'?from='+from.value+'&to='+to.value];
+(function tryUrl(i){if(i>=urls.length){status.textContent=L.fail;calc();return;}
+fetch(urls[i]).then(function(res){if(!res.ok)throw new Error(res.status);return res.json();}).then(function(data){
+var r=data&&data.rates&&data.rates[to.value];if(!(r>0))throw new Error('no rate');
+rate.value=r;status.textContent=L.src+'：'+(data.date||d);calc();}).catch(function(){tryUrl(i+1);});})(0);}
+[from,to,date].forEach(function(el){el.addEventListener('change',fetchRate);});
+[amount,buffer].forEach(function(el){el.addEventListener('input',calc);});
+rate.addEventListener('input',function(){status.textContent=L.manual;calc();});
+q('fetch').addEventListener('click',fetchRate);
+q('swap').addEventListener('click',function(){var v=from.value;from.value=to.value;to.value=v;fetchRate();});
+q('copy').addEventListener('click',function(){var text=main.textContent;if(!text||text==='—')return;
+function done(){status.textContent=L.copied;}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(function(){});}
+else{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}ta.remove();}});
+date.max=new Date().toISOString().slice(0,10);fetchRate();})();</script>
+</section>
 <section class="rd2-sec"><div class="wrap"><h2>行业资料与收费边界</h2><table class="lib-table"><tr><th>事项</th><th>口径</th></tr><tr><td>核心资料</td><td>报关单、进项发票、收汇凭证</td></tr><tr><td>收费边界</td><td>出口退税另行办理，不含在一般纳税人代账费内</td></tr><tr><td>期限</td><td>按<a href="../../tax-calendar/">税务合规日历</a>申报期办理，缺件提前列明</td></tr><tr><td>相关服务</td><td><a href="../../bookkeeping/">代理记账</a> · <a href="../../tax/">纳税申报</a> · <a href="../../pricing/">收费方式</a></td></tr></table></div></section><section class="tx-faq"><div class="wrap">
 <h2>常见问题</h2>
 <details><summary>外贸企业和生产企业退税办法有什么区别？</summary><p>外贸企业购进出口货物适用免退税办法；生产企业自营或委托出口自产货物适用免抵退税办法。先确认企业类型与货物来源，再按对应办法核算申报。</p></details><details><summary>首次退税要做哪些准备？</summary><p>实际经营地址与注册地址一致，办公、仓储、人员与货物情况备齐；营业执照、海关备案、退税备案、购销合同、报关单、发票与收汇凭证按清单整理，配合税务与海关实地核查。</p></details><details><summary>还没收汇可以申报退税吗？</summary><p>按现行规定与主管税务机关要求办理：单证齐备后申报，未在规定期限内收汇的事项列明跟进，收汇凭证补齐后归档。具体口径申报前逐项确认。</p></details><details><summary>HS 编码或退税率变了按哪个申报？</summary><p>按出口日期当期有效的商品编码与退税率目录核对，报关编码、进项发票品名与实际货物对应，不沿用旧编码、旧税率；归类有争议的先确认再申报。</p></details><details><summary>只办出口退税，不在子午记账可以吗？</summary><p>可以。提供账簿与单证，子午按同一口径核对申报；记账与退税一并办理的，数据直接取自月度账簿，缺件通知更早。</p></details>
