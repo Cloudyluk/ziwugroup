@@ -127,6 +127,16 @@
 .kp-names caption{text-align:left;font-size:20px;font-weight:700;padding:0 0 14px}
 .kp-names th,.kp-names td{text-align:left;padding:12px 16px;border-top:1px solid var(--line);line-height:1.6;vertical-align:top}
 .kp-names thead th{color:var(--grey);font-size:13px;letter-spacing:.08em}
+.kp-search{width:100%;font-size:16px;padding:12px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);margin:0 0 10px;box-sizing:border-box}
+.kp-note{font-size:14px;color:var(--grey);line-height:1.7;margin:12px 0 0}
+.kp-funnel{margin-top:34px;overflow-x:auto}
+.kp-funnel table{width:100%;min-width:760px;border-collapse:collapse;font-size:15px}
+.kp-funnel caption{text-align:left;font-size:20px;font-weight:700;padding:0 0 14px}
+.kp-funnel th,.kp-funnel td{text-align:left;padding:12px 16px;border-top:1px solid var(--line);line-height:1.6;vertical-align:middle}
+.kp-funnel thead th{color:var(--grey);font-size:13px;letter-spacing:.08em}
+.kp-funnel td:nth-child(2){width:22%}
+.kp-funnel i{display:block;height:22px;background:var(--ink-2);min-width:10px}
+.kp-funnel tbody tr:last-child i{background:var(--red)}
 @media(max-width:900px){.eb-top{grid-template-columns:1fr}.eb-left{padding:48px 24px}.eb-left h2{font-size:36px}.eb-right{padding:48px 24px 64px}.eb-quote{grid-template-columns:1fr;padding:40px 24px;gap:8px}.eb-quote p{font-size:21px}.eb-toc,.kp-plat{padding:44px 24px}.eb-row{grid-template-columns:48px 1fr}.eb-row span{grid-column:2}.eb-form{flex-direction:column;border-radius:20px;gap:6px}.eb-form input{padding:14px}.eb-form button{width:100%}.kp-controls,.kp-focus{grid-template-columns:1fr}}
 </style><div class="eb-wrap">
 <div class="eb-top"><div class="eb-left"><p class="eb-eyebrow">电子书 · 电商工作簿</p><h2>子午电商 KPI 仪表盘工作簿</h2><p class="eb-intro">从店铺后台导出销售数据，放入工作簿，即可看清客单价、新客与复购、销售额与目标完成率。国内与海外平台分开列，口径逐项写明。</p>
@@ -134,57 +144,69 @@
 <form class="eb-form" action="mailto:service@ziwugroup.com" method="get"><input type="hidden" name="subject" value="索取电商KPI仪表盘工作簿"><input type="email" name="body" placeholder="电子邮件地址" aria-label="电子邮件地址"><button type="submit">获取工作簿</button></form><p class="eb-note">点击后打开邮件发送索取；也可电话 / 微信 +86 176 2530 9818。</p></div>
 <div class="eb-right"><div class="eb-book"><div class="eb-seal">子午</div><small>E-commerce KPI Workbook</small><strong>电商 KPI<br>仪表盘工作簿</strong><div class="eb-mini"><div><b>客单价</b><span>AOV · 示例</span></div><div><b>复购占比</b><span>示例</span></div><div><b>销售额 / 目标</b><span>示例</span></div><div><b>退款率</b><span>示例</span></div></div><div class="eb-bars" aria-hidden="true"><i style="height:38%"></i><i style="height:55%"></i><i style="height:46%"></i><i style="height:72%"></i><i style="height:64%"></i><i style="height:92%"></i></div><em>子午财税部门 · 子午企业服务</em></div></div></div>
 <div class="eb-quote"><div class="eb-qmark">“</div><div><p>指标要定期复盘。同一组数字按周、按月对照，才能看清店铺经营是否健康，推广与备货决策也有依据。</p><cite>作者：子午财税部门</cite></div></div>
-<div class="kp-plat"><h3>按国家选平台</h3><p class="kp-sub">先选销售国家或地区，再选平台。不同国家的平台、费用与税务口径不同，仪表盘按所选组合列指标。</p>
-<div class="kp-controls"><div><label for="kp-country-zh">国家 / 地区</label><select id="kp-country-zh"><option value="cn">中国大陆</option><option value="us">美国</option><option value="uk">英国</option><option value="eu">德国 / 欧盟</option><option value="jp">日本</option><option value="sea">东南亚</option></select></div>
+<div class="kp-plat"><h3>按洲、国家选平台</h3><p class="kp-sub">全球 200 个国家与地区按洲分组可选，先选销售国家或地区，再选该国主流电商平台。不同国家的平台、费用与税务口径不同，仪表盘按所选组合列指标；平台开放国家与类目以各平台公告为准。</p>
+<div class="kp-controls"><div><label for="kp-country-zh">洲 / 国家 / 地区</label><input class="kp-search" id="kp-search-zh" type="search" placeholder="搜索国家，如：德国 / DE" aria-label="搜索国家"><select id="kp-country-zh"></select></div>
 <div><label>平台（可多选）</label><div class="kp-chips" id="kp-chips-zh"></div></div></div>
 <p class="kp-selected">已选：<b id="kp-selected-zh"></b></p>
 <div class="kp-focus"><div><h4>这个组合看什么</h4><p id="kp-focus-zh"></p></div><div><h4>仪表盘指标</h4><ul id="kp-kpis-zh"></ul></div></div>
+<div class="kp-funnel"><table><caption>销售漏斗表（示例数据）</caption><thead><tr><th>阶段</th><th>漏斗</th><th>数量</th><th>环节转化率</th><th>累计转化率</th><th>口径</th></tr></thead><tbody>
+<tr><td>曝光量</td><td><i style="width:100%"></i></td><td>100,000</td><td>—</td><td>100%</td><td>广告与自然曝光合计，各平台字段名不同</td></tr>
+<tr><td>点击量</td><td><i style="width:17%"></i></td><td>3,000</td><td>3.0%</td><td>3.0%</td><td>点击率 = 点击量 ÷ 曝光量</td></tr>
+<tr><td>访客数</td><td><i style="width:16%"></i></td><td>2,600</td><td>86.7%</td><td>2.6%</td><td>去重访客，与点击量分开列</td></tr>
+<tr><td>加购人数</td><td><i style="width:8%"></i></td><td>520</td><td>20.0%</td><td>0.52%</td><td>加购率 = 加购人数 ÷ 访客数</td></tr>
+<tr><td>下单人数</td><td><i style="width:6%"></i></td><td>260</td><td>50.0%</td><td>0.26%</td><td>下单转化 = 下单人数 ÷ 加购人数</td></tr>
+<tr><td>支付订单</td><td><i style="width:6%"></i></td><td>234</td><td>90.0%</td><td>0.23%</td><td>支付转化，未支付订单单独列</td></tr>
+<tr><td>净成交订单</td><td><i style="width:5%"></i></td><td>210</td><td>89.7%</td><td>0.21%</td><td>扣退款、退货后，与确认收入口径对照</td></tr>
+<tr><td>复购客户</td><td><i style="width:3%"></i></td><td>42</td><td>20.0%</td><td>—</td><td>占净成交比例，实际按客户去重统计</td></tr>
+</tbody></table><p class="kp-note">示例数据，替换为店铺后台导出数据；漏斗条按数量平方根比例绘制，便于看清后段。直播、短视频与搜索渠道分开做漏斗，不混算。</p></div>
 <div class="kp-names"><table><caption>KPI 中文写法</caption><thead><tr><th>英文指标</th><th>中文写法</th><th>口径</th></tr></thead><tbody><tr><td>Average order value (AOV)</td><td>客单价</td><td>销售额 ÷ 订单数</td></tr><tr><td>Returning vs first-time customers</td><td>复购客户与新客占比</td><td>复购订单客户数 ÷ 购买客户数</td></tr><tr><td>Gross sales vs target</td><td>销售额与目标完成率</td><td>实际销售额 ÷ 目标销售额</td></tr><tr><td>Conversion rate</td><td>转化率</td><td>下单人数 ÷ 访客数</td></tr><tr><td>Refund / return rate</td><td>退款率 / 退货率</td><td>退款金额或退货订单 ÷ 销售额或订单数</td></tr><tr><td>Gross margin</td><td>毛利率</td><td>毛利 ÷ 销售额，平台与物流费口径先定明</td></tr><tr><td>Customer acquisition cost (CAC)</td><td>获客成本</td><td>推广费 ÷ 新增客户数</td></tr><tr><td>Return on ad spend (ROAS)</td><td>广告投产比</td><td>广告带来的销售额 ÷ 广告费</td></tr><tr><td>Inventory turnover</td><td>存货周转天数</td><td>平均存货 ÷ 销售成本 × 天数</td></tr><tr><td>Payout cycle</td><td>结算回款周期</td><td>下单到平台回款到账的天数</td></tr></tbody></table></div>
 </div>
 <div class="eb-toc"><h3>目录</h3><div class="eb-row"><b>01</b><strong>导出销售与结算数据</strong><span>按平台导出订单、退款、费用与回款，期间与店铺分开。</span></div><div class="eb-row"><b>02</b><strong>客单价</strong><span>销售额除以订单数；件单价、连带率同时列示。</span></div><div class="eb-row"><b>03</b><strong>新客与复购</strong><span>首次购买与复购客户占比，复购周期单独统计。</span></div><div class="eb-row"><b>04</b><strong>销售额与目标</strong><span>实际与目标完成率按店铺、按月对照。</span></div><div class="eb-row"><b>05</b><strong>毛利、费用与现金</strong><span>平台费、推广费、物流费拆开，结算回款与现金对照。</span></div><div class="eb-row"><b>06</b><strong>子午如何协助</strong><span>代理记账、纳税申报与财务顾问按同一指标口径配合。</span></div></div>
 </div><script>
 (function(){
-var KP={
- cn:{name:'中国大陆',platforms:['淘宝 / 天猫（阿里）','京东','拼多多','抖音电商','快手电商','微信小店','小红书电商'],
-  focus:'成交额口径先分清：支付金额、退款后净成交、确认收入三者不混用；平台佣金、技术服务费、推广费、直播佣金、运费险与退货运费逐项拆开。',
-  kpis:['客单价与件单价','退款率与退货率','新客 / 复购客户占比','销售额与目标完成率','推广费率与投产比','结算回款周期与在途资金']},
- us:{name:'美国',platforms:['Amazon','Shopify','eBay','TikTok Shop','Walmart Marketplace','Etsy'],
-  focus:'销售额、退款与退货分开列；平台费、FBA / 仓储物流费、广告费按店铺拆分，销售税代收代缴不计入收入，回款按结算周期核对。',
-  kpis:['客单价（AOV）','新客 / 复购客户占比','销售额与目标完成率','广告销售成本比（ACOS / TACOS）','退货率','回款周期与库存周转']},
- uk:{name:'英国',platforms:['Amazon UK','eBay UK','Shopify','TikTok Shop UK','Etsy'],
-  focus:'含税价与不含税收入分开；VAT、平台费、广告费、跨境物流与退货处理费逐项列明，英镑结算与人民币账面分开核对。',
-  kpis:['客单价（AOV）','新客 / 复购客户占比','销售额与目标完成率','VAT 后毛利率','退货率','回款周期']},
- eu:{name:'德国 / 欧盟',platforms:['Amazon DE / EU','eBay','Shopify','TikTok Shop','OTTO','Kaufland'],
-  focus:'各国 VAT 税率与申报地分开；平台代扣、包装法与回收费用、跨境物流与退货费列入成本，欧元结算单独核对。',
-  kpis:['客单价（AOV）','新客 / 复购客户占比','销售额与目标完成率','各国 VAT 后毛利率','退货率','库存周转']},
- jp:{name:'日本',platforms:['Amazon Japan','乐天市场','Yahoo! Shopping','Shopify','Qoo10'],
-  focus:'消费税、平台月费与成交费、积分成本、仓储配送费逐项拆开；日元结算与汇兑差额单独列示。',
-  kpis:['客单价（AOV）','新客 / 复购客户占比','销售额与目标完成率','积分与推广费率','退货率','回款周期']},
- sea:{name:'东南亚',platforms:['Shopee','Lazada','TikTok Shop','Shopify'],
-  focus:'按国家分店铺看：佣金、交易费、运费补贴、广告与直播费用口径各国不同，本地货币结算与回款周期逐国核对。',
-  kpis:['客单价（AOV）','新客 / 复购客户占比','各国销售额与目标完成率','退款 / 取消率','推广费率','回款周期']}
-};
-
-var sel=document.getElementById('kp-country-zh'),chips=document.getElementById('kp-chips-zh'),
-out=document.getElementById('kp-selected-zh'),foc=document.getElementById('kp-focus-zh'),kpis=document.getElementById('kp-kpis-zh');
+var D={"groups": [["亚洲", "asia", [["AF", "阿富汗"], ["AM", "亚美尼亚"], ["AZ", "阿塞拜疆"], ["BH", "巴林"], ["BD", "孟加拉国"], ["BT", "不丹"], ["BN", "文莱"], ["KH", "柬埔寨"], ["CN", "中国大陆"], ["HK", "中国香港"], ["MO", "中国澳门"], ["TW", "中国台湾"], ["CY", "塞浦路斯"], ["GE", "格鲁吉亚"], ["IN", "印度"], ["ID", "印度尼西亚"], ["IR", "伊朗"], ["IQ", "伊拉克"], ["IL", "以色列"], ["JP", "日本"], ["JO", "约旦"], ["KZ", "哈萨克斯坦"], ["KW", "科威特"], ["KG", "吉尔吉斯斯坦"], ["LA", "老挝"], ["LB", "黎巴嫩"], ["MY", "马来西亚"], ["MV", "马尔代夫"], ["MN", "蒙古"], ["MM", "缅甸"], ["NP", "尼泊尔"], ["KP", "朝鲜"], ["OM", "阿曼"], ["PK", "巴基斯坦"], ["PS", "巴勒斯坦"], ["PH", "菲律宾"], ["QA", "卡塔尔"], ["SA", "沙特阿拉伯"], ["SG", "新加坡"], ["KR", "韩国"], ["LK", "斯里兰卡"], ["SY", "叙利亚"], ["TJ", "塔吉克斯坦"], ["TH", "泰国"], ["TL", "东帝汶"], ["TR", "土耳其"], ["TM", "土库曼斯坦"], ["AE", "阿联酋"], ["UZ", "乌兹别克斯坦"], ["VN", "越南"], ["YE", "也门"]]], ["欧洲", "europe", [["AL", "阿尔巴尼亚"], ["AD", "安道尔"], ["AT", "奥地利"], ["BY", "白俄罗斯"], ["BE", "比利时"], ["BA", "波黑"], ["BG", "保加利亚"], ["HR", "克罗地亚"], ["CZ", "捷克"], ["DK", "丹麦"], ["EE", "爱沙尼亚"], ["FI", "芬兰"], ["FR", "法国"], ["DE", "德国"], ["GR", "希腊"], ["HU", "匈牙利"], ["IS", "冰岛"], ["IE", "爱尔兰"], ["IT", "意大利"], ["XK", "科索沃"], ["LV", "拉脱维亚"], ["LI", "列支敦士登"], ["LT", "立陶宛"], ["LU", "卢森堡"], ["MT", "马耳他"], ["MD", "摩尔多瓦"], ["MC", "摩纳哥"], ["ME", "黑山"], ["NL", "荷兰"], ["MK", "北马其顿"], ["NO", "挪威"], ["PL", "波兰"], ["PT", "葡萄牙"], ["RO", "罗马尼亚"], ["RU", "俄罗斯"], ["SM", "圣马力诺"], ["RS", "塞尔维亚"], ["SK", "斯洛伐克"], ["SI", "斯洛文尼亚"], ["ES", "西班牙"], ["SE", "瑞典"], ["CH", "瑞士"], ["UA", "乌克兰"], ["GB", "英国"], ["VA", "梵蒂冈"]]], ["北美洲", "namerica", [["AG", "安提瓜和巴布达"], ["BS", "巴哈马"], ["BB", "巴巴多斯"], ["BZ", "伯利兹"], ["CA", "加拿大"], ["CR", "哥斯达黎加"], ["CU", "古巴"], ["DM", "多米尼克"], ["DO", "多米尼加"], ["SV", "萨尔瓦多"], ["GD", "格林纳达"], ["GT", "危地马拉"], ["HT", "海地"], ["HN", "洪都拉斯"], ["JM", "牙买加"], ["MX", "墨西哥"], ["NI", "尼加拉瓜"], ["PA", "巴拿马"], ["PR", "波多黎各"], ["KN", "圣基茨和尼维斯"], ["LC", "圣卢西亚"], ["VC", "圣文森特和格林纳丁斯"], ["TT", "特立尼达和多巴哥"], ["US", "美国"]]], ["南美洲", "samerica", [["AR", "阿根廷"], ["BO", "玻利维亚"], ["BR", "巴西"], ["CL", "智利"], ["CO", "哥伦比亚"], ["EC", "厄瓜多尔"], ["GY", "圭亚那"], ["PY", "巴拉圭"], ["PE", "秘鲁"], ["SR", "苏里南"], ["UY", "乌拉圭"], ["VE", "委内瑞拉"]]], ["非洲", "africa", [["DZ", "阿尔及利亚"], ["AO", "安哥拉"], ["BJ", "贝宁"], ["BW", "博茨瓦纳"], ["BF", "布基纳法索"], ["BI", "布隆迪"], ["CV", "佛得角"], ["CM", "喀麦隆"], ["CF", "中非"], ["TD", "乍得"], ["KM", "科摩罗"], ["CG", "刚果（布）"], ["CD", "刚果（金）"], ["CI", "科特迪瓦"], ["DJ", "吉布提"], ["EG", "埃及"], ["GQ", "赤道几内亚"], ["ER", "厄立特里亚"], ["SZ", "斯威士兰"], ["ET", "埃塞俄比亚"], ["GA", "加蓬"], ["GM", "冈比亚"], ["GH", "加纳"], ["GN", "几内亚"], ["GW", "几内亚比绍"], ["KE", "肯尼亚"], ["LS", "莱索托"], ["LR", "利比里亚"], ["LY", "利比亚"], ["MG", "马达加斯加"], ["MW", "马拉维"], ["ML", "马里"], ["MR", "毛里塔尼亚"], ["MU", "毛里求斯"], ["MA", "摩洛哥"], ["MZ", "莫桑比克"], ["NA", "纳米比亚"], ["NE", "尼日尔"], ["NG", "尼日利亚"], ["RW", "卢旺达"], ["ST", "圣多美和普林西比"], ["SN", "塞内加尔"], ["SC", "塞舌尔"], ["SL", "塞拉利昂"], ["SO", "索马里"], ["ZA", "南非"], ["SS", "南苏丹"], ["SD", "苏丹"], ["TZ", "坦桑尼亚"], ["TG", "多哥"], ["TN", "突尼斯"], ["UG", "乌干达"], ["ZM", "赞比亚"], ["ZW", "津巴布韦"]]], ["大洋洲", "oceania", [["AU", "澳大利亚"], ["FJ", "斐济"], ["KI", "基里巴斯"], ["MH", "马绍尔群岛"], ["FM", "密克罗尼西亚"], ["NR", "瑙鲁"], ["NZ", "新西兰"], ["PW", "帕劳"], ["PG", "巴布亚新几内亚"], ["WS", "萨摩亚"], ["SB", "所罗门群岛"], ["TO", "汤加"], ["TV", "图瓦卢"], ["VU", "瓦努阿图"]]]], "plat": {"CN": ["淘宝 / 天猫（阿里）", "京东", "拼多多", "抖音电商", "快手电商", "微信小店", "小红书电商"], "HK": ["HKTVmall", "淘宝香港", "京东全球购", "Amazon", "eBay"], "MO": ["淘宝", "京东全球购", "Amazon"], "TW": ["Shopee 虾皮", "momo 购物网", "PChome", "Yahoo 奇摩购物", "露天市集"], "JP": ["Amazon Japan", "乐天市场", "Yahoo! Shopping", "Qoo10", "Shopify"], "KR": ["Coupang", "Gmarket", "11街", "Naver Smart Store", "SSG.COM"], "SG": ["Shopee", "Lazada", "Amazon Singapore", "Qoo10", "TikTok Shop"], "MY": ["Shopee", "Lazada", "TikTok Shop", "PG Mall"], "TH": ["Shopee", "Lazada", "TikTok Shop", "Central Online"], "VN": ["Shopee", "Lazada", "Tiki", "TikTok Shop", "Sendo"], "ID": ["Tokopedia", "Shopee", "Lazada", "Blibli", "TikTok Shop"], "PH": ["Shopee", "Lazada", "TikTok Shop", "Zalora"], "KH": ["Shopee", "Lazada", "Nham24"], "MM": ["Shop.com.mm", "Shopee"], "LA": ["Lazada", "Shopee"], "BN": ["Lazada", "Shopee"], "IN": ["Amazon India", "Flipkart", "Meesho", "Myntra", "Snapdeal"], "PK": ["Daraz", "OLX"], "BD": ["Daraz", "Pickaboo"], "LK": ["Daraz", "Kapruka"], "NP": ["Daraz", "Sastodeal"], "AE": ["Amazon.ae", "Noon", "Namshi"], "SA": ["Amazon.sa", "Noon", "Salla", "Zid"], "QA": ["Amazon", "Noon", "Talabat"], "KW": ["Amazon", "Noon", "Xcite"], "OM": ["Amazon", "Noon"], "BH": ["Amazon", "Noon"], "IL": ["Amazon", "eBay", "AliExpress", "Zap"], "TR": ["Trendyol", "Hepsiburada", "N11", "Amazon Türkiye"], "KZ": ["Kaspi.kz", "Wildberries", "Ozon"], "UZ": ["Uzum Market", "Wildberries", "Ozon"], "MN": ["Shoppy.mn", "AliExpress"], "GE": ["MyMarket.ge", "Amazon"], "AM": ["List.am", "Amazon"], "AZ": ["Umico", "Amazon"], "IR": ["Digikala"], "IQ": ["Amazon", "eBay"], "JO": ["Amazon", "OpenSooq"], "LB": ["Amazon", "AliExpress"], "CY": ["Amazon", "eBay", "AliExpress"], "GB": ["Amazon UK", "eBay UK", "Etsy", "TikTok Shop UK", "Shopify"], "IE": ["Amazon", "eBay", "Etsy", "Shopify"], "DE": ["Amazon DE", "eBay", "OTTO", "Kaufland", "Zalando"], "FR": ["Amazon FR", "Cdiscount", "Fnac", "Rakuten France", "eBay"], "IT": ["Amazon IT", "eBay", "ePRICE", "Shopify"], "ES": ["Amazon ES", "eBay", "Miravia", "AliExpress"], "PT": ["Amazon", "Worten Marketplace", "AliExpress"], "NL": ["Bol.com", "Amazon NL", "eBay", "Shopify"], "BE": ["Bol.com", "Amazon", "eBay"], "LU": ["Amazon", "eBay"], "AT": ["Amazon", "eBay", "Willhaben"], "CH": ["Galaxus", "Amazon", "eBay", "Ricardo"], "PL": ["Allegro", "Amazon PL", "OLX", "eBay"], "CZ": ["Alza", "Heureka", "Amazon", "eBay"], "SK": ["Alza", "Heureka", "Amazon"], "HU": ["eMAG", "Alza", "Amazon", "eBay"], "RO": ["eMAG", "OLX", "Amazon"], "BG": ["eMAG", "OLX", "Amazon"], "GR": ["Skroutz", "Amazon", "eBay"], "HR": ["Amazon", "eBay", "Njuskalo"], "SI": ["Mimovrste", "Amazon", "eBay"], "RS": ["KupujemProdajem", "Amazon", "eBay"], "BA": ["OLX.ba", "Amazon", "eBay"], "AL": ["Amazon", "eBay", "AliExpress"], "MK": ["Amazon", "eBay", "AliExpress"], "ME": ["Amazon", "eBay"], "XK": ["Amazon", "eBay"], "DK": ["Amazon", "eBay", "CDON"], "SE": ["Amazon SE", "CDON", "eBay", "Tradera"], "NO": ["Amazon", "eBay", "Finn.no"], "FI": ["Amazon", "eBay", "Tori.fi"], "IS": ["Amazon", "eBay"], "EE": ["Amazon", "eBay", "Osta.ee"], "LV": ["Amazon", "eBay", "SS.com"], "LT": ["Amazon", "eBay", "Skelbiu.lt"], "RU": ["Ozon", "Wildberries", "Yandex Market", "AliExpress"], "BY": ["Wildberries", "Ozon", "Kufar"], "UA": ["Rozetka", "Prom.ua", "OLX", "Amazon"], "MD": ["999.md", "Amazon", "eBay"], "MT": ["Amazon", "eBay"], "MC": ["Amazon FR", "eBay"], "AD": ["Amazon ES", "eBay"], "LI": ["Amazon", "eBay"], "SM": ["Amazon IT", "eBay"], "VA": ["Amazon IT"], "GI": ["Amazon", "eBay"], "US": ["Amazon", "Shopify", "eBay", "TikTok Shop", "Walmart Marketplace", "Etsy"], "CA": ["Amazon Canada", "eBay Canada", "Walmart Canada", "Etsy", "Shopify"], "MX": ["Amazon México", "Mercado Libre", "Walmart México", "Liverpool", "Shopify"], "BR": ["Mercado Livre", "Amazon Brasil", "Shopee Brasil", "Magalu", "Americanas"], "AR": ["Mercado Libre", "Amazon", "Shopify"], "CL": ["Mercado Libre", "Falabella", "Amazon"], "CO": ["Mercado Libre", "Amazon", "Falabella"], "PE": ["Mercado Libre", "Falabella", "Amazon"], "UY": ["Mercado Libre", "Amazon"], "EC": ["Mercado Libre", "Amazon"], "BO": ["Mercado Libre", "Amazon"], "PY": ["Mercado Libre", "Amazon"], "VE": ["Mercado Libre", "Amazon"], "GY": ["Amazon", "eBay"], "SR": ["Amazon", "eBay"], "GT": ["Amazon", "eBay", "Mercado Libre"], "CR": ["Amazon", "eBay", "Mercado Libre"], "PA": ["Amazon", "eBay", "Mercado Libre"], "DO": ["Amazon", "eBay", "Mercado Libre"], "JM": ["Amazon", "eBay"], "TT": ["Amazon", "eBay"], "BS": ["Amazon", "eBay"], "BB": ["Amazon", "eBay"], "BZ": ["Amazon", "eBay"], "SV": ["Amazon", "Mercado Libre"], "HN": ["Amazon", "Mercado Libre"], "NI": ["Amazon", "Mercado Libre"], "CU": ["Amazon", "eBay"], "HT": ["Amazon", "eBay"], "PR": ["Amazon", "eBay", "Walmart"], "AU": ["Amazon Australia", "eBay Australia", "Catch", "Kogan", "MyDeal"], "NZ": ["Trade Me", "Amazon Australia", "TheMarket", "eBay"], "FJ": ["Amazon", "eBay"], "PG": ["Amazon", "eBay"], "ZA": ["Takealot", "Amazon South Africa", "Makro", "Bob Shop"], "NG": ["Jumia", "Konga", "Amazon"], "KE": ["Jumia", "Kilimall", "Amazon"], "EG": ["Jumia", "Amazon Egypt", "Noon"], "MA": ["Jumia", "Amazon", "Avito.ma"], "DZ": ["Jumia", "Amazon", "Ouedkniss"], "TN": ["Jumia", "Amazon", "Tayara"], "GH": ["Jumia", "Amazon", "Tonaton"], "CI": ["Jumia", "Amazon"], "SN": ["Jumia", "Amazon"], "CM": ["Jumia", "Amazon"], "UG": ["Jumia", "Amazon"], "TZ": ["Jumia", "Amazon"], "AO": ["Jumia", "Amazon"], "ZM": ["Jumia", "Amazon"], "ZW": ["Jumia", "Amazon"], "MU": ["Amazon", "eBay"], "MG": ["Amazon", "eBay"], "ET": ["Jumia", "Amazon"]}, "fallback": {"asia": ["Amazon", "eBay", "AliExpress", "Shopify", "TikTok Shop"], "europe": ["Amazon", "eBay", "Etsy", "Shopify", "TikTok Shop", "AliExpress"], "namerica": ["Amazon", "eBay", "Walmart Marketplace", "Etsy", "Shopify"], "samerica": ["Mercado Libre", "Amazon", "Shopee", "AliExpress", "Shopify"], "africa": ["Jumia", "Amazon", "eBay", "AliExpress", "Shopify"], "oceania": ["Amazon", "eBay", "Shopify", "Etsy"]}};
+var FOCUS={"CN": "成交额口径先分清：支付金额、退款后净成交、确认收入三者不混用；平台佣金、技术服务费、推广费、直播佣金、运费险与退货运费逐项拆开。", "US": "销售额、退款与退货分开列；平台费、FBA / 仓储物流费、广告费按店铺拆分，销售税代收代缴不计入收入，回款按结算周期核对。", "GB": "含税价与不含税收入分开；VAT、平台费、广告费、跨境物流与退货处理费逐项列明，英镑结算与人民币账面分开核对。", "DE": "各国 VAT 税率与申报地分开；平台代扣、包装法与回收费用、跨境物流与退货费列入成本，欧元结算单独核对。", "JP": "消费税、平台月费与成交费、积分成本、仓储配送费逐项拆开；日元结算与汇兑差额单独列示。"},RFOCUS={"asia": "按国家分店铺看：佣金、交易费、运费补贴、广告与直播费用口径各国不同，本地货币结算与回款周期逐国核对，进口税费与本地税务登记单独列明。", "europe": "含税价与不含税收入分开；VAT 税率与申报地、平台代扣、包装回收费用、跨境物流与退货费逐项列明，结算货币与人民币账面分开核对。", "namerica": "销售额、退款与退货分开列；平台费、仓储物流费、广告费按店铺拆分，销售税代收代缴不计入收入，回款按结算周期核对。", "samerica": "按国家分店铺看：平台佣金、物流与退货费、本地税费代扣逐项拆开，本地货币结算、汇兑与回款周期逐国核对。", "africa": "按国家分店铺看：平台佣金、货到付款占比、拒收与退货、物流时效单独列，本地货币结算与回款周期逐国核对。", "oceania": "含税价与不含税收入分开；GST、平台费、广告费、跨境物流与退货费逐项列明，结算货币单独核对。"},KPIS_CN=["客单价与件单价", "退款率与退货率", "新客 / 复购客户占比", "销售额与目标完成率", "推广费率与投产比", "结算回款周期与在途资金"],KPIS=["客单价（AOV）", "新客 / 复购客户占比", "销售额与目标完成率", "退款 / 退货率", "广告费率与投产比", "回款周期与库存周转"];
+var sel=document.getElementById('kp-country-zh'),search=document.getElementById('kp-search-zh'),
+chips=document.getElementById('kp-chips-zh'),out=document.getElementById('kp-selected-zh'),
+foc=document.getElementById('kp-focus-zh'),kpis=document.getElementById('kp-kpis-zh');
+var META={};
+D.groups.forEach(function(g){g[2].forEach(function(c){META[c[0]]={name:c[1],region:g[1]};});});
+function buildOptions(q){
+ var cur=sel.value;sel.innerHTML='';
+ D.groups.forEach(function(g){
+  var og=document.createElement('optgroup');og.label=g[0];var any=false;
+  g[2].forEach(function(c){
+   if(q && (c[1].toLowerCase().indexOf(q)<0 && c[0].toLowerCase().indexOf(q)<0))return;
+   var o=document.createElement('option');o.value=c[0];o.textContent=c[1];og.appendChild(o);any=true;
+  });
+  if(any)sel.appendChild(og);
+ });
+ if(cur && META[cur] && (!q || META[cur].name.toLowerCase().indexOf(q)>=0))sel.value=cur;
+ else if(sel.options.length)sel.selectedIndex=0;
+}
 function render(){
- var d=KP[sel.value];chips.innerHTML='';
- d.platforms.forEach(function(p,i){
+ if(!sel.value)return;
+ var code=sel.value,m=META[code],plats=D.plat[code]||D.fallback[m.region];
+ chips.innerHTML='';
+ plats.forEach(function(p,i){
   var b=document.createElement('button');b.type='button';b.className='kp-chip';b.textContent=p;
   b.setAttribute('aria-pressed',i<3?'true':'false');
   b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');summary();});
   chips.appendChild(b);
  });
- foc.textContent=d.focus;
- kpis.innerHTML=d.kpis.map(function(k){return '<li>'+k+'</li>';}).join('');
+ foc.textContent=FOCUS[code]||RFOCUS[m.region];
+ var list=(code==='CN')?KPIS_CN:KPIS;
+ kpis.innerHTML=list.map(function(k){return '<li>'+k+'</li>';}).join('');
  summary();
 }
 function summary(){
- var d=KP[sel.value],picked=[];
+ var m=META[sel.value],picked=[];
  chips.querySelectorAll('.kp-chip').forEach(function(b){if(b.getAttribute('aria-pressed')==='true')picked.push(b.textContent);});
- out.textContent=d.name+(picked.length?' · '+picked.join('、'):'');
+ out.textContent=m.name+(picked.length?' · '+picked.join('、'):'');
 }
-sel.addEventListener('change',render);render();
+search.addEventListener('input',function(){buildOptions(search.value.trim().toLowerCase());render();});
+sel.addEventListener('change',render);
+buildOptions('');sel.value='CN';render();
 })();
 </script></section>
 <!-- kp-eb:end -->
