@@ -16,7 +16,6 @@
 
 ## Pages / 页面
 - https://www.ziwugroup.com/about/
-- https://www.ziwugroup.com/annual-report/
 - https://www.ziwugroup.com/articles/annual-report-filing/
 - https://www.ziwugroup.com/articles/bookkeeping-documents/
 - https://www.ziwugroup.com/articles/fiscal-tax-policy-2025-2026/
@@ -32,7 +31,6 @@
 - https://www.ziwugroup.com/cfo/
 - https://www.ziwugroup.com/contact/
 - https://www.ziwugroup.com/en/about/
-- https://www.ziwugroup.com/en/annual-report/
 - https://www.ziwugroup.com/en/articles/annual-report-filing/
 - https://www.ziwugroup.com/en/articles/bookkeeping-documents/
 - https://www.ziwugroup.com/en/articles/fiscal-tax-policy-2025-2026/
