@@ -505,5 +505,43 @@
 <form method="dialog"><button style="margin-top:10px;padding:6px 22px;border:1px solid #e3ddd0;background:#F7F4ED;cursor:pointer">Close</button></form>
 </dialog>
 <script>document.querySelectorAll('a.tel').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();document.getElementById('wxqr').showModal();});});</script>
-<script>(function(){var b=document.querySelectorAll('.rh-tabs button');b.forEach(function(x){x.addEventListener('click',function(){b.forEach(function(y){y.classList.remove('on')});x.classList.add('on');var t=document.getElementById(x.getAttribute('data-rh-target'));if(t)t.scrollIntoView({behavior:'smooth'});});});var q=document.getElementById('rh-search');if(q){q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),n=0;document.querySelectorAll('.rh-latest-card').forEach(function(c){var hit=!v||c.textContent.toLowerCase().indexOf(v)>-1;c.style.display=hit?'':'none';if(hit)n++;});var e=document.querySelector('.rh-empty');if(e)e.style.display=n?'none':'block';});}})();</script></body>
+<script>(function(){var b=document.querySelectorAll('.rh-tabs button');b.forEach(function(x){x.addEventListener('click',function(){b.forEach(function(y){y.classList.remove('on')});x.classList.add('on');var t=document.getElementById(x.getAttribute('data-rh-target'));if(t)t.scrollIntoView({behavior:'smooth'});});});var q=document.getElementById('rh-search');if(q){q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),n=0;document.querySelectorAll('.rh-latest-card').forEach(function(c){var hit=!v||c.textContent.toLowerCase().indexOf(v)>-1;c.style.display=hit?'':'none';if(hit)n++;});var e=document.querySelector('.rh-empty');if(e)e.style.display=n?'none':'block';});}})();</script><style>
+/* resource hub mobile adaptation: later desktop rework blocks override the
+   earlier mobile rules, so restate the phone layout last, mobile only */
+@media(max-width:900px){
+.rh-hero{padding:40px 20px 36px;gap:28px}
+.rh-hero h1{font-size:38px}
+.rh-hero .rh-sub{font-size:18px}
+.rh-tabs{top:64px;padding:0 12px;gap:18px}
+.rh-tabs button{padding:16px 2px 13px;font-size:15px}
+.rh-sec{scroll-margin-top:132px}
+.rh-sec-head{padding:40px 20px 28px;align-items:stretch;gap:20px}
+.rh-sec-head h2{font-size:34px}
+.rh-more{align-self:flex-start}
+.rh-search{width:100%;min-width:0;height:54px;box-sizing:border-box}
+.rh-search input{min-width:0}
+.rh-feature{grid-template-columns:1fr}
+.rh-feature-img{order:-1;min-height:220px}
+.rh-feature-txt{padding:28px 20px 32px}
+.rh-feature-txt h3{font-size:28px;line-height:1.35;margin:0 0 20px}
+.rh-feature-author{flex-wrap:nowrap;white-space:nowrap}
+.rh-feature-author svg{flex:none}
+.rh-grid .pb-card h3{font-size:23px}
+.rh-play-txt{padding:32px 20px 36px}
+.rh-play-txt h3{font-size:28px}
+.rh-art-browse,.rh-art-table,.rh-art-faq{padding-left:20px;padding-right:20px}
+.rh-art-browse .pb-browse-head h2{font-size:32px}
+.pb-subscribe{padding:56px 0}
+.pb-subscribe h2{font-size:32px}
+.pb-sub-grid{padding:0 20px;gap:32px}
+}
+@media(max-width:560px){
+.rh-form{flex-direction:row}
+.rh-form input{min-width:0;padding:0 16px}
+.rh-form button{width:auto;padding:0 20px}
+.rh-feature-img{min-height:200px}
+.rh-sec-head h2{font-size:32px}
+}
+</style>
+</body>
 </html>
