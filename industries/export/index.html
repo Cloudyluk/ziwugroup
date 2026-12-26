@@ -96,7 +96,7 @@
 </div></section>
 
 
-<section class="rd2-sec alt fx-sec" data-fx-converter><style>
+<section class="rd2-sec alt tt-sec fx-sec" data-trade-tools data-fx-converter><style>
 .fx-sec .fx-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:0;border:1px solid var(--line);background:var(--paper);margin-top:8px}
 .fx-form{padding:36px}
 .fx-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
@@ -155,8 +155,59 @@
 .fx-table th{position:sticky;top:0;background:var(--bone);font-size:12px;letter-spacing:.06em;color:var(--ink-2)}
 .fx-table td.up{color:#A2312C}.fx-table td.down{color:#2E7D5B}
 @media(max-width:820px){.fx-chart{padding:24px 18px 18px}.fx-stats{grid-template-columns:1fr 1fr}.fx-stat{border-bottom:1px solid var(--line)}.fx-stat:nth-child(2){border-right:0}.fx-stat:nth-child(3),.fx-stat:nth-child(4){border-bottom:0}}
-</style><div class="wrap">
-<h2>汇率换算器</h2>
+</style><style>
+.tt-tabs{display:flex;gap:0;border:1px solid var(--line);border-bottom:0;background:var(--paper);flex-wrap:wrap}
+.tt-tab{flex:1 1 180px;height:54px;border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink-2);font-size:16px;font-weight:700;cursor:pointer}
+.tt-tab:last-child{border-right:0}
+.tt-tab.on{background:var(--ink);color:#F7F4ED;box-shadow:inset 0 -3px 0 var(--red)}
+.tt-panel{border:1px solid var(--line);background:var(--paper);padding:34px 36px}
+.tt-panel[hidden]{display:none}
+.tt-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:34px}
+.tt-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.tt-field label{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--ink-2);margin:0 0 8px}
+.tt-field input,.tt-field select{width:100%;box-sizing:border-box;height:50px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:16px;padding:0 14px;border-radius:2px}
+.tt-field input:focus,.tt-field select:focus{outline:2px solid var(--red);outline-offset:1px;border-color:var(--red)}
+.tt-btn{height:48px;padding:0 24px;border:1px solid var(--red);background:var(--red);color:#fff;font-size:15px;font-weight:700;cursor:pointer;border-radius:2px}
+.tt-btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.tt-btn:hover{background:var(--red-2);border-color:var(--red-2);color:#fff}
+.tt-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.tt-result{background:linear-gradient(150deg,#2C3D45,#1C2A31 62%,#8A2723 145%);color:#F7F4ED;padding:30px}
+.tt-result .tt-tag{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#E8B4AE;margin:0 0 16px}
+.tt-main{font-size:32px;line-height:1.3;font-weight:700;margin:0 0 12px;word-break:break-word}
+.tt-lines{font-size:15.5px;line-height:1.9;color:rgba(247,244,237,.9);margin:0;white-space:pre-line}
+.tt-note{font-size:14px;line-height:1.75;color:var(--grey);margin:18px 0 0}
+.tt-note b{color:var(--red)}
+.tt-links{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);margin-top:22px}
+.tt-links a{padding:18px 20px;color:var(--ink);text-decoration:none;border-right:1px solid var(--line);background:#fff}
+.tt-links a:last-child{border-right:0}
+.tt-links a:hover{background:var(--bone)}
+.tt-links b{display:block;font-size:16px;margin-bottom:5px;color:var(--red)}
+.tt-links span{font-size:13.5px;line-height:1.6;color:var(--grey)}
+.tt-hsout{margin-top:20px;border:1px solid var(--line);background:#fff;padding:20px 22px;font-size:15.5px;line-height:1.85;color:var(--ink-2);white-space:pre-line}
+.tt-hsout b{color:var(--ink)}
+.tt-check{list-style:none;margin:18px 0 0;padding:0;border:1px solid var(--line);background:#fff}
+.tt-check li{border-bottom:1px solid var(--line)}
+.tt-check li:last-child{border-bottom:0}
+.tt-check label{display:flex;gap:12px;align-items:flex-start;padding:14px 18px;cursor:pointer;font-size:15.5px;line-height:1.65;color:var(--ink)}
+.tt-check input{width:19px;height:19px;margin-top:3px;accent-color:#A2312C;flex:0 0 auto}
+.tt-check input:checked+span{color:var(--grey);text-decoration:line-through}
+.tt-prog{height:8px;background:var(--line-2);margin-top:18px}
+.tt-prog i{display:block;height:100%;background:var(--red);width:0;transition:width .25s}
+.tt-status{font-size:14px;color:var(--grey);margin:14px 0 0;min-height:21px}
+@media(max-width:820px){.tt-grid{grid-template-columns:1fr}.tt-panel{padding:24px 20px}.tt-links{grid-template-columns:1fr}.tt-links a{border-right:0;border-bottom:1px solid var(--line)}.tt-links a:last-child{border-bottom:0}.tt-main{font-size:26px}}
+@media(max-width:560px){.tt-row{grid-template-columns:1fr}.tt-tab{flex-basis:100%;border-right:0;border-bottom:1px solid var(--line)}}
+.tt-tool-h{font-size:26px;margin:0 0 8px;color:var(--ink)}.tt-panel .fx-grid{margin-top:18px}@media(max-width:900px){.tt-tab{flex-basis:calc(50% - 1px);border-bottom:1px solid var(--line)}}</style><div class="wrap">
+<h2>外贸小工具</h2>
+<p class="rd2-sub">汇率换算与中间价走势、退税测算、编码定位、单证清单都在一处。点击页签切换小工具，结果可复制带走。</p>
+<div class="tt-tabs" role="tablist">
+<button type="button" class="tt-tab on" data-tt-tab="fx">汇率换算</button>
+<button type="button" class="tt-tab" data-tt-tab="calc">退税测算</button>
+<button type="button" class="tt-tab" data-tt-tab="hs">HS 编码查询</button>
+<button type="button" class="tt-tab" data-tt-tab="check">单证清单</button>
+</div>
+<div class="tt-panel" data-tt-panel="fx">
+
+<h3 class="tt-tool-h">汇率换算器</h3>
 <p class="rd2-sub">出口报价、收汇测算与外币收入折算在一处完成：选币种与日期，参考汇率自动带入；银行牌价不同时，直接改汇率一栏。</p>
 <div class="fx-grid">
 <div class="fx-form">
@@ -189,7 +240,37 @@
 <details class="fx-table"><summary>逐日中间价表</summary><div class="fx-twrap"><table><thead><tr><th>公布日期</th><th>中间价</th><th>较前一公布日</th></tr></thead><tbody data-fxc="tbody"></tbody></table></div></details>
 <p class="fx-note">数据来源：中国货币网（中国外汇交易中心）人民币汇率中间价。中间价为基准价，不是银行成交价；记账、报关与退税折算以交易日中间价及主管机关要求为准。</p>
 </div>
-
+</div>
+<div class="tt-panel" data-tt-panel="calc" hidden>
+<div class="tt-grid"><div>
+<div class="tt-row"><div class="tt-field"><label>企业类型</label><select data-tt="type"><option value="trading">外贸企业（免退税）</option><option value="production">生产企业（免抵退税）</option></select></div>
+<div class="tt-field"><label data-tt="baselabel">购进货物增值税专用发票金额（不含税，元）</label><input data-tt="base" type="number" inputmode="decimal" min="0" step="any" value="100000"></div></div>
+<div class="tt-row"><div class="tt-field"><label>增值税征税率 %</label><input data-tt="levy" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="13"></div>
+<div class="tt-field"><label>出口退税率 %（按 10 位编码查文库）</label><input data-tt="reb" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="13"></div></div>
+<div class="tt-row" data-tt="carryrow" style="display:none"><div class="tt-field"><label>期末留抵税额（元）</label><input data-tt="carry" type="number" inputmode="decimal" min="0" step="any" value="20000"></div></div>
+<div class="tt-actions"><button type="button" class="tt-btn ghost" data-tt="copycalc">复制测算结果</button></div>
+<p class="tt-status" data-tt="calcstatus" aria-live="polite"></p>
+</div>
+<div class="tt-result"><p class="tt-tag">测算结果</p><p class="tt-main" data-tt="main" aria-live="polite">—</p><p class="tt-lines" data-tt="lines"></p></div>
+</div>
+<p class="tt-note"><b>口径：</b>本工具为估算，不含消费税退税。外贸企业按购进货物增值税专用发票金额乘退税率估算；生产企业免抵退税额按离岸价乘退税率估算，应退税额还受期末留抵税额限制。实际以单证核对、退税率文库与申报系统核定为准，退税率适用以报关单出口日期为准。</p>
+</div>
+<div class="tt-panel" data-tt-panel="hs" hidden>
+<div class="tt-row"><div class="tt-field"><label>商品名称或 HS 编码</label><input data-tt="hsinput" type="text" placeholder="如：棉质T恤 / 6109 / 10 位商品编号"></div>
+<div class="tt-field"><label>&nbsp;</label><button type="button" class="tt-btn" data-tt="hsbtn">定位章类</button></div></div>
+<div class="tt-hsout" data-tt="hsout" aria-live="polite">输入商品名称定位可能涉及的章，或输入编码看章、品目与子目层级。准确归类与退税率到下方官方入口按 10 位编码核对。</div>
+<div class="tt-links"><a href="https://online.customs.gov.cn/" target="_blank" rel="noopener noreferrer"><b>海关政务服务 · 进出口税则查询 ↗</b><span>按品名或编码查税则号列、税率与监管条件</span></a><a href="https://hd.chinatax.gov.cn/" target="_blank" rel="noopener noreferrer"><b>国家税务总局 · 出口退税率查询 ↗</b><span>按商品代码或名称查退税率与特殊商品标志</span></a><a href="https://www.singlewindow.cn/" target="_blank" rel="noopener noreferrer"><b>中国国际贸易单一窗口 ↗</b><span>参数查询查海关税则编号，出口退税模块申报</span></a></div>
+<p class="tt-note"><b>口径：</b>前 6 位为国际通用子目，中国商品编号为 10 位。归类看材质、加工程度与用途；同名商品材质不同，编码与退税率可能不同。查到退税率为 0 时，再看特殊商品征免标志，区分免税与征税。</p>
+</div>
+<div class="tt-panel" data-tt-panel="check" hidden>
+<div class="tt-row"><div class="tt-field"><label>清单场景</label><select data-tt="scen"><option data-items="[&quot;出口货物报关单（电子信息核对）&quot;, &quot;购进货物增值税专用发票&quot;, &quot;出口合同或订单&quot;, &quot;商业发票&quot;, &quot;装箱单&quot;, &quot;提单 / 空运单 / 铁路运单等运输单据&quot;, &quot;收汇凭证（银行入账或结汇水单）&quot;, &quot;出口退（免）税申报表及汇总表&quot;, &quot;备案单证目录与留存单证&quot;]">外贸企业 · 免退税</option><option data-items="[&quot;出口货物报关单（电子信息核对）&quot;, &quot;出口销售发票&quot;, &quot;原材料、配件等进项发票&quot;, &quot;出口合同或订单&quot;, &quot;商业发票&quot;, &quot;装箱单&quot;, &quot;提单 / 空运单 / 铁路运单等运输单据&quot;, &quot;收汇凭证（银行入账或结汇水单）&quot;, &quot;免抵退税申报表及汇总表&quot;, &quot;生产、库存与领料记录（函调备查）&quot;, &quot;备案单证目录与留存单证&quot;]">生产企业 · 免抵退税</option><option data-items="[&quot;出口退（免）税备案&quot;, &quot;海关进出口货物收发货人备案信息&quot;, &quot;实际经营地址证明、租赁合同&quot;, &quot;营业执照与退税银行账户信息&quot;, &quot;法定代表人、财务负责人、办税人员信息&quot;, &quot;实地核查配合资料（场地、人员、账簿）&quot;, &quot;常规单证一套（报关单、发票、合同、收汇凭证）&quot;]">首次退税 · 另备资料</option></select></div></div>
+<ul class="tt-check" data-tt="check"></ul>
+<div class="tt-prog"><i data-tt="progbar"></i></div>
+<p class="tt-status" data-tt="progtext" aria-live="polite"></p>
+<div class="tt-actions"><button type="button" class="tt-btn" data-tt="copymiss">复制未备清单</button><button type="button" class="tt-btn ghost" data-tt="resetcheck">清空重勾</button></div>
+<p class="tt-status" data-tt="checkstatus" aria-live="polite"></p>
+<p class="tt-note"><b>口径：</b>单证齐备后申报，一般在次年 4 月申报期截止前完成；具体以主管税务机关与当期政策要求为准。报关单、发票、合同与收汇凭证的品名、数量、金额逐项对应，备案单证留存备查。</p>
+</div>
 </div>
 <script>(function(){var root=document.currentScript.closest('[data-fx-converter]');if(!root)return;
 var L={"loading":"正在获取参考汇率…","manual":"已按手动填写的汇率计算。","fail":"参考汇率获取失败，请按银行牌价手动填写汇率一栏。","same":"原币与目标币相同，汇率为 1。","need":"请填写金额与汇率。","range":"波动预留区间","src":"参考汇率日期","copied":"结果已复制。","locale":"zh-CN"};
@@ -305,7 +386,85 @@ if(root){var from=root.querySelector('[data-fx="from"]'),to=root.querySelector('
  if(from&&to){from.addEventListener('change',sync);to.addEventListener('change',sync);}}
 load();})();
 </script>
+<script>
+(function(){
+var root=document.querySelector('[data-trade-tools]');if(!root)return;
+var L={"baseT": "购进货物增值税专用发票金额（不含税，元）", "baseP": "出口货物离岸价折合人民币（元）", "main": "预计应退税额 ", "formulaT": "免退税：发票金额 × 退税率", "formulaP": "免抵退税额：离岸价 × 退税率", "carry": "期末留抵税额", "offset": "免抵税额", "transfer": "不得免征和抵扣税额（进项转出/成本）", "diff": "征税率与退税率差", "warn": "退税率高于征税率，请核对商品编码与退税率文库。", "zero": "退税率为 0：须核对特殊商品征免标志，区分免税与征税。", "copy": "退税测算结果", "copied": "已复制测算结果。", "hsCode": "编码定位", "chapter": "第 {n} 章", "heading": "品目（前 4 位）", "sub": "子目（前 6 位，国际通用）", "full": "中国商品编号为 10 位；退税率按 10 位编码与出口日期在官方文库核对。", "short": "位数不足 10 位，只能定位到章/品目层级，不能据此定退税率。", "kwHit": "按名称可能涉及的章（仅作定位，归类须看材质、加工程度与用途）：", "kwNone": "未匹配到常见章类。请换商品通用名称再试，或直接到下方官方入口按品名查询。", "prog": "已备 {a} / {b} 项", "missing": "还缺：", "allDone": "清单已全部勾选。申报前再逐项核对单证信息是否一致。", "copyMiss": "复制未备清单", "copiedMiss": "已复制未备清单。"};
+var CH='活动物|肉及食用杂碎|鱼及甲壳动物等|乳品、蛋品、蜂蜜等|其他动物产品|活植物及花卉|食用蔬菜、根及块茎|食用水果及坚果|咖啡、茶及调味香料|谷物|制粉产品、麦芽、淀粉|含油子仁及果实|虫胶、树胶、树脂|编结用植物材料|动植物油、脂、蜡|肉、鱼等制品|糖及糖食|可可及可可制品|谷物粉、乳制品、糕饼|蔬菜、水果、坚果制品|杂项食品|饮料、酒及醋|食品工业残渣、饲料|烟草及烟草制品|盐、硫磺、土石料、水泥|矿砂、矿渣及矿灰|矿物燃料、矿物油、沥青|无机化学品|有机化学品|药品|肥料|鞣料、染料、颜料、油漆|精油、香料、化妆及盥洗用品|肥皂、蜡烛、光洁剂|蛋白类物质、胶、酶|炸药、烟火、火柴|照相及电影用品|杂项化学产品|塑料及其制品|橡胶及其制品|生皮及皮革|皮革制品、箱包|毛皮及其制品|木及木制品、木炭|软木及其制品|稻草等编结材料制品|木浆、纸浆、废纸|纸及纸板、纸制品|印刷品、图书、报纸|蚕丝|羊毛及动物细毛或粗毛|棉花|其他植物纺织纤维、纸纱线|化学纤维长丝|化学纤维短纤|絮胎、毡呢、无纺布、绳索|地毯及铺地制品|特种机织物、花边、刺绣|浸渍涂布纺织物、工业用纺织品|针织或钩编织物|针织或钩编服装|非针织服装|其他纺织制成品、旧衣物|鞋靴及其零件|帽类及其零件|伞、杖、鞭|羽毛花、人发制品|石膏、水泥、石棉、云母制品|陶瓷产品|玻璃及其制品|珍珠、宝石、贵金属、首饰|钢铁|钢铁制品|铜及其制品|镍及其制品|铝及其制品|保留|铅及其制品|锌及其制品|锡及其制品|其他贱金属及其制品|贱金属工具、餐具|贱金属杂项制品|核反应堆、锅炉、机器及机械器具|电机、电气设备、音像设备|铁道车辆及轨道装置|车辆及其零附件|航空器、航天器及零件|船舶及浮动结构体|光学、照相、医疗等精密仪器|钟表及其零件|乐器及其零件|武器、弹药及零件|家具、寝具、灯具、活动房屋|玩具、游戏、运动用品|杂项制品|艺术品、收藏品及古物'.split('|'),KW={"t恤":[61],"服装":[61,62],"衣服":[61,62],"鞋":[64],"手机":[85],"芯片":[85],"电池":[85],"光伏":[85],"太阳能":[85],"电机":[85],"家具":[94],"玩具":[95],"塑料":[39],"钢铁":[72,73],"钢材":[72,73],"铝":[76],"铜":[74],"化妆品":[33],"药品":[30],"食品":[16,19,20,21],"茶叶":[9],"咖啡":[9],"轮胎":[40],"橡胶":[40],"箱包":[42],"皮革":[41,42],"木材":[44],"纸":[48],"玻璃":[70],"陶瓷":[69],"灯具":[94],"车辆":[87],"汽车":[87],"船舶":[89],"医疗器械":[90],"仪器":[90],"钟表":[91],"乐器":[92],"纺织":[50,51,52,54,55,60],"面料":[52,54,55,60],"化工":[28,29,38],"油漆":[32],"肥料":[31]};
+function q(s){return root.querySelector(s)}function qa(s){return Array.prototype.slice.call(root.querySelectorAll(s))}
+function fmt(n){return '¥'+n.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+qa('[data-tt-tab]').forEach(function(b){b.addEventListener('click',function(){
+ qa('[data-tt-tab]').forEach(function(x){x.classList.toggle('on',x===b)});
+ qa('[data-tt-panel]').forEach(function(p){p.hidden=p.getAttribute('data-tt-panel')!==b.getAttribute('data-tt-tab')});});});
+var type=q('[data-tt="type"]'),base=q('[data-tt="base"]'),levy=q('[data-tt="levy"]'),reb=q('[data-tt="reb"]'),carry=q('[data-tt="carry"]');
+function calc(){
+ var b=Math.max(0,parseFloat(base.value)||0),lv=Math.max(0,parseFloat(levy.value)||0),rb=Math.max(0,parseFloat(reb.value)||0);
+ var prod=type.value==='production';
+ q('[data-tt="baselabel"]').textContent=prod?L.baseP:L.baseT;
+ q('[data-tt="carryrow"]').style.display=prod?'':'none';
+ var gross=b*rb/100,transfer=b*Math.max(0,lv-rb)/100,refund=gross,offset=0;
+ if(prod){var c=Math.max(0,parseFloat(carry.value)||0);refund=Math.min(c,gross);offset=gross-refund;}
+ q('[data-tt="main"]').textContent=L.main+fmt(refund);
+ var lines=[prod?L.formulaP:L.formulaT,fmt(b)+' × '+rb+'% = '+fmt(gross)];
+ if(prod){lines.push(L.carry+'：'+fmt(Math.max(0,parseFloat(carry.value)||0)));lines.push(L.offset+'：'+fmt(offset));}
+ lines.push(L.transfer+'：'+fmt(transfer));
+ lines.push(L.diff+'：'+(lv-rb).toFixed(2)+'%');
+ if(rb>lv)lines.push(L.warn);if(rb===0)lines.push(L.zero);
+ q('[data-tt="lines"]').textContent=lines.join('\n');
+ return lines.join('\n');
+}
+[type,base,levy,reb,carry].forEach(function(el){el.addEventListener('input',calc);el.addEventListener('change',calc)});
+q('[data-tt="copycalc"]').addEventListener('click',function(){
+ var t=L.copy+'\n'+q('[data-tt="main"]').textContent+'\n'+calc();
+ if(navigator.clipboard)navigator.clipboard.writeText(t);
+ q('[data-tt="calcstatus"]').textContent=L.copied;});
+calc();
+function hs(){
+ var v=q('[data-tt="hsinput"]').value.trim(),out=q('[data-tt="hsout"]'),digits=v.replace(/[^0-9]/g,'');
+ if(digits.length>=2&&digits.length===v.replace(/[ .\-]/g,'').length){
+  var ch=parseInt(digits.slice(0,2),10),name=CH[ch-1]||'—';
+  var lines=[L.hsCode+'：'+digits,L.chapter.replace('{n}',ch)+'：'+name];
+  if(digits.length>=4)lines.push(L.heading+'：'+digits.slice(0,4));
+  if(digits.length>=6)lines.push(L.sub+'：'+digits.slice(0,6));
+  lines.push(digits.length>=10?L.full:L.short);
+  out.textContent=lines.join('\n');return;
+ }
+ var low=v.toLowerCase(),hits=[];
+ Object.keys(KW).forEach(function(k){if(low.indexOf(k)>=0)KW[k].forEach(function(n){if(hits.indexOf(n)<0)hits.push(n)})});
+ CH.forEach(function(name,i){if(v&&name.toLowerCase().indexOf(low)>=0&&hits.indexOf(i+1)<0)hits.push(i+1)});
+ if(!hits.length){out.textContent=L.kwNone;return;}
+ out.textContent=L.kwHit+'\n'+hits.slice(0,8).map(function(n){return L.chapter.replace('{n}',n)+'：'+CH[n-1]}).join('\n');
+}
+q('[data-tt="hsbtn"]').addEventListener('click',hs);
+q('[data-tt="hsinput"]').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();hs()}});
+var scen=q('[data-tt="scen"]');
+function renderCheck(){
+ var items=JSON.parse(scen.options[scen.selectedIndex].getAttribute('data-items'));
+ var ul=q('[data-tt="check"]');ul.innerHTML='';
+ items.forEach(function(t){var li=document.createElement('li'),lab=document.createElement('label'),
+  cb=document.createElement('input'),sp=document.createElement('span');
+  cb.type='checkbox';cb.setAttribute('data-tt-check','');sp.textContent=t;
+  lab.appendChild(cb);lab.appendChild(sp);li.appendChild(lab);ul.appendChild(li);
+  cb.addEventListener('change',prog);});
+ prog();
+}
+function prog(){
+ var boxes=qa('[data-tt-check]'),done=boxes.filter(function(x){return x.checked}).length;
+ q('[data-tt="progbar"]').style.width=(boxes.length?done/boxes.length*100:0)+'%';
+ q('[data-tt="progtext"]').textContent=L.prog.replace('{a}',done).replace('{b}',boxes.length);
+}
+scen.addEventListener('change',renderCheck);renderCheck();
+q('[data-tt="copymiss"]').addEventListener('click',function(){
+ var miss=qa('[data-tt-check]').filter(function(x){return !x.checked})
+  .map(function(x){return x.parentNode.querySelector('span').textContent});
+ var t=miss.length?L.missing+'\n'+miss.map(function(x){return '- '+x}).join('\n'):L.allDone;
+ if(navigator.clipboard)navigator.clipboard.writeText(t);
+ q('[data-tt="checkstatus"]').textContent=miss.length?L.copiedMiss:L.allDone;});
+q('[data-tt="resetcheck"]').addEventListener('click',renderCheck);
+})();
+</script>
 </section>
+
 <section class="rd2-sec"><div class="wrap"><h2>行业资料与收费边界</h2><table class="lib-table"><tr><th>事项</th><th>口径</th></tr><tr><td>核心资料</td><td>报关单、进项发票、收汇凭证</td></tr><tr><td>收费边界</td><td>出口退税另行办理，不含在一般纳税人代账费内</td></tr><tr><td>期限</td><td>按<a href="../../tax-calendar/">税务合规日历</a>申报期办理，缺件提前列明</td></tr><tr><td>相关服务</td><td><a href="../../bookkeeping/">代理记账</a> · <a href="../../tax/">纳税申报</a> · <a href="../../pricing/">收费方式</a></td></tr></table></div></section><section class="tx-faq"><div class="wrap">
 <h2>常见问题</h2>
 <details><summary>外贸企业和生产企业退税办法有什么区别？</summary><p>外贸企业购进出口货物适用免退税办法；生产企业自营或委托出口自产货物适用免抵退税办法。先确认企业类型与货物来源，再按对应办法核算申报。</p></details><details><summary>首次退税要做哪些准备？</summary><p>实际经营地址与注册地址一致，办公、仓储、人员与货物情况备齐；营业执照、海关备案、退税备案、购销合同、报关单、发票与收汇凭证按清单整理，配合税务与海关实地核查。</p></details><details><summary>还没收汇可以申报退税吗？</summary><p>按现行规定与主管税务机关要求办理：单证齐备后申报，未在规定期限内收汇的事项列明跟进，收汇凭证补齐后归档。具体口径申报前逐项确认。</p></details><details><summary>HS 编码或退税率变了按哪个申报？</summary><p>按出口日期当期有效的商品编码与退税率目录核对，报关编码、进项发票品名与实际货物对应，不沿用旧编码、旧税率；归类有争议的先确认再申报。</p></details><details><summary>只办出口退税，不在子午记账可以吗？</summary><p>可以。提供账簿与单证，子午按同一口径核对申报；记账与退税一并办理的，数据直接取自月度账簿，缺件通知更早。</p></details>

@@ -96,7 +96,7 @@
 </div></section>
 
 
-<section class="rd2-sec alt fx-sec" data-fx-converter><style>
+<section class="rd2-sec alt tt-sec fx-sec" data-trade-tools data-fx-converter><style>
 .fx-sec .fx-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:0;border:1px solid var(--line);background:var(--paper);margin-top:8px}
 .fx-form{padding:36px}
 .fx-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
@@ -155,8 +155,59 @@
 .fx-table th{position:sticky;top:0;background:var(--bone);font-size:12px;letter-spacing:.06em;color:var(--ink-2)}
 .fx-table td.up{color:#A2312C}.fx-table td.down{color:#2E7D5B}
 @media(max-width:820px){.fx-chart{padding:24px 18px 18px}.fx-stats{grid-template-columns:1fr 1fr}.fx-stat{border-bottom:1px solid var(--line)}.fx-stat:nth-child(2){border-right:0}.fx-stat:nth-child(3),.fx-stat:nth-child(4){border-bottom:0}}
-</style><div class="wrap">
-<h2>Currency converter</h2>
+</style><style>
+.tt-tabs{display:flex;gap:0;border:1px solid var(--line);border-bottom:0;background:var(--paper);flex-wrap:wrap}
+.tt-tab{flex:1 1 180px;height:54px;border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink-2);font-size:16px;font-weight:700;cursor:pointer}
+.tt-tab:last-child{border-right:0}
+.tt-tab.on{background:var(--ink);color:#F7F4ED;box-shadow:inset 0 -3px 0 var(--red)}
+.tt-panel{border:1px solid var(--line);background:var(--paper);padding:34px 36px}
+.tt-panel[hidden]{display:none}
+.tt-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:34px}
+.tt-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.tt-field label{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--ink-2);margin:0 0 8px}
+.tt-field input,.tt-field select{width:100%;box-sizing:border-box;height:50px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:16px;padding:0 14px;border-radius:2px}
+.tt-field input:focus,.tt-field select:focus{outline:2px solid var(--red);outline-offset:1px;border-color:var(--red)}
+.tt-btn{height:48px;padding:0 24px;border:1px solid var(--red);background:var(--red);color:#fff;font-size:15px;font-weight:700;cursor:pointer;border-radius:2px}
+.tt-btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.tt-btn:hover{background:var(--red-2);border-color:var(--red-2);color:#fff}
+.tt-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.tt-result{background:linear-gradient(150deg,#2C3D45,#1C2A31 62%,#8A2723 145%);color:#F7F4ED;padding:30px}
+.tt-result .tt-tag{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#E8B4AE;margin:0 0 16px}
+.tt-main{font-size:32px;line-height:1.3;font-weight:700;margin:0 0 12px;word-break:break-word}
+.tt-lines{font-size:15.5px;line-height:1.9;color:rgba(247,244,237,.9);margin:0;white-space:pre-line}
+.tt-note{font-size:14px;line-height:1.75;color:var(--grey);margin:18px 0 0}
+.tt-note b{color:var(--red)}
+.tt-links{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);margin-top:22px}
+.tt-links a{padding:18px 20px;color:var(--ink);text-decoration:none;border-right:1px solid var(--line);background:#fff}
+.tt-links a:last-child{border-right:0}
+.tt-links a:hover{background:var(--bone)}
+.tt-links b{display:block;font-size:16px;margin-bottom:5px;color:var(--red)}
+.tt-links span{font-size:13.5px;line-height:1.6;color:var(--grey)}
+.tt-hsout{margin-top:20px;border:1px solid var(--line);background:#fff;padding:20px 22px;font-size:15.5px;line-height:1.85;color:var(--ink-2);white-space:pre-line}
+.tt-hsout b{color:var(--ink)}
+.tt-check{list-style:none;margin:18px 0 0;padding:0;border:1px solid var(--line);background:#fff}
+.tt-check li{border-bottom:1px solid var(--line)}
+.tt-check li:last-child{border-bottom:0}
+.tt-check label{display:flex;gap:12px;align-items:flex-start;padding:14px 18px;cursor:pointer;font-size:15.5px;line-height:1.65;color:var(--ink)}
+.tt-check input{width:19px;height:19px;margin-top:3px;accent-color:#A2312C;flex:0 0 auto}
+.tt-check input:checked+span{color:var(--grey);text-decoration:line-through}
+.tt-prog{height:8px;background:var(--line-2);margin-top:18px}
+.tt-prog i{display:block;height:100%;background:var(--red);width:0;transition:width .25s}
+.tt-status{font-size:14px;color:var(--grey);margin:14px 0 0;min-height:21px}
+@media(max-width:820px){.tt-grid{grid-template-columns:1fr}.tt-panel{padding:24px 20px}.tt-links{grid-template-columns:1fr}.tt-links a{border-right:0;border-bottom:1px solid var(--line)}.tt-links a:last-child{border-bottom:0}.tt-main{font-size:26px}}
+@media(max-width:560px){.tt-row{grid-template-columns:1fr}.tt-tab{flex-basis:100%;border-right:0;border-bottom:1px solid var(--line)}}
+.tt-tool-h{font-size:26px;margin:0 0 8px;color:var(--ink)}.tt-panel .fx-grid{margin-top:18px}@media(max-width:900px){.tt-tab{flex-basis:calc(50% - 1px);border-bottom:1px solid var(--line)}}</style><div class="wrap">
+<h2>Foreign trade tools</h2>
+<p class="rd2-sub">Currency conversion with the central-parity trend, refund estimate, HS lookup and document checklist in one place. Click a tab to switch tools; results can be copied.</p>
+<div class="tt-tabs" role="tablist">
+<button type="button" class="tt-tab on" data-tt-tab="fx">Currency converter</button>
+<button type="button" class="tt-tab" data-tt-tab="calc">Refund estimator</button>
+<button type="button" class="tt-tab" data-tt-tab="hs">HS code lookup</button>
+<button type="button" class="tt-tab" data-tt-tab="check">Document checklist</button>
+</div>
+<div class="tt-panel" data-tt-panel="fx">
+
+<h3 class="tt-tool-h">Currency converter</h3>
 <p class="rd2-sub">Export quotes, FX receipt estimates and foreign-currency income translation in one place: pick currencies and a date, and the reference rate fills in. If your bank quote differs, edit the rate field directly.</p>
 <div class="fx-grid">
 <div class="fx-form">
@@ -189,7 +240,37 @@
 <details class="fx-table"><summary>Daily central parity table</summary><div class="fx-twrap"><table><thead><tr><th>Date</th><th>Central parity</th><th>Vs previous fixing</th></tr></thead><tbody data-fxc="tbody"></tbody></table></div></details>
 <p class="fx-note">Source: RMB central parity published by CFETS via ChinaMoney. The parity is a reference rate, not a bank dealing price; bookkeeping, customs and refund translation follow the parity on the transaction date and the competent authority’s rules.</p>
 </div>
-
+</div>
+<div class="tt-panel" data-tt-panel="calc" hidden>
+<div class="tt-grid"><div>
+<div class="tt-row"><div class="tt-field"><label>Enterprise type</label><select data-tt="type"><option value="trading">Trading enterprise (exempt-refund)</option><option value="production">Production enterprise (exempt-credit-refund)</option></select></div>
+<div class="tt-field"><label data-tt="baselabel">VAT special invoice amount for purchased goods (excl. tax, CNY)</label><input data-tt="base" type="number" inputmode="decimal" min="0" step="any" value="100000"></div></div>
+<div class="tt-row"><div class="tt-field"><label>VAT levy rate %</label><input data-tt="levy" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="13"></div>
+<div class="tt-field"><label>Export rebate rate % (check by 10-digit code)</label><input data-tt="reb" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="13"></div></div>
+<div class="tt-row" data-tt="carryrow" style="display:none"><div class="tt-field"><label>Input VAT carried forward at period end (CNY)</label><input data-tt="carry" type="number" inputmode="decimal" min="0" step="any" value="20000"></div></div>
+<div class="tt-actions"><button type="button" class="tt-btn ghost" data-tt="copycalc">Copy estimate</button></div>
+<p class="tt-status" data-tt="calcstatus" aria-live="polite"></p>
+</div>
+<div class="tt-result"><p class="tt-tag">Estimate</p><p class="tt-main" data-tt="main" aria-live="polite">—</p><p class="tt-lines" data-tt="lines"></p></div>
+</div>
+<p class="tt-note"><b>Basis:</b> This is an estimate and excludes consumption tax refunds. Trading enterprises: invoice amount x rebate rate. Production enterprises: FOB x rebate rate for the exempt-credit-refund amount, with the actual refund also capped by input VAT carried forward. Final amounts follow document checks, the rebate-rate library and the filing system; the applicable rebate rate is set by the export date on the customs declaration.</p>
+</div>
+<div class="tt-panel" data-tt-panel="hs" hidden>
+<div class="tt-row"><div class="tt-field"><label>Product name or HS code</label><input data-tt="hsinput" type="text" placeholder="e.g. cotton T-shirt / 6109 / 10-digit commodity code"></div>
+<div class="tt-field"><label>&nbsp;</label><button type="button" class="tt-btn" data-tt="hsbtn">Locate chapter</button></div></div>
+<div class="tt-hsout" data-tt="hsout" aria-live="polite">Enter a product name to locate likely chapters, or a code to see chapter, heading and subheading levels. Verify exact classification and rebate rate by the 10-digit code at the official links below.</div>
+<div class="tt-links"><a href="https://online.customs.gov.cn/" target="_blank" rel="noopener noreferrer"><b>China Customs e-service · tariff lookup ↗</b><span>Search tariff lines, duty rates and regulatory conditions by name or code</span></a><a href="https://hd.chinatax.gov.cn/" target="_blank" rel="noopener noreferrer"><b>State Taxation Administration · rebate rate lookup ↗</b><span>Check rebate rate and special-commodity flags by code or name</span></a><a href="https://www.singlewindow.cn/" target="_blank" rel="noopener noreferrer"><b>China International Trade Single Window ↗</b><span>Parameter lookup for customs tariff codes and refund filing</span></a></div>
+<p class="tt-note"><b>Basis:</b> The first 6 digits are the international subheading; China commodity codes have 10 digits. Classification depends on material, processing and use. If the rebate rate is 0, check the special-commodity flag to distinguish exemption from taxation.</p>
+</div>
+<div class="tt-panel" data-tt-panel="check" hidden>
+<div class="tt-row"><div class="tt-field"><label>Checklist scenario</label><select data-tt="scen"><option data-items="[&quot;Export customs declaration (electronic data checked)&quot;, &quot;VAT special invoice for purchased goods&quot;, &quot;Export contract or order&quot;, &quot;Commercial invoice&quot;, &quot;Packing list&quot;, &quot;Bill of lading / air waybill / rail waybill&quot;, &quot;FX receipt evidence (bank credit or settlement slip)&quot;, &quot;Export refund (exemption) return and summary&quot;, &quot;Filed-document list and retained documents&quot;]">Trading enterprise · exempt-refund</option><option data-items="[&quot;Export customs declaration (electronic data checked)&quot;, &quot;Export sales invoice&quot;, &quot;Input invoices for materials and parts&quot;, &quot;Export contract or order&quot;, &quot;Commercial invoice&quot;, &quot;Packing list&quot;, &quot;Bill of lading / air waybill / rail waybill&quot;, &quot;FX receipt evidence (bank credit or settlement slip)&quot;, &quot;Exempt-credit-refund return and summary&quot;, &quot;Production, inventory and material-issue records (for enquiries)&quot;, &quot;Filed-document list and retained documents&quot;]">Production enterprise · exempt-credit-refund</option><option data-items="[&quot;Export refund (exemption) registration&quot;, &quot;Customs consignee/consignor registration details&quot;, &quot;Actual business address evidence and lease&quot;, &quot;Business licence and refund bank account details&quot;, &quot;Legal representative, finance head and tax handler details&quot;, &quot;On-site inspection materials (premises, staff, books)&quot;, &quot;One set of routine documents (declaration, invoices, contract, FX receipt)&quot;]">First refund · extra documents</option></select></div></div>
+<ul class="tt-check" data-tt="check"></ul>
+<div class="tt-prog"><i data-tt="progbar"></i></div>
+<p class="tt-status" data-tt="progtext" aria-live="polite"></p>
+<div class="tt-actions"><button type="button" class="tt-btn" data-tt="copymiss">Copy missing list</button><button type="button" class="tt-btn ghost" data-tt="resetcheck">Reset ticks</button></div>
+<p class="tt-status" data-tt="checkstatus" aria-live="polite"></p>
+<p class="tt-note"><b>Basis:</b> File once documents are complete, generally before the April filing deadline in the following year; follow the competent tax authority and current policy. Product name, quantity and amount must agree across declaration, invoices, contract and FX receipt, with filed documents retained for inspection.</p>
+</div>
 </div>
 <script>(function(){var root=document.currentScript.closest('[data-fx-converter]');if(!root)return;
 var L={"loading":"Fetching reference rate…","manual":"Calculated with the rate you entered.","fail":"Reference rate unavailable. Enter your bank quote in the rate field.","same":"From and To are the same currency; rate is 1.","need":"Enter an amount and a rate.","range":"Buffer range","src":"Reference rate date","copied":"Result copied.","locale":"en-US"};
@@ -305,7 +386,85 @@ if(root){var from=root.querySelector('[data-fx="from"]'),to=root.querySelector('
  if(from&&to){from.addEventListener('change',sync);to.addEventListener('change',sync);}}
 load();})();
 </script>
+<script>
+(function(){
+var root=document.querySelector('[data-trade-tools]');if(!root)return;
+var L={"baseT": "VAT special invoice amount for purchased goods (excl. tax, CNY)", "baseP": "FOB value of exported goods in CNY", "main": "Estimated refund ", "formulaT": "Exempt-refund: invoice amount x rebate rate", "formulaP": "Exempt-credit-refund amount: FOB x rebate rate", "carry": "Input VAT carried forward at period end", "offset": "Exempt-credit (offset) amount", "transfer": "Non-exemptible / non-deductible amount (input VAT transferred out)", "diff": "Levy rate minus rebate rate", "warn": "Rebate rate exceeds levy rate. Check the commodity code and rebate-rate library.", "zero": "Rebate rate is 0: check the special-commodity flag to distinguish exemption from taxation.", "copy": "Refund estimate", "copied": "Estimate copied.", "hsCode": "Code breakdown", "chapter": "Chapter {n}", "heading": "Heading (first 4 digits)", "sub": "Subheading (first 6 digits, international)", "full": "China commodity codes have 10 digits; verify the rebate rate by the 10-digit code and export date in the official library.", "short": "Fewer than 10 digits: this only locates the chapter/heading level and cannot set the rebate rate.", "kwHit": "Chapters this name may fall in (location only; classification depends on material, processing and use):", "kwNone": "No common chapter matched. Try the generic product name, or search by name at the official links below.", "prog": "{a} / {b} ready", "missing": "Still missing: ", "allDone": "All items ticked. Before filing, check that document details agree with each other.", "copyMiss": "Copy missing list", "copiedMiss": "Missing list copied."};
+var CH='Live animals|Meat and edible offal|Fish and crustaceans|Dairy, eggs, honey|Other animal products|Live plants and flowers|Vegetables and roots|Fruit and nuts|Coffee, tea and spices|Cereals|Milling products, malt, starch|Oil seeds and oleaginous fruits|Lac, gums and resins|Vegetable plaiting materials|Animal and vegetable fats, oils and waxes|Preparations of meat and fish|Sugars and sugar confectionery|Cocoa and cocoa preparations|Cereal, flour and milk preparations|Preparations of vegetables, fruit and nuts|Miscellaneous edible preparations|Beverages, spirits and vinegar|Food industry residues, animal feed|Tobacco|Salt, sulphur, earths, stone, cement|Ores, slag and ash|Mineral fuels and oils|Inorganic chemicals|Organic chemicals|Pharmaceutical products|Fertilisers|Tanning, dyeing, paints and pigments|Essential oils, perfumery and cosmetics|Soap, candles and polishing preparations|Albuminoidal substances, glues, enzymes|Explosives and pyrotechnics|Photographic and cinematographic goods|Miscellaneous chemical products|Plastics and articles thereof|Rubber and articles thereof|Raw hides, skins and leather|Leather goods and bags|Furskins and artificial fur|Wood and articles of wood|Cork and articles of cork|Straw and plaiting material articles|Pulp and waste paper|Paper, paperboard and articles|Printed books and newspapers|Silk|Wool and animal hair|Cotton|Other vegetable textile fibres|Man-made filaments|Man-made staple fibres|Wadding, felt, nonwovens and cordage|Carpets and floor coverings|Special woven fabrics and embroidery|Impregnated and industrial textiles|Knitted or crocheted fabrics|Knitted or crocheted apparel|Apparel, not knitted or crocheted|Other made-up textile articles|Footwear|Headgear|Umbrellas, walking-sticks and whips|Feathers, artificial flowers, human hair articles|Stone, plaster, cement and mica articles|Ceramic products|Glass and glassware|Pearls, precious stones and metals, jewellery|Iron and steel|Articles of iron or steel|Copper and articles thereof|Nickel and articles thereof|Aluminium and articles thereof|Reserved|Lead and articles thereof|Zinc and articles thereof|Tin and articles thereof|Other base metals|Tools and cutlery of base metal|Miscellaneous articles of base metal|Machinery and mechanical appliances|Electrical machinery and equipment|Railway and tramway equipment|Vehicles and parts|Aircraft and spacecraft|Ships and floating structures|Optical, medical and precision instruments|Clocks and watches|Musical instruments|Arms and ammunition|Furniture, bedding and lighting|Toys, games and sports equipment|Miscellaneous manufactured articles|Works of art and antiques'.split('|'),KW={"t-shirt":[61],"clothing":[61,62],"apparel":[61,62],"shoe":[64],"phone":[85],"chip":[85],"battery":[85],"solar":[85],"motor":[85],"furniture":[94],"toy":[95],"plastic":[39],"steel":[72,73],"aluminium":[76],"aluminum":[76],"copper":[74],"cosmetic":[33],"medicine":[30],"food":[16,19,20,21],"tea":[9],"coffee":[9],"tyre":[40],"tire":[40],"rubber":[40],"bag":[42],"leather":[41,42],"wood":[44],"paper":[48],"glass":[70],"ceramic":[69],"lamp":[94],"vehicle":[87],"car":[87],"ship":[89],"medical":[90],"instrument":[90],"watch":[91],"textile":[50,51,52,54,55,60],"chemical":[28,29,38],"paint":[32],"fertiliser":[31],"fertilizer":[31]};
+function q(s){return root.querySelector(s)}function qa(s){return Array.prototype.slice.call(root.querySelectorAll(s))}
+function fmt(n){return '¥'+n.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+qa('[data-tt-tab]').forEach(function(b){b.addEventListener('click',function(){
+ qa('[data-tt-tab]').forEach(function(x){x.classList.toggle('on',x===b)});
+ qa('[data-tt-panel]').forEach(function(p){p.hidden=p.getAttribute('data-tt-panel')!==b.getAttribute('data-tt-tab')});});});
+var type=q('[data-tt="type"]'),base=q('[data-tt="base"]'),levy=q('[data-tt="levy"]'),reb=q('[data-tt="reb"]'),carry=q('[data-tt="carry"]');
+function calc(){
+ var b=Math.max(0,parseFloat(base.value)||0),lv=Math.max(0,parseFloat(levy.value)||0),rb=Math.max(0,parseFloat(reb.value)||0);
+ var prod=type.value==='production';
+ q('[data-tt="baselabel"]').textContent=prod?L.baseP:L.baseT;
+ q('[data-tt="carryrow"]').style.display=prod?'':'none';
+ var gross=b*rb/100,transfer=b*Math.max(0,lv-rb)/100,refund=gross,offset=0;
+ if(prod){var c=Math.max(0,parseFloat(carry.value)||0);refund=Math.min(c,gross);offset=gross-refund;}
+ q('[data-tt="main"]').textContent=L.main+fmt(refund);
+ var lines=[prod?L.formulaP:L.formulaT,fmt(b)+' × '+rb+'% = '+fmt(gross)];
+ if(prod){lines.push(L.carry+'：'+fmt(Math.max(0,parseFloat(carry.value)||0)));lines.push(L.offset+'：'+fmt(offset));}
+ lines.push(L.transfer+'：'+fmt(transfer));
+ lines.push(L.diff+'：'+(lv-rb).toFixed(2)+'%');
+ if(rb>lv)lines.push(L.warn);if(rb===0)lines.push(L.zero);
+ q('[data-tt="lines"]').textContent=lines.join('\n');
+ return lines.join('\n');
+}
+[type,base,levy,reb,carry].forEach(function(el){el.addEventListener('input',calc);el.addEventListener('change',calc)});
+q('[data-tt="copycalc"]').addEventListener('click',function(){
+ var t=L.copy+'\n'+q('[data-tt="main"]').textContent+'\n'+calc();
+ if(navigator.clipboard)navigator.clipboard.writeText(t);
+ q('[data-tt="calcstatus"]').textContent=L.copied;});
+calc();
+function hs(){
+ var v=q('[data-tt="hsinput"]').value.trim(),out=q('[data-tt="hsout"]'),digits=v.replace(/[^0-9]/g,'');
+ if(digits.length>=2&&digits.length===v.replace(/[ .\-]/g,'').length){
+  var ch=parseInt(digits.slice(0,2),10),name=CH[ch-1]||'—';
+  var lines=[L.hsCode+'：'+digits,L.chapter.replace('{n}',ch)+'：'+name];
+  if(digits.length>=4)lines.push(L.heading+'：'+digits.slice(0,4));
+  if(digits.length>=6)lines.push(L.sub+'：'+digits.slice(0,6));
+  lines.push(digits.length>=10?L.full:L.short);
+  out.textContent=lines.join('\n');return;
+ }
+ var low=v.toLowerCase(),hits=[];
+ Object.keys(KW).forEach(function(k){if(low.indexOf(k)>=0)KW[k].forEach(function(n){if(hits.indexOf(n)<0)hits.push(n)})});
+ CH.forEach(function(name,i){if(v&&name.toLowerCase().indexOf(low)>=0&&hits.indexOf(i+1)<0)hits.push(i+1)});
+ if(!hits.length){out.textContent=L.kwNone;return;}
+ out.textContent=L.kwHit+'\n'+hits.slice(0,8).map(function(n){return L.chapter.replace('{n}',n)+'：'+CH[n-1]}).join('\n');
+}
+q('[data-tt="hsbtn"]').addEventListener('click',hs);
+q('[data-tt="hsinput"]').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();hs()}});
+var scen=q('[data-tt="scen"]');
+function renderCheck(){
+ var items=JSON.parse(scen.options[scen.selectedIndex].getAttribute('data-items'));
+ var ul=q('[data-tt="check"]');ul.innerHTML='';
+ items.forEach(function(t){var li=document.createElement('li'),lab=document.createElement('label'),
+  cb=document.createElement('input'),sp=document.createElement('span');
+  cb.type='checkbox';cb.setAttribute('data-tt-check','');sp.textContent=t;
+  lab.appendChild(cb);lab.appendChild(sp);li.appendChild(lab);ul.appendChild(li);
+  cb.addEventListener('change',prog);});
+ prog();
+}
+function prog(){
+ var boxes=qa('[data-tt-check]'),done=boxes.filter(function(x){return x.checked}).length;
+ q('[data-tt="progbar"]').style.width=(boxes.length?done/boxes.length*100:0)+'%';
+ q('[data-tt="progtext"]').textContent=L.prog.replace('{a}',done).replace('{b}',boxes.length);
+}
+scen.addEventListener('change',renderCheck);renderCheck();
+q('[data-tt="copymiss"]').addEventListener('click',function(){
+ var miss=qa('[data-tt-check]').filter(function(x){return !x.checked})
+  .map(function(x){return x.parentNode.querySelector('span').textContent});
+ var t=miss.length?L.missing+'\n'+miss.map(function(x){return '- '+x}).join('\n'):L.allDone;
+ if(navigator.clipboard)navigator.clipboard.writeText(t);
+ q('[data-tt="checkstatus"]').textContent=miss.length?L.copiedMiss:L.allDone;});
+q('[data-tt="resetcheck"]').addEventListener('click',renderCheck);
+})();
+</script>
 </section>
+
 <section class="rd2-sec"><div class="wrap"><h2>Industry documents and fee boundaries</h2><table class="lib-table"><tr><th>Item</th><th>Basis</th></tr><tr><td>Core documents</td><td>Customs declarations, input invoices, receipts</td></tr><tr><td>Fee boundary</td><td>Export refunds are separate from general-taxpayer bookkeeping fees</td></tr><tr><td>Deadlines</td><td>By filing period in the <a href="../../tax-calendar/">tax compliance calendar</a>, missing items listed in advance</td></tr><tr><td>Related services</td><td><a href="../../bookkeeping/">Bookkeeping</a> · <a href="../../tax/">Tax filing</a> · <a href="../../pricing/">Pricing</a></td></tr></table></div></section><section class="tx-faq"><div class="wrap">
 <h2>Frequently asked questions</h2>
 <details><summary>How do trading and manufacturing exporters differ?</summary><p>Trading companies exporting purchased goods use the exempt-refund method; manufacturers exporting self-produced goods use the exempt-credit-refund method. We confirm company type and goods source first, then calculate accordingly.</p></details><details><summary>What does a first refund require?</summary><p>Actual operating address matching the registered address, with premises, staff and goods in place; business licence, customs and refund registrations, contracts, declarations, invoices and FX receipts prepared to a checklist for tax and customs inspections.</p></details><details><summary>Can we file before FX is received?</summary><p>Handled under current rules and your tax authority’s requirements: filing once documents are complete, outstanding receipts listed and followed up, receipts archived when received. The basis is confirmed item by item before filing.</p></details><details><summary>HS code or refund rate changed — which applies?</summary><p>The code and rate in force on the export date. Declaration codes, invoice descriptions and actual goods must correspond; old codes and rates are not carried over, and classification disputes are settled before filing.</p></details><details><summary>Can you handle refunds only, without bookkeeping?</summary><p>Yes. Provide your books and documents and we check and file on the same basis; combined bookkeeping and refunds draw data directly from monthly books, so gaps surface earlier.</p></details>
