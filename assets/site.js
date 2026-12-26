@@ -2,11 +2,36 @@
 (function () {
   var links = document.getElementById('navLinks');
   var burger = document.getElementById('burger');
+  var closeMenu = function () {};
   if (burger && links) {
+    var en = document.documentElement.lang === 'en';
+    var syncBurger = function () {
+      var open = links.classList.contains('open');
+      burger.textContent = open ? (en ? 'Close' : '关闭') : (en ? 'Menu' : '菜单');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    closeMenu = function () {
+      if (!links.classList.contains('open')) return;
+      links.classList.remove('open');
+      links.querySelectorAll('.drop.open').forEach(function (d) { d.classList.remove('open'); });
+      syncBurger();
+    };
+    syncBurger();
     burger.addEventListener('click', function () {
       links.classList.toggle('open');
-      var en = document.documentElement.lang === 'en';
-      burger.textContent = links.classList.contains('open') ? (en ? 'Close' : '关闭') : (en ? 'Menu' : '菜单');
+      if (!links.classList.contains('open')) {
+        links.querySelectorAll('.drop.open').forEach(function (d) { d.classList.remove('open'); });
+      }
+      syncBurger();
+    });
+    // 手机端：点菜单和按钮以外的地方，菜单缩回
+    document.addEventListener('click', function (e) {
+      if (!links.classList.contains('open')) return;
+      if (links.contains(e.target) || burger.contains(e.target)) return;
+      closeMenu();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeMenu();
     });
   }
   // 移动端：先展开「服务」子菜单再进页面
@@ -21,10 +46,16 @@
     });
   });
   document.querySelectorAll('#navLinks a').forEach(function (a) {
-    a.addEventListener('click', function () {
-      if (links && !narrow.matches) links.classList.remove('open');
+    a.addEventListener('click', function (e) {
+      // 移动端首点展开子菜单（已 preventDefault）时不关；点具体链接后关菜单
+      if (e.defaultPrevented) return;
+      closeMenu();
     });
   });
+  // 转到桌面宽度时复位，避免菜单状态残留
+  var onNarrowChange = function (e) { if (!e.matches) closeMenu(); };
+  if (narrow.addEventListener) narrow.addEventListener('change', onNarrowChange);
+  else if (narrow.addListener) narrow.addListener(onNarrowChange);
   // FAQ 手风琴
   document.addEventListener('click', function (e) {
     var q = e.target.closest && e.target.closest('.faq-q');
