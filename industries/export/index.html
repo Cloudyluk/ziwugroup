@@ -125,36 +125,6 @@
 @media(max-width:820px){.fx-sec .fx-grid{grid-template-columns:1fr}.fx-form,.fx-result{padding:26px 22px}.fx-main{font-size:27px}}
 @media(max-width:560px){.fx-row{grid-template-columns:1fr}.fx-row.fx-pair{grid-template-columns:1fr}.fx-swap{justify-self:center;transform:rotate(90deg)}}
 
-.fx-chart{margin-top:34px;border:1px solid var(--line);background:var(--paper);padding:30px 32px 24px}
-.fx-chart-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap}
-.fx-chart h3{font-size:24px;margin:0 0 6px;color:var(--ink)}
-.fx-chart-sub{font-size:14px;color:var(--grey);margin:0;line-height:1.7}
-.fx-chart-ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.fx-chart-ctl select{height:44px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:15px;padding:0 12px;border-radius:2px}
-.fx-range{display:flex;border:1px solid var(--line);border-radius:2px;overflow:hidden}
-.fx-range button{height:44px;padding:0 16px;border:0;background:#fff;color:var(--ink-2);font-size:14px;font-weight:700;cursor:pointer}
-.fx-range button.on{background:var(--red);color:#fff}
-.fx-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);margin:22px 0 6px;background:#fff}
-.fx-stat{padding:16px 18px;border-right:1px solid var(--line)}
-.fx-stat:last-child{border-right:0}
-.fx-stat span{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--grey);margin-bottom:6px}
-.fx-stat b{font-size:21px;color:var(--ink);font-weight:700}
-.fx-stat b.up{color:#A2312C}.fx-stat b.down{color:#2E7D5B}
-.fx-stat small{display:block;font-size:12px;color:var(--grey);margin-top:3px}
-.fx-svgwrap{position:relative;margin-top:10px}
-.fx-svgwrap svg{display:block;width:100%;height:auto;min-height:180px}
-.fx-tip{position:absolute;pointer-events:none;background:#1C2A31;color:#F7F4ED;font-size:13px;line-height:1.5;padding:7px 11px;border-radius:2px;transform:translate(-50%,-115%);white-space:nowrap;display:none;z-index:2}
-.fx-chart-status{font-size:14px;color:var(--grey);margin:12px 0 0;min-height:21px}
-.fx-chart-status a{color:var(--red)}
-.fx-table{margin-top:14px}
-.fx-table summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--ink-2);padding:6px 0}
-.fx-table .fx-twrap{max-height:320px;overflow:auto;border:1px solid var(--line);margin-top:8px;background:#fff}
-.fx-table table{width:100%;border-collapse:collapse;font-size:14px}
-.fx-table th,.fx-table td{padding:8px 14px;text-align:right;border-bottom:1px solid var(--line);color:var(--ink)}
-.fx-table th:first-child,.fx-table td:first-child{text-align:left}
-.fx-table th{position:sticky;top:0;background:var(--bone);font-size:12px;letter-spacing:.06em;color:var(--ink-2)}
-.fx-table td.up{color:#A2312C}.fx-table td.down{color:#2E7D5B}
-@media(max-width:820px){.fx-chart{padding:24px 18px 18px}.fx-stats{grid-template-columns:1fr 1fr}.fx-stat{border-bottom:1px solid var(--line)}.fx-stat:nth-child(2){border-right:0}.fx-stat:nth-child(3),.fx-stat:nth-child(4){border-bottom:0}}
 </style><style>
 .tt-tabs{display:flex;gap:0;border:1px solid var(--line);border-bottom:0;background:var(--paper);flex-wrap:wrap}
 .tt-tab{flex:1 1 180px;height:54px;border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink-2);font-size:16px;font-weight:700;cursor:pointer}
@@ -198,7 +168,7 @@
 @media(max-width:560px){.tt-row{grid-template-columns:1fr}.tt-tab{flex-basis:100%;border-right:0;border-bottom:1px solid var(--line)}}
 .tt-tool-h{font-size:26px;margin:0 0 8px;color:var(--ink)}.tt-panel .fx-grid{margin-top:18px}@media(max-width:900px){.tt-tab{flex-basis:calc(50% - 1px);border-bottom:1px solid var(--line)}}</style><div class="wrap">
 <h2>外贸小工具</h2>
-<p class="rd2-sub">汇率换算与中间价走势、退税测算、编码定位、单证清单都在一处。点击页签切换小工具，结果可复制带走。</p>
+<p class="rd2-sub">汇率换算、退税测算、编码定位、单证清单都在一处。点击页签切换小工具，结果可复制带走。</p>
 <div class="tt-tabs" role="tablist">
 <button type="button" class="tt-tab on" data-tt-tab="fx">汇率换算</button>
 <button type="button" class="tt-tab" data-tt-tab="calc">退税测算</button>
@@ -227,19 +197,6 @@
 <div class="fx-quick"><table><tr><th>原币金额</th><th>折合目标币</th></tr><tr><td data-fx-q="100">100</td><td data-fx-qv="100">—</td></tr><tr><td data-fx-q="1000">1,000</td><td data-fx-qv="1000">—</td></tr><tr><td data-fx-q="10000">10,000</td><td data-fx-qv="10000">—</td></tr><tr><td data-fx-q="100000">100,000</td><td data-fx-qv="100000">—</td></tr></table></div>
 </div></div>
 <p class="fx-note"><b>口径：</b>参考汇率取欧洲央行公布数据（经 Frankfurter 接口），工作日更新，不是银行成交价。报价与收汇测算可用本工具估算；记账、报关与退税折算以交易日中国人民银行公布的人民币汇率中间价及主管机关要求为准，实际结汇以银行牌价为准。</p>
-<div class="fx-chart" data-fx-chart>
-<div class="fx-chart-head"><div><h3>人民币汇率中间价走势</h3><p class="fx-chart-sub">中国人民银行授权中国外汇交易中心每个交易日 9:15 公布。选币种看近一个月变化，折线按公布日连接，周末与节假日不公布。</p></div>
-<div class="fx-chart-ctl"><select data-fxc="pair" aria-label="人民币汇率中间价走势"><option value="USD/CNY" selected>USD/CNY · 1 美元对人民币</option><option value="EUR/CNY">EUR/CNY · 1 欧元对人民币</option><option value="100JPY/CNY">100JPY/CNY · 100 日元对人民币</option><option value="HKD/CNY">HKD/CNY · 1 港元对人民币</option><option value="GBP/CNY">GBP/CNY · 1 英镑对人民币</option><option value="AUD/CNY">AUD/CNY · 1 澳元对人民币</option><option value="NZD/CNY">NZD/CNY · 1 新西兰元对人民币</option><option value="SGD/CNY">SGD/CNY · 1 新加坡元对人民币</option><option value="CHF/CNY">CHF/CNY · 1 瑞士法郎对人民币</option><option value="CAD/CNY">CAD/CNY · 1 加拿大元对人民币</option><option value="CNY/MOP">CNY/MOP · 人民币 1 元对澳门元</option><option value="CNY/MYR">CNY/MYR · 人民币 1 元对马来西亚林吉特</option><option value="CNY/RUB">CNY/RUB · 人民币 1 元对俄罗斯卢布</option><option value="CNY/ZAR">CNY/ZAR · 人民币 1 元对南非兰特</option><option value="CNY/KRW">CNY/KRW · 人民币 1 元对韩元</option><option value="CNY/AED">CNY/AED · 人民币 1 元对阿联酋迪拉姆</option><option value="CNY/SAR">CNY/SAR · 人民币 1 元对沙特里亚尔</option><option value="CNY/HUF">CNY/HUF · 人民币 1 元对匈牙利福林</option><option value="CNY/PLN">CNY/PLN · 人民币 1 元对波兰兹罗提</option><option value="CNY/DKK">CNY/DKK · 人民币 1 元对丹麦克朗</option><option value="CNY/SEK">CNY/SEK · 人民币 1 元对瑞典克朗</option><option value="CNY/NOK">CNY/NOK · 人民币 1 元对挪威克朗</option><option value="CNY/TRY">CNY/TRY · 人民币 1 元对土耳其里拉</option><option value="CNY/MXN">CNY/MXN · 人民币 1 元对墨西哥比索</option><option value="CNY/THB">CNY/THB · 人民币 1 元对泰铢</option></select>
-<div class="fx-range" role="group"><button type="button" data-fxc-days="31" class="on">近 1 月</button><button type="button" data-fxc-days="92">近 3 月</button><button type="button" data-fxc-days="183">近 6 月</button></div></div></div>
-<div class="fx-stats"><div class="fx-stat"><span>最新中间价</span><b data-fxc="latest">6.7004</b><small data-fxc="latest-date">2026-12-25 · USD/CNY</small></div>
-<div class="fx-stat"><span>区间变化</span><b data-fxc="chg">↓ -0.11%</b><small data-fxc="chg-sub">2026-11-27 6.7075 → 2026-12-25 6.7004</small></div>
-<div class="fx-stat"><span>区间最高</span><b data-fxc="hi">6.7088</b><small data-fxc="hi-date">2026-12-11</small></div>
-<div class="fx-stat"><span>区间最低</span><b data-fxc="lo">6.7004</b><small data-fxc="lo-date">2026-12-25</small></div></div>
-<div class="fx-svgwrap"><div class="fx-tip" data-fxc="tip"></div><svg data-fxc="svg" viewBox="0 0 960 340" role="img" aria-label="人民币汇率中间价走势"><line x1="76" y1="298.0" x2="936" y2="298.0" stroke="#E3DDD0" stroke-width="1"/><text x="66" y="302.0" text-anchor="end" font-size="13" fill="#8A9499">6.698888</text><line x1="76" y1="230.00000000001057" x2="936" y2="230.00000000001057" stroke="#E3DDD0" stroke-width="1"/><text x="66" y="234.00000000001057" text-anchor="end" font-size="13" fill="#8A9499">6.701744</text><line x1="76" y1="162.0" x2="936" y2="162.0" stroke="#E3DDD0" stroke-width="1"/><text x="66" y="166.0" text-anchor="end" font-size="13" fill="#8A9499">6.7046</text><line x1="76" y1="93.99999999998943" x2="936" y2="93.99999999998943" stroke="#E3DDD0" stroke-width="1"/><text x="66" y="97.99999999998943" text-anchor="end" font-size="13" fill="#8A9499">6.707456</text><line x1="76" y1="26.0" x2="936" y2="26.0" stroke="#E3DDD0" stroke-width="1"/><text x="66" y="30.0" text-anchor="end" font-size="13" fill="#8A9499">6.710312</text><polygon points="76,298 76.0,93.0 119.0,81.0 162.0,107.2 205.0,83.4 248.0,147.7 291.0,152.5 334.0,97.7 377.0,123.9 420.0,78.7 463.0,145.3 506.0,62.0 549.0,135.8 592.0,114.4 635.0,126.3 678.0,64.4 721.0,128.7 764.0,73.9 807.0,128.7 850.0,78.7 893.0,176.3 936.0,262.0 936,298" fill="rgba(162,49,44,.08)"/><polyline points="76.0,93.0 119.0,81.0 162.0,107.2 205.0,83.4 248.0,147.7 291.0,152.5 334.0,97.7 377.0,123.9 420.0,78.7 463.0,145.3 506.0,62.0 549.0,135.8 592.0,114.4 635.0,126.3 678.0,64.4 721.0,128.7 764.0,73.9 807.0,128.7 850.0,78.7 893.0,176.3 936.0,262.0" fill="none" stroke="#A2312C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle data-i="0" cx="76.0" cy="93.0" r="3.5" fill="#fff" stroke="#A2312C" stroke-width="2" style="cursor:pointer"><title>2026-11-27 · 6.7075</title></circle><circle data-i="1" cx="119.0" cy="81.0" r="3.5" fill="#fff" stroke="#A2312C" stroke-width="2" style="cursor:pointer"><title>2026-11-30 · 6.7080</title></circle><circle data-i="2" cx="162.0" cy="107.2" r="3.5" fill="#fff" stroke="#A2312C" stroke-width="2" style="cursor:pointer"><title>2026-12-01 · 6.7069</title></circle><circle data-i="3" cx="205.0" cy="83.4" r="3.5" fill="#fff" stroke="#A2312C" stroke-width="2" style="cursor:pointer"><title>2026-12-02 · 6.7079</title></circle><circle data-i="4" cx="248.0" cy="147.7" r="3.5" fill="#fff" stroke="#A2312C" stroke-width="2" style="cursor:pointer"><title>2026-12-03 · 6.7052</title></circle><circle data-i="5" cx="291.0" cy="152.5" r="3.5" fill="#fff" stroke="#A2312C" stroke-width="2" style="cursor:pointer"><title>2026-12-04 · 6.7050</title></circle><circle data-i="6" cx="334.0" cy="97.7" r="3.5" fill="#fff" stroke="#A2312C" stroke-width="2" style="cursor:pointer"><title>2026-12-07 · 6.7073</title></circle><circle data-i="7" cx="377.0" cy="123.9" r="3.5" fill="#fff" stroke="#A2312C" stroke-width="2" style="cursor:pointer"><title>2026-12-08 · 6.7062</title></circle><circle data-i="8" cx="420.0" cy="78.7" r="3.5" fill="#fff" stroke="#A2312C" stroke-width="2" style="cursor:pointer"><title>2026-12-09 · 6.7081</title></circle><circle data-i="9" cx="463.0" cy="145.3" r="3.5" fill="#fff" stroke="#A2312C" stroke-width="2" style="cursor:pointer"><title>2026-12-10 · 6.7053</title></circle><circle data-i="10" cx="506.0" cy="62.0" r="3.5" fill="#fff" stroke="#A2312C" stroke-width="2" style="cursor:pointer"><title>2026-12-11 · 6.7088</title></circle><circle data-i="11" cx="549.0" cy="135.8" r="3.5" fill="#fff" stroke="#A2312C" stroke-width="2" style="cursor:pointer"><title>2026-12-14 · 6.7057</title></circle><circle data-i="12" cx="592.0" cy="114.4" r="3.5" fill="#fff" stroke="#A2312C" stroke-width="2" style="cursor:pointer"><title>2026-12-15 · 6.7066</title></circle><circle data-i="13" cx="635.0" cy="126.3" r="3.5" fill="#fff" stroke="#A2312C" stroke-width="2" style="cursor:pointer"><title>2026-12-16 · 6.7061</title></circle><circle data-i="14" cx="678.0" cy="64.4" r="3.5" fill="#fff" stroke="#A2312C" stroke-width="2" style="cursor:pointer"><title>2026-12-17 · 6.7087</title></circle><circle data-i="15" cx="721.0" cy="128.7" r="3.5" fill="#fff" stroke="#A2312C" stroke-width="2" style="cursor:pointer"><title>2026-12-18 · 6.7060</title></circle><circle data-i="16" cx="764.0" cy="73.9" r="3.5" fill="#fff" stroke="#A2312C" stroke-width="2" style="cursor:pointer"><title>2026-12-21 · 6.7083</title></circle><circle data-i="17" cx="807.0" cy="128.7" r="3.5" fill="#fff" stroke="#A2312C" stroke-width="2" style="cursor:pointer"><title>2026-12-22 · 6.7060</title></circle><circle data-i="18" cx="850.0" cy="78.7" r="3.5" fill="#fff" stroke="#A2312C" stroke-width="2" style="cursor:pointer"><title>2026-12-23 · 6.7081</title></circle><circle data-i="19" cx="893.0" cy="176.3" r="3.5" fill="#fff" stroke="#A2312C" stroke-width="2" style="cursor:pointer"><title>2026-12-24 · 6.7040</title></circle><circle data-i="20" cx="936.0" cy="262.0" r="5" fill="#A2312C" stroke="#A2312C" stroke-width="2" style="cursor:pointer"><title>2026-12-25 · 6.7004</title></circle><text x="76.0" y="326" text-anchor="start" font-size="13" fill="#8A9499">2026-11-27</text><text x="506.0" y="326" text-anchor="middle" font-size="13" fill="#8A9499">2026-12-11</text><text x="936.0" y="326" text-anchor="end" font-size="13" fill="#8A9499">2026-12-25</text></svg></div>
-<p class="fx-chart-status" data-fxc="status" aria-live="polite">正在收集中间价数据…</p>
-<details class="fx-table"><summary>逐日中间价表</summary><div class="fx-twrap"><table><thead><tr><th>公布日期</th><th>中间价</th><th>较前一公布日</th></tr></thead><tbody data-fxc="tbody"><tr><td>2026-12-25</td><td>6.7004</td><td class="down">↓ -0.0036</td></tr><tr><td>2026-12-24</td><td>6.7040</td><td class="down">↓ -0.0041</td></tr><tr><td>2026-12-23</td><td>6.7081</td><td class="up">↑ +0.0021</td></tr><tr><td>2026-12-22</td><td>6.7060</td><td class="down">↓ -0.0023</td></tr><tr><td>2026-12-21</td><td>6.7083</td><td class="up">↑ +0.0023</td></tr><tr><td>2026-12-18</td><td>6.7060</td><td class="down">↓ -0.0027</td></tr><tr><td>2026-12-17</td><td>6.7087</td><td class="up">↑ +0.0026</td></tr><tr><td>2026-12-16</td><td>6.7061</td><td class="down">↓ -0.0005</td></tr><tr><td>2026-12-15</td><td>6.7066</td><td class="up">↑ +0.0009</td></tr><tr><td>2026-12-14</td><td>6.7057</td><td class="down">↓ -0.0031</td></tr><tr><td>2026-12-11</td><td>6.7088</td><td class="up">↑ +0.0035</td></tr><tr><td>2026-12-10</td><td>6.7053</td><td class="down">↓ -0.0028</td></tr><tr><td>2026-12-09</td><td>6.7081</td><td class="up">↑ +0.0019</td></tr><tr><td>2026-12-08</td><td>6.7062</td><td class="down">↓ -0.0011</td></tr><tr><td>2026-12-07</td><td>6.7073</td><td class="up">↑ +0.0023</td></tr><tr><td>2026-12-04</td><td>6.7050</td><td class="down">↓ -0.0002</td></tr><tr><td>2026-12-03</td><td>6.7052</td><td class="down">↓ -0.0027</td></tr><tr><td>2026-12-02</td><td>6.7079</td><td class="up">↑ +0.001</td></tr><tr><td>2026-12-01</td><td>6.7069</td><td class="down">↓ -0.0011</td></tr><tr><td>2026-11-30</td><td>6.7080</td><td class="up">↑ +0.0005</td></tr><tr><td>2026-11-27</td><td>6.7075</td><td class="">—</td></tr></tbody></table></div></details>
-<p class="fx-note">数据来源：中国货币网（中国外汇交易中心）人民币汇率中间价。中间价为基准价，不是银行成交价；记账、报关与退税折算以交易日中间价及主管机关要求为准。</p>
-</div>
 </div>
 <div class="tt-panel" data-tt-panel="calc" hidden>
 <div class="tt-grid"><div>
@@ -273,7 +230,7 @@
 </div>
 </div>
 <script>(function(){var root=document.currentScript.closest('[data-fx-converter]');if(!root)return;
-var L={"loading":"正在获取参考汇率…","manual":"已按手动填写的汇率计算。","keep": "刷新最新中间价失败，先显示已收集数据（截至 {b}）；每个交易日 9:15 后打开页面会自动更新。", "fail":"参考汇率获取失败，请按银行牌价手动填写汇率一栏。","same":"原币与目标币相同，汇率为 1。","need":"请填写金额与汇率。","range":"波动预留区间","src":"参考汇率日期","copied":"结果已复制。","locale":"zh-CN"};
+var L={"loading":"正在获取参考汇率…","manual":"已按手动填写的汇率计算。","fail":"参考汇率获取失败，请按银行牌价手动填写汇率一栏。","same":"原币与目标币相同，汇率为 1。","need":"请填写金额与汇率。","range":"波动预留区间","src":"参考汇率日期","copied":"结果已复制。","locale":"zh-CN"};
 function q(n){return root.querySelector('[data-fx="'+n+'"]');}
 var amount=q('amount'),from=q('from'),to=q('to'),date=q('date'),rate=q('rate'),buffer=q('buffer'),status=q('status'),main=q('main'),lines=q('lines');
 var nf=new Intl.NumberFormat(L.locale,{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -303,109 +260,6 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
 else{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}ta.remove();}});
 date.max=new Date().toISOString().slice(0,10);fetchRate();})();</script>
 
-<script>(function(){var box=document.querySelector('[data-fx-chart]');if(!box)return;
-var L={"locale": "zh-CN", "loading": "正在收集中间价数据…", "snap": "显示已收集的近一个月中间价（截至 2026-12-25），正在向中国货币网刷新最新数据…", "done": "已收集 {n} 个公布日中间价（{a} 至 {b}），点折线上的圆点看逐日数值。", "fail": "中间价数据获取失败，请稍后刷新，或到<a href=\"https://www.chinamoney.com.cn/\" target=\"_blank\" rel=\"noopener noreferrer\">中国货币网</a>查询。"};
-function q(n){return box.querySelector('[data-fxc="'+n+'"]');}
-var pair=q('pair'),svg=q('svg'),tip=q('tip'),status=q('status'),tbody=q('tbody');
-var SNAP=[["2026-11-27", "6.7075"], ["2026-11-30", "6.7080"], ["2026-12-01", "6.7069"], ["2026-12-02", "6.7079"], ["2026-12-03", "6.7052"], ["2026-12-04", "6.7050"], ["2026-12-07", "6.7073"], ["2026-12-08", "6.7062"], ["2026-12-09", "6.7081"], ["2026-12-10", "6.7053"], ["2026-12-11", "6.7088"], ["2026-12-14", "6.7057"], ["2026-12-15", "6.7066"], ["2026-12-16", "6.7061"], ["2026-12-17", "6.7087"], ["2026-12-18", "6.7060"], ["2026-12-21", "6.7083"], ["2026-12-22", "6.7060"], ["2026-12-23", "6.7081"], ["2026-12-24", "6.7040"], ["2026-12-25", "6.7004"]];
-var days=31,seq=0;
-function fmt(v){return Number(v).toLocaleString(L.locale,{maximumSignificantDigits:8});}
-function dstr(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-function draw(rows){
- var W=960,H=340,pl=76,pr=24,pt=26,pb=42,iw=W-pl-pr,ih=H-pt-pb;
- var vals=rows.map(function(r){return r.v;});
- var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals),pad=(mx-mn)*0.18||mx*0.001||0.01;
- mn-=pad;mx+=pad;
- function X(i){return pl+iw*(rows.length===1?0.5:i/(rows.length-1));}
- function Y(v){return pt+ih*(1-(v-mn)/(mx-mn));}
- var s='';
- for(var g=0;g<=4;g++){var gv=mn+(mx-mn)*g/4,gy=Y(gv);
-  s+='<line x1="'+pl+'" y1="'+gy+'" x2="'+(W-pr)+'" y2="'+gy+'" stroke="#E3DDD0" stroke-width="1"/>';
-  s+='<text x="'+(pl-10)+'" y="'+(gy+4)+'" text-anchor="end" font-size="13" fill="#8A9499">'+fmt(gv)+'</text>';}
- var pts=rows.map(function(r,i){return X(i).toFixed(1)+','+Y(r.v).toFixed(1);}).join(' ');
- s+='<polygon points="'+pl+','+(pt+ih)+' '+pts+' '+(W-pr)+','+(pt+ih)+'" fill="rgba(162,49,44,.08)"/>';
- s+='<polyline points="'+pts+'" fill="none" stroke="#A2312C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
- rows.forEach(function(r,i){
-  s+='<circle data-i="'+i+'" cx="'+X(i).toFixed(1)+'" cy="'+Y(r.v).toFixed(1)+'" r="'+(i===rows.length-1?5:3.5)+'" fill="'+(i===rows.length-1?'#A2312C':'#fff')+'" stroke="#A2312C" stroke-width="2" style="cursor:pointer"><title>'+r.date+' · '+r.raw+'</title></circle>';});
- var tickIdx=[0,Math.floor((rows.length-1)/2),rows.length-1];
- tickIdx.forEach(function(i,ti){var anchor=ti===0?'start':(ti===2?'end':'middle');
-  s+='<text x="'+X(i)+'" y="'+(H-14)+'" text-anchor="'+anchor+'" font-size="13" fill="#8A9499">'+rows[i].date+'</text>';});
- svg.innerHTML=s;
- svg.querySelectorAll('circle').forEach(function(c){
-  function show(){var r=rows[+c.getAttribute('data-i')];var rect=svg.getBoundingClientRect();
-   tip.textContent=r.date+' · '+pair.value+' '+r.raw;tip.style.display='block';
-   tip.style.left=(parseFloat(c.getAttribute('cx'))/W*rect.width)+'px';
-   tip.style.top=(parseFloat(c.getAttribute('cy'))/H*rect.height)+'px';}
-  c.addEventListener('mouseenter',show);c.addEventListener('click',show);
-  c.addEventListener('mouseleave',function(){tip.style.display='none';});});
-}
-function render(rows){
- draw(rows);
- var first=rows[0],last=rows[rows.length-1];
- var hi=rows.reduce(function(a,b){return b.v>a.v?b:a;}),lo=rows.reduce(function(a,b){return b.v<a.v?b:a;});
- q('latest').textContent=last.raw;q('latest-date').textContent=last.date+' · '+pair.value;
- var pct=(last.v/first.v-1)*100,chg=q('chg');
- chg.textContent=(pct>0?'↑ +':(pct<0?'↓ ':'') )+pct.toFixed(2)+'%';
- chg.className=pct>0?'up':(pct<0?'down':'');
- q('chg-sub').textContent=first.date+' '+first.raw+' → '+last.date+' '+last.raw;
- q('hi').textContent=hi.raw;q('hi-date').textContent=hi.date;
- q('lo').textContent=lo.raw;q('lo-date').textContent=lo.date;
- var html='';
- for(var i=rows.length-1;i>=0;i--){var r=rows[i],dcell='—',cls='';
-  if(i>0){var dv=r.v-rows[i-1].v;cls=dv>0?'up':(dv<0?'down':'');
-   dcell=(dv>0?'↑ +':(dv<0?'↓ ':''))+fmt(dv);}
-  html+='<tr><td>'+r.date+'</td><td>'+r.raw+'</td><td class="'+cls+'">'+dcell+'</td></tr>';}
- tbody.innerHTML=html;
- status.textContent=L.done.replace('{n}',rows.length).replace('{a}',first.date).replace('{b}',last.date);
-}
-var renderedKey='',lastRows=null;
-function cacheGet(k){try{var c=JSON.parse(localStorage.getItem('ziwu-fxc-v2:'+k)||'null');
- if(c&&c.rows&&c.rows.length>=2)return c;}catch(e){}return null;}
-function cacheSet(k,rows){try{localStorage.setItem('ziwu-fxc-v2:'+k,JSON.stringify({t:Date.now(),rows:rows}));}catch(e){}}
-function beijingToday(){var n=new Date(),b=new Date(n.getTime()+(n.getTimezoneOffset()+480)*60000);
- return new Date(b.getFullYear(),b.getMonth(),b.getDate());}
-function load(){
- var my=++seq,key=pair.value+'|'+days,have=false;
- var cached=cacheGet(key);
- if(cached){render(cached.rows);renderedKey=key;lastRows=cached.rows;have=true;}
- else if(pair.value==='USD/CNY'){var snap=SNAP.map(function(r){return{date:r[0],raw:r[1],v:parseFloat(r[1])};});
-  render(snap);renderedKey=key;lastRows=snap;have=true;status.textContent=L.snap;}
- if(!have)status.textContent=L.loading;
- var end=beijingToday(),start=new Date(end.getTime()-days*864e5);
- var url='https://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate='+dstr(start)+'&endDate='+dstr(end)+'&currency='+encodeURIComponent(pair.value)+'&pageNum=1&pageSize=200';
- function attempt(n){
-  var ctl=('AbortController' in window)?new AbortController():null;
-  var timer=ctl?setTimeout(function(){ctl.abort();},8000):null;
-  fetch(url,ctl?{signal:ctl.signal}:undefined).then(function(res){if(timer)clearTimeout(timer);
-   if(!res.ok)throw new Error(res.status);return res.json();}).then(function(data){
-   if(my!==seq)return;
-   var rec=(data&&data.records)||[];
-   var rows=rec.map(function(r){return{date:r.date,raw:String(r.values[0]),v:parseFloat(r.values[0])};})
-    .filter(function(r){return r.date&&r.v>0;}).reverse();
-   if(rows.length<2)throw new Error('few');
-   cacheSet(key,rows);renderedKey=key;lastRows=rows;render(rows);
-  }).catch(function(){if(timer)clearTimeout(timer);if(my!==seq)return;
-   if(n<2){setTimeout(function(){if(my===seq)attempt(n+1);},n===0?1500:4000);return;}
-   if(have&&lastRows){status.textContent=L.keep.replace('{b}',lastRows[lastRows.length-1].date);}
-   else{status.innerHTML=L.fail;}});
- }
- attempt(0);
-}
-document.querySelectorAll('[data-tt-tab="fx"]').forEach(function(b){
- b.addEventListener('click',function(){if(!svg.innerHTML.trim()||renderedKey!==pair.value+'|'+days)load();});});
-pair.addEventListener('change',load);
-box.querySelectorAll('[data-fxc-days]').forEach(function(b){b.addEventListener('click',function(){
- box.querySelectorAll('[data-fxc-days]').forEach(function(x){x.classList.remove('on');});
- b.classList.add('on');days=+b.getAttribute('data-fxc-days');load();});});
-var root=document.querySelector('[data-fx-converter]');
-if(root){var from=root.querySelector('[data-fx="from"]'),to=root.querySelector('[data-fx="to"]');
- function sync(){var other=from.value==='CNY'?to.value:(to.value==='CNY'?from.value:null);if(!other)return;
-  var codes=Array.prototype.map.call(pair.options,function(o){return o.value;});
-  var cand=[other+'/CNY','100'+other+'/CNY','CNY/'+other];
-  for(var i=0;i<cand.length;i++){if(codes.indexOf(cand[i])>=0){if(pair.value!==cand[i]){pair.value=cand[i];load();}return;}}}
- if(from&&to){from.addEventListener('change',sync);to.addEventListener('change',sync);}}
-load();})();
-</script>
 <script>
 (function(){
 var root=document.querySelector('[data-trade-tools]');if(!root)return;
