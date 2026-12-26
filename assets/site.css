@@ -2693,10 +2693,11 @@ header.nav .mega-pane{width:100%;box-sizing:border-box;padding:20px 24px 24px;co
   .hm-big-bal>div{display:flex!important;flex-wrap:wrap!important;gap:4px 8px!important;align-items:baseline!important;margin-bottom:8px!important}
 }
 
-/* industry photo under title left */
-.ind-hero-img{margin:28px 0 0}
-.ind-hero-img img{aspect-ratio:4/3;border-radius:20px}
-@media(max-width:700px){.ind-hero-img{margin-top:24px}}
+/* industry photo under title left: single, coordinated size */
+.ind-hero-img{margin:24px 0 0;max-width:540px}
+.ind-hero-img img{aspect-ratio:16/10;border-radius:16px}
+.ind-hero-img figcaption{margin-top:10px;font-size:13.5px}
+@media(max-width:700px){.ind-hero-img{margin-top:20px;max-width:none}.ind-hero-img img{aspect-ratio:16/10;border-radius:14px}}
 
 /* ---------- button text + centering fix 2026-12-25: all widths ----------
    Root cause: .tx-hero-shot p a / .smb-hero p a (0,1,2) beat .consult-btn (0,1,0),
