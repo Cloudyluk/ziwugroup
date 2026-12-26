@@ -124,6 +124,37 @@
 .fx-note b{color:var(--red)}
 @media(max-width:820px){.fx-sec .fx-grid{grid-template-columns:1fr}.fx-form,.fx-result{padding:26px 22px}.fx-main{font-size:27px}}
 @media(max-width:560px){.fx-row{grid-template-columns:1fr}.fx-row.fx-pair{grid-template-columns:1fr}.fx-swap{justify-self:center;transform:rotate(90deg)}}
+
+.fx-chart{margin-top:34px;border:1px solid var(--line);background:var(--paper);padding:30px 32px 24px}
+.fx-chart-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.fx-chart h3{font-size:24px;margin:0 0 6px;color:var(--ink)}
+.fx-chart-sub{font-size:14px;color:var(--grey);margin:0;line-height:1.7}
+.fx-chart-ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fx-chart-ctl select{height:44px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:15px;padding:0 12px;border-radius:2px}
+.fx-range{display:flex;border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.fx-range button{height:44px;padding:0 16px;border:0;background:#fff;color:var(--ink-2);font-size:14px;font-weight:700;cursor:pointer}
+.fx-range button.on{background:var(--red);color:#fff}
+.fx-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);margin:22px 0 6px;background:#fff}
+.fx-stat{padding:16px 18px;border-right:1px solid var(--line)}
+.fx-stat:last-child{border-right:0}
+.fx-stat span{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--grey);margin-bottom:6px}
+.fx-stat b{font-size:21px;color:var(--ink);font-weight:700}
+.fx-stat b.up{color:#A2312C}.fx-stat b.down{color:#2E7D5B}
+.fx-stat small{display:block;font-size:12px;color:var(--grey);margin-top:3px}
+.fx-svgwrap{position:relative;margin-top:10px}
+.fx-svgwrap svg{display:block;width:100%;height:auto}
+.fx-tip{position:absolute;pointer-events:none;background:#1C2A31;color:#F7F4ED;font-size:13px;line-height:1.5;padding:7px 11px;border-radius:2px;transform:translate(-50%,-115%);white-space:nowrap;display:none;z-index:2}
+.fx-chart-status{font-size:14px;color:var(--grey);margin:12px 0 0;min-height:21px}
+.fx-chart-status a{color:var(--red)}
+.fx-table{margin-top:14px}
+.fx-table summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--ink-2);padding:6px 0}
+.fx-table .fx-twrap{max-height:320px;overflow:auto;border:1px solid var(--line);margin-top:8px;background:#fff}
+.fx-table table{width:100%;border-collapse:collapse;font-size:14px}
+.fx-table th,.fx-table td{padding:8px 14px;text-align:right;border-bottom:1px solid var(--line);color:var(--ink)}
+.fx-table th:first-child,.fx-table td:first-child{text-align:left}
+.fx-table th{position:sticky;top:0;background:var(--bone);font-size:12px;letter-spacing:.06em;color:var(--ink-2)}
+.fx-table td.up{color:#A2312C}.fx-table td.down{color:#2E7D5B}
+@media(max-width:820px){.fx-chart{padding:24px 18px 18px}.fx-stats{grid-template-columns:1fr 1fr}.fx-stat{border-bottom:1px solid var(--line)}.fx-stat:nth-child(2){border-right:0}.fx-stat:nth-child(3),.fx-stat:nth-child(4){border-bottom:0}}
 </style><div class="wrap">
 <h2>Currency converter</h2>
 <p class="rd2-sub">Export quotes, FX receipt estimates and foreign-currency income translation in one place: pick currencies and a date, and the reference rate fills in. If your bank quote differs, edit the rate field directly.</p>
@@ -145,6 +176,20 @@
 <div class="fx-quick"><table><tr><th>From amount</th><th>Converted</th></tr><tr><td data-fx-q="100">100</td><td data-fx-qv="100">—</td></tr><tr><td data-fx-q="1000">1,000</td><td data-fx-qv="1000">—</td></tr><tr><td data-fx-q="10000">10,000</td><td data-fx-qv="10000">—</td></tr><tr><td data-fx-q="100000">100,000</td><td data-fx-qv="100000">—</td></tr></table></div>
 </div></div>
 <p class="fx-note"><b>Basis:</b> reference rates are European Central Bank data via the Frankfurter API, updated on working days — not a bank dealing price. Use this tool to estimate quotes and receipts; bookkeeping, customs and refund translation follow the PBoC central parity on the transaction date and the competent authority's rules, and actual settlement follows your bank's quote.</p>
+<div class="fx-chart" data-fx-chart>
+<div class="fx-chart-head"><div><h3>RMB central parity trend</h3><p class="fx-chart-sub">Published by the China Foreign Exchange Trade System under PBoC authorization at 09:15 on each trading day. Pick a currency to see the past month; points join publication days only — no fixing on weekends or holidays.</p></div>
+<div class="fx-chart-ctl"><select data-fxc="pair" aria-label="RMB central parity trend"><option value="USD/CNY" selected>USD/CNY · 1 US dollar in CNY</option><option value="EUR/CNY">EUR/CNY · 1 Euro in CNY</option><option value="100JPY/CNY">100JPY/CNY · 100 Japanese yen in CNY</option><option value="HKD/CNY">HKD/CNY · 1 Hong Kong dollar in CNY</option><option value="GBP/CNY">GBP/CNY · 1 Pound sterling in CNY</option><option value="AUD/CNY">AUD/CNY · 1 Australian dollar in CNY</option><option value="NZD/CNY">NZD/CNY · 1 New Zealand dollar in CNY</option><option value="SGD/CNY">SGD/CNY · 1 Singapore dollar in CNY</option><option value="CHF/CNY">CHF/CNY · 1 Swiss franc in CNY</option><option value="CAD/CNY">CAD/CNY · 1 Canadian dollar in CNY</option><option value="CNY/MOP">CNY/MOP · 1 CNY in Macanese pataca</option><option value="CNY/MYR">CNY/MYR · 1 CNY in Malaysian ringgit</option><option value="CNY/RUB">CNY/RUB · 1 CNY in Russian rouble</option><option value="CNY/ZAR">CNY/ZAR · 1 CNY in South African rand</option><option value="CNY/KRW">CNY/KRW · 1 CNY in South Korean won</option><option value="CNY/AED">CNY/AED · 1 CNY in UAE dirham</option><option value="CNY/SAR">CNY/SAR · 1 CNY in Saudi riyal</option><option value="CNY/HUF">CNY/HUF · 1 CNY in Hungarian forint</option><option value="CNY/PLN">CNY/PLN · 1 CNY in Polish zloty</option><option value="CNY/DKK">CNY/DKK · 1 CNY in Danish krone</option><option value="CNY/SEK">CNY/SEK · 1 CNY in Swedish krona</option><option value="CNY/NOK">CNY/NOK · 1 CNY in Norwegian krone</option><option value="CNY/TRY">CNY/TRY · 1 CNY in Turkish lira</option><option value="CNY/MXN">CNY/MXN · 1 CNY in Mexican peso</option><option value="CNY/THB">CNY/THB · 1 CNY in Thai baht</option></select>
+<div class="fx-range" role="group"><button type="button" data-fxc-days="31" class="on">1 month</button><button type="button" data-fxc-days="92">3 months</button><button type="button" data-fxc-days="183">6 months</button></div></div></div>
+<div class="fx-stats"><div class="fx-stat"><span>Latest parity</span><b data-fxc="latest">—</b><small data-fxc="latest-date"></small></div>
+<div class="fx-stat"><span>Change over range</span><b data-fxc="chg">—</b><small data-fxc="chg-sub"></small></div>
+<div class="fx-stat"><span>Range high</span><b data-fxc="hi">—</b><small data-fxc="hi-date"></small></div>
+<div class="fx-stat"><span>Range low</span><b data-fxc="lo">—</b><small data-fxc="lo-date"></small></div></div>
+<div class="fx-svgwrap"><div class="fx-tip" data-fxc="tip"></div><svg data-fxc="svg" viewBox="0 0 960 340" role="img" aria-label="RMB central parity trend"></svg></div>
+<p class="fx-chart-status" data-fxc="status" aria-live="polite">Collecting central parity data…</p>
+<details class="fx-table"><summary>Daily central parity table</summary><div class="fx-twrap"><table><thead><tr><th>Date</th><th>Central parity</th><th>Vs previous fixing</th></tr></thead><tbody data-fxc="tbody"></tbody></table></div></details>
+<p class="fx-note">Source: RMB central parity published by CFETS via ChinaMoney. The parity is a reference rate, not a bank dealing price; bookkeeping, customs and refund translation follow the parity on the transaction date and the competent authority’s rules.</p>
+</div>
+
 </div>
 <script>(function(){var root=document.currentScript.closest('[data-fx-converter]');if(!root)return;
 var L={"loading":"Fetching reference rate…","manual":"Calculated with the rate you entered.","fail":"Reference rate unavailable. Enter your bank quote in the rate field.","same":"From and To are the same currency; rate is 1.","need":"Enter an amount and a rate.","range":"Buffer range","src":"Reference rate date","copied":"Result copied.","locale":"en-US"};
@@ -176,6 +221,90 @@ function done(){status.textContent=L.copied;}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(function(){});}
 else{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}ta.remove();}});
 date.max=new Date().toISOString().slice(0,10);fetchRate();})();</script>
+
+<script>(function(){var box=document.querySelector('[data-fx-chart]');if(!box)return;
+var L={"locale": "en-US", "loading": "Collecting central parity data…", "snap": "Showing collected past-month fixings (to 2026-12-25) while refreshing from ChinaMoney…", "done": "Collected {n} published fixings ({a} to {b}). Tap a point on the line for the daily value.", "fail": "Could not load central parity data. Refresh later, or check <a href=\"https://www.chinamoney.com.cn/\" target=\"_blank\" rel=\"noopener noreferrer\">ChinaMoney (CFETS)</a>."};
+function q(n){return box.querySelector('[data-fxc="'+n+'"]');}
+var pair=q('pair'),svg=q('svg'),tip=q('tip'),status=q('status'),tbody=q('tbody');
+var SNAP=[["2026-11-27", "6.7075"], ["2026-11-30", "6.7080"], ["2026-12-01", "6.7069"], ["2026-12-02", "6.7079"], ["2026-12-03", "6.7052"], ["2026-12-04", "6.7050"], ["2026-12-07", "6.7073"], ["2026-12-08", "6.7062"], ["2026-12-09", "6.7081"], ["2026-12-10", "6.7053"], ["2026-12-11", "6.7088"], ["2026-12-14", "6.7057"], ["2026-12-15", "6.7066"], ["2026-12-16", "6.7061"], ["2026-12-17", "6.7087"], ["2026-12-18", "6.7060"], ["2026-12-21", "6.7083"], ["2026-12-22", "6.7060"], ["2026-12-23", "6.7081"], ["2026-12-24", "6.7040"], ["2026-12-25", "6.7004"]];
+var days=31,seq=0,shown=false;
+function fmt(v){return Number(v).toLocaleString(L.locale,{maximumSignificantDigits:8});}
+function dstr(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function draw(rows){
+ var W=960,H=340,pl=76,pr=24,pt=26,pb=42,iw=W-pl-pr,ih=H-pt-pb;
+ var vals=rows.map(function(r){return r.v;});
+ var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals),pad=(mx-mn)*0.18||mx*0.001||0.01;
+ mn-=pad;mx+=pad;
+ function X(i){return pl+iw*(rows.length===1?0.5:i/(rows.length-1));}
+ function Y(v){return pt+ih*(1-(v-mn)/(mx-mn));}
+ var s='';
+ for(var g=0;g<=4;g++){var gv=mn+(mx-mn)*g/4,gy=Y(gv);
+  s+='<line x1="'+pl+'" y1="'+gy+'" x2="'+(W-pr)+'" y2="'+gy+'" stroke="#E3DDD0" stroke-width="1"/>';
+  s+='<text x="'+(pl-10)+'" y="'+(gy+4)+'" text-anchor="end" font-size="13" fill="#8A9499">'+fmt(gv)+'</text>';}
+ var pts=rows.map(function(r,i){return X(i).toFixed(1)+','+Y(r.v).toFixed(1);}).join(' ');
+ s+='<polygon points="'+pl+','+(pt+ih)+' '+pts+' '+(W-pr)+','+(pt+ih)+'" fill="rgba(162,49,44,.08)"/>';
+ s+='<polyline points="'+pts+'" fill="none" stroke="#A2312C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+ rows.forEach(function(r,i){
+  s+='<circle data-i="'+i+'" cx="'+X(i).toFixed(1)+'" cy="'+Y(r.v).toFixed(1)+'" r="'+(i===rows.length-1?5:3.5)+'" fill="'+(i===rows.length-1?'#A2312C':'#fff')+'" stroke="#A2312C" stroke-width="2" style="cursor:pointer"><title>'+r.date+' · '+r.raw+'</title></circle>';});
+ var tickIdx=[0,Math.floor((rows.length-1)/2),rows.length-1];
+ tickIdx.forEach(function(i,ti){var anchor=ti===0?'start':(ti===2?'end':'middle');
+  s+='<text x="'+X(i)+'" y="'+(H-14)+'" text-anchor="'+anchor+'" font-size="13" fill="#8A9499">'+rows[i].date+'</text>';});
+ svg.innerHTML=s;
+ svg.querySelectorAll('circle').forEach(function(c){
+  function show(){var r=rows[+c.getAttribute('data-i')];var rect=svg.getBoundingClientRect();
+   tip.textContent=r.date+' · '+pair.value+' '+r.raw;tip.style.display='block';
+   tip.style.left=(parseFloat(c.getAttribute('cx'))/W*rect.width)+'px';
+   tip.style.top=(parseFloat(c.getAttribute('cy'))/H*rect.height)+'px';}
+  c.addEventListener('mouseenter',show);c.addEventListener('click',show);
+  c.addEventListener('mouseleave',function(){tip.style.display='none';});});
+}
+function render(rows){
+ draw(rows);
+ var first=rows[0],last=rows[rows.length-1];
+ var hi=rows.reduce(function(a,b){return b.v>a.v?b:a;}),lo=rows.reduce(function(a,b){return b.v<a.v?b:a;});
+ q('latest').textContent=last.raw;q('latest-date').textContent=last.date+' · '+pair.value;
+ var pct=(last.v/first.v-1)*100,chg=q('chg');
+ chg.textContent=(pct>0?'↑ +':(pct<0?'↓ ':'') )+pct.toFixed(2)+'%';
+ chg.className=pct>0?'up':(pct<0?'down':'');
+ q('chg-sub').textContent=first.date+' '+first.raw+' → '+last.date+' '+last.raw;
+ q('hi').textContent=hi.raw;q('hi-date').textContent=hi.date;
+ q('lo').textContent=lo.raw;q('lo-date').textContent=lo.date;
+ var html='';
+ for(var i=rows.length-1;i>=0;i--){var r=rows[i],dcell='—',cls='';
+  if(i>0){var dv=r.v-rows[i-1].v;cls=dv>0?'up':(dv<0?'down':'');
+   dcell=(dv>0?'↑ +':(dv<0?'↓ ':''))+fmt(dv);}
+  html+='<tr><td>'+r.date+'</td><td>'+r.raw+'</td><td class="'+cls+'">'+dcell+'</td></tr>';}
+ tbody.innerHTML=html;
+ status.textContent=L.done.replace('{n}',rows.length).replace('{a}',first.date).replace('{b}',last.date);
+}
+function load(){
+ var my=++seq;status.textContent=L.loading;
+ if(pair.value==='USD/CNY'&&days===31&&!shown){render(SNAP.map(function(r){return{date:r[0],raw:r[1],v:parseFloat(r[1])};}));shown=true;status.textContent=L.snap;}
+ var end=new Date(),start=new Date(Date.now()-days*864e5);
+ var url='https://www.chinamoney.com.cn/ags/ms/cm-u-bk-ccpr/CcprHisNew?startDate='+dstr(start)+'&endDate='+dstr(end)+'&currency='+encodeURIComponent(pair.value)+'&pageNum=1&pageSize=200';
+ fetch(url).then(function(res){if(!res.ok)throw new Error(res.status);return res.json();}).then(function(data){
+  if(my!==seq)return;
+  var rec=(data&&data.records)||[];
+  var rows=rec.map(function(r){return{date:r.date,raw:String(r.values[0]),v:parseFloat(r.values[0])};})
+   .filter(function(r){return r.date&&r.v>0;}).reverse();
+  if(rows.length<2)throw new Error('few');
+  shown=true;render(rows);
+ }).catch(function(){if(my!==seq)return;
+  if(shown&&pair.value==='USD/CNY'&&days===31){status.textContent=L.snap;}else{status.innerHTML=L.fail;svg.innerHTML='';tbody.innerHTML='';}});
+}
+pair.addEventListener('change',load);
+box.querySelectorAll('[data-fxc-days]').forEach(function(b){b.addEventListener('click',function(){
+ box.querySelectorAll('[data-fxc-days]').forEach(function(x){x.classList.remove('on');});
+ b.classList.add('on');days=+b.getAttribute('data-fxc-days');load();});});
+var root=document.querySelector('[data-fx-converter]');
+if(root){var from=root.querySelector('[data-fx="from"]'),to=root.querySelector('[data-fx="to"]');
+ function sync(){var other=from.value==='CNY'?to.value:(to.value==='CNY'?from.value:null);if(!other)return;
+  var codes=Array.prototype.map.call(pair.options,function(o){return o.value;});
+  var cand=[other+'/CNY','100'+other+'/CNY','CNY/'+other];
+  for(var i=0;i<cand.length;i++){if(codes.indexOf(cand[i])>=0){if(pair.value!==cand[i]){pair.value=cand[i];load();}return;}}}
+ if(from&&to){from.addEventListener('change',sync);to.addEventListener('change',sync);}}
+load();})();
+</script>
 </section>
 <section class="rd2-sec"><div class="wrap"><h2>Industry documents and fee boundaries</h2><table class="lib-table"><tr><th>Item</th><th>Basis</th></tr><tr><td>Core documents</td><td>Customs declarations, input invoices, receipts</td></tr><tr><td>Fee boundary</td><td>Export refunds are separate from general-taxpayer bookkeeping fees</td></tr><tr><td>Deadlines</td><td>By filing period in the <a href="../../tax-calendar/">tax compliance calendar</a>, missing items listed in advance</td></tr><tr><td>Related services</td><td><a href="../../bookkeeping/">Bookkeeping</a> · <a href="../../tax/">Tax filing</a> · <a href="../../pricing/">Pricing</a></td></tr></table></div></section><section class="tx-faq"><div class="wrap">
 <h2>Frequently asked questions</h2>
