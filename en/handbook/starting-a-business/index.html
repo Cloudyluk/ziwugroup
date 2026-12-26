@@ -144,18 +144,95 @@
  .pb-sub-form{flex-direction:column}.pb-sub-form button{width:100%}
 }
 </style>
+<style>
+/* Pilot frame rework: sans, flush bordered grid, visual block + text below, see-more */
+.crumb{display:none}
+.pb{font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;background:#EDF1EE}
+.pb-wrap{max-width:1440px;padding:0;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.pb-top{padding:64px 48px 60px}
+.pb-top-grid{grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:56px}
+.pb-top h1,.pb-big-visual-title,.pb-big-title,.pb-item h3,.pb-browse-head h2,.pb-card h3,.pb-subscribe h2,.pb-empty h3{font-family:inherit;letter-spacing:-.02em}
+.pb-top h1{font-size:64px;font-weight:700;line-height:1.08}
+.pb-sub{font-size:24px;font-weight:600;color:var(--ink)}
+.pb-editors{border-left:3px solid var(--red);padding-left:36px}
+.pb-editors-label{font-family:inherit;font-size:20px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink)}
+.pb-avatar{width:64px;height:64px;font-family:inherit;font-size:16px}
+.pb-editor b{font-size:17px}.pb-editor span{font-size:15px;color:var(--ink-2)}
+.pb-feature{padding:0}
+.pb-feature-grid{grid-template-columns:minmax(0,58fr) minmax(0,42fr);gap:0;border-top:1px solid var(--line)}
+.pb-big{display:block;min-height:0;padding:0;background:transparent;color:var(--ink);border-radius:0;overflow:visible}
+.pb-big::before{display:none}
+.pb-big-visual{display:flex;flex-direction:column;justify-content:center;min-height:520px;background:linear-gradient(135deg,#A2312C 0%,#8A2723 78%);color:#FFFDF8;padding:56px;position:relative;overflow:hidden}
+.pb-big-visual::after{content:"";position:absolute;right:0;bottom:0;border-style:solid;border-width:0 0 150px 150px;border-color:transparent transparent #1C2A31 transparent}
+.pb-kicker{font-family:inherit;font-size:15px;font-weight:600;letter-spacing:.18em;color:#F3D9D5;margin:0 0 24px;position:relative;z-index:1}
+.pb-big-visual-title{display:block;font-size:52px;font-weight:700;line-height:1.16;max-width:11em;position:relative;z-index:1}
+.pb-big-text{display:block;padding:40px 48px 44px}
+.pb-big-text .pb-tag{color:var(--ink);font-size:14px;letter-spacing:.06em;margin:0 0 18px}
+.pb-big-title{display:block;font-size:36px;font-weight:600;line-height:1.3;margin:0 0 20px}
+.pb-big-text .pb-desc{display:block;font-size:19px;line-height:1.65;color:var(--ink-2);margin:0 0 24px}
+.pb-big-text .pb-author{color:var(--grey);font-size:15px}
+.pb-browse-link{margin:0 48px 44px;font-size:16px}
+.pb-list{border-left:1px solid var(--line)}
+.pb-item{grid-template-columns:minmax(0,1fr) 180px;gap:28px;padding:36px 0 36px 40px;min-height:196px}
+.pb-item:first-child{padding-top:36px}
+.pb-tag{font-family:inherit;font-size:13px;letter-spacing:.08em;color:var(--ink)}
+.pb-item h3{font-size:26px;font-weight:600;line-height:1.35}
+.pb-item p.pb-sum{display:none}
+.pb-item .pb-author{font-size:15px}
+.pb-thumb{width:180px;height:140px;border-radius:0;font-family:inherit;font-size:40px}
+.pb-browse{background:#FFFDF8;padding:56px 0 0;border-top:0}
+.pb-browse-head{padding:0 48px;margin-bottom:48px;align-items:center}
+.pb-browse-head h2{font-size:48px;font-weight:700}
+.pb-search{flex:0 0 420px;position:relative}
+.pb-search::after{content:"\2315";position:absolute;right:22px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--ink);pointer-events:none}
+.pb-search input{height:56px;border:0;background:#F0F0F3;padding:0 56px 0 26px}
+.pb-grid{gap:0;border-top:1px solid var(--line)}
+.pb-card{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding-bottom:40px}
+.pb-card:nth-child(3n){border-right:0}
+.pb-card-img{aspect-ratio:2/1;border-radius:0;margin:0;font-family:inherit;font-size:56px}
+.pb-card .pb-tag{padding:28px 32px 0;margin:0 0 14px}
+.pb-card h3{padding:0 32px;font-size:26px;font-weight:600;line-height:1.4;margin:0}
+.pb-card p.pb-sum,.pb-card .pb-author{display:none}
+.pb-hidden{display:none!important}
+.pb-more-wrap{text-align:center;padding:48px 20px 64px}
+.pb-more{height:56px;padding:0 52px;border:1px solid var(--ink);border-radius:999px;background:#FFFDF8;color:var(--ink);font-size:14px;font-weight:700;letter-spacing:.16em;cursor:pointer}
+.pb-more:hover{background:var(--ink);color:#F7F4ED}
+.pb-subscribe{padding:72px 0}
+.pb-sub-grid{padding:0 48px}
+.pb-subscribe h2{font-size:44px;font-weight:700}
+@media(max-width:900px){
+ .pb-top{padding:48px 24px 40px}.pb-top-grid,.pb-feature-grid,.pb-sub-grid{grid-template-columns:1fr;gap:36px}
+ .pb-top h1{font-size:42px}.pb-sub{font-size:20px}
+ .pb-editors{border-left:0;border-top:3px solid var(--red);padding:28px 0 0}
+ .pb-big-visual{min-height:380px;padding:36px 28px}.pb-big-visual-title{font-size:38px}
+ .pb-big-text{padding:32px 24px}.pb-big-title{font-size:30px}.pb-browse-link{margin:0 24px 36px}
+ .pb-list{border-left:0;border-top:1px solid var(--line)}
+ .pb-item{padding:28px 0 28px 24px;grid-template-columns:minmax(0,1fr) 132px;min-height:0}
+ .pb-thumb{width:132px;height:104px}
+ .pb-browse-head{padding:0 24px}.pb-search{flex:none;width:100%}
+ .pb-grid{grid-template-columns:1fr 1fr}.pb-card:nth-child(3n){border-right:1px solid var(--line)}.pb-card:nth-child(2n){border-right:0}
+ .pb-sub-grid{padding:0 24px}
+}
+@media(max-width:560px){
+ .pb-editors-row{grid-template-columns:1fr}
+ .pb-item{grid-template-columns:minmax(0,1fr) 104px;gap:18px;padding-left:20px}
+ .pb-thumb{width:104px;height:84px}.pb-item h3{font-size:21px}
+ .pb-grid{grid-template-columns:1fr}.pb-card{border-right:0!important}
+ .pb-browse-head h2{font-size:36px}
+}
+</style>
 <section class="pb pb-top"><div class="pb-wrap"><div class="pb-top-grid">
 <div><h1>Starting a new business</h1><p class="pb-sub">Setup checklists to get started quickly.</p><p class="pb-contact">Phone / WeChat <a href="tel:+8617625309818">+86 176 2530 9818</a> · <a href="mailto:service@ziwugroup.com">service@ziwugroup.com</a></p></div>
 <div class="pb-editors"><p class="pb-editors-label">From the desk of our editors</p><div class="pb-editors-row"><div class="pb-editor"><span class="pb-avatar" aria-hidden="true">ZIWU</span><div><b>ZIWU Tax Department</b><span>Content</span></div></div><div class="pb-editor"><span class="pb-avatar" aria-hidden="true">ZIWU</span><div><b>Meridian Corporate Services</b><span>Handbook</span></div></div></div></div>
 </div></div></section>
 <section class="pb pb-feature"><div class="pb-wrap"><div class="pb-feature-grid">
-<div><a class="pb-big" href="../../startup-booster/"><p class="pb-kicker">Checklist · Business startup checklist</p><h2>From idea to launch: a setup checklist built to last</h2><p class="pb-desc">Formation, tax registration, e-invoice limits, bank account, social insurance and housing fund, and the first filing year, listed in order.</p><p class="pb-author">By ZIWU Tax Department</p></a><a class="pb-browse-link" href="../../resources/">Browse all resources →</a></div>
+<div><a class="pb-big" href="../../startup-booster/"><span class="pb-big-visual"><span class="pb-kicker">Checklist · Business startup checklist</span><span class="pb-big-visual-title">From idea to launch: a setup checklist built to last</span></span><span class="pb-big-text"><span class="pb-tag">Checklist</span><span class="pb-big-title">From idea to launch: a setup checklist built to last</span><span class="pb-desc">Formation, tax registration, e-invoice limits, bank account, social insurance and housing fund, and the first filing year, listed in order.</span><span class="pb-author">By ZIWU Tax Department</span></span></a><a class="pb-browse-link" href="../../resources/">Browse all resources →</a></div>
 <div class="pb-list"><a class="pb-item" href="../../tax/"><div><p class="pb-tag">Article</p><h3>Tax registration and assessed tax types</h3><p class="pb-sum">Confirm tax types, filing deadlines and invoice limits after the business licence is issued.</p><p class="pb-author">By ZIWU Tax Department</p></div><span class="pb-thumb " aria-hidden="true">Tax</span></a><a class="pb-item" href="../../bookkeeping/"><div><p class="pb-tag">Guide</p><h3>Bookkeeping basics: ledgers, vouchers and statements</h3><p class="pb-sum">Ledgers, voucher collection, monthly statements and document handover.</p><p class="pb-author">By ZIWU Tax Department</p></div><span class="pb-thumb r" aria-hidden="true">Books</span></a><a class="pb-item" href="../../pricing/"><div><p class="pb-tag">Guide</p><h3>Small-scale or general taxpayer: invoicing and credits</h3><p class="pb-sum">Choose by expected sales, client invoicing needs and input credits.</p><p class="pb-author">By ZIWU Tax Department</p></div><span class="pb-thumb l" aria-hidden="true">VAT</span></a><a class="pb-item" href="../../articles/bookkeeping-documents/"><div><p class="pb-tag">Article</p><h3>The new business finance starter pack</h3><p class="pb-sum">Contracts, invoices, bank statements and payroll records, organised.</p><p class="pb-author">By ZIWU Tax Department</p></div><span class="pb-thumb " aria-hidden="true">Pack</span></a><a class="pb-item" href="../../compliance-calendar/"><div><p class="pb-tag">Article</p><h3>Getting ready for the first filing year</h3><p class="pb-sum">Monthly and quarterly filing, annual settlement and annual report dates.</p><p class="pb-author">By ZIWU Tax Department</p></div><span class="pb-thumb r" aria-hidden="true">Year</span></a></div>
 </div></div></section>
 <section class="pb pb-browse"><div class="pb-wrap">
 <div class="pb-browse-head"><h2>Browse all</h2><label class="pb-search"><input type="search" data-browse-search placeholder="Search resources" aria-label="Search resources"></label></div>
 <div class="pb-grid"><a class="pb-card" data-browse-card href="../../articles/resource-center-article/"><span class="pb-card-img" aria-hidden="true">R</span><p class="pb-tag">Resource</p><h3>Resource centre</h3><p class="pb-sum">Compliance calendar, articles, calculators and handbook.</p><p class="pb-author">By ZIWU Tax Department</p></a><a class="pb-card" data-browse-card href="../../articles/article-library-guide/"><span class="pb-card-img" aria-hidden="true">A</span><p class="pb-tag">Article</p><h3>Article library</h3><p class="pb-sum">Bookkeeping, export refunds, R&D deduction and policy articles.</p><p class="pb-author">By ZIWU Tax Department</p></a><a class="pb-card" data-browse-card href="../../articles/compliance-calendar-article/"><span class="pb-card-img" aria-hidden="true">C</span><p class="pb-tag">Tool</p><h3>Compliance calendar</h3><p class="pb-sum">Filing, annual settlement and annual report deadlines.</p><p class="pb-author">By ZIWU Tax Department</p></a><a class="pb-card" data-browse-card href="../../articles/tax-calendar-article/"><span class="pb-card-img" aria-hidden="true">T</span><p class="pb-tag">Tool</p><h3>Tax calendar</h3><p class="pb-sum">VAT, corporate income tax, IIT and social insurance dates.</p><p class="pb-author">By ZIWU Tax Department</p></a><a class="pb-card" data-browse-card href="../../articles/filing-reminders-article/"><span class="pb-card-img" aria-hidden="true">F</span><p class="pb-tag">Checklist</p><h3>Filing deadline reminders</h3><p class="pb-sum">Items, deadlines and documents to prepare.</p><p class="pb-author">By ZIWU Tax Department</p></a><a class="pb-card" data-browse-card href="../../articles/policy-updates-article/"><span class="pb-card-img" aria-hidden="true">P</span><p class="pb-tag">Article</p><h3>Policy updates</h3><p class="pb-sum">Fiscal and tax policy articles with dates and sources.</p><p class="pb-author">By ZIWU Tax Department</p></a><a class="pb-card" data-browse-card href="../../articles/annual-report-notice-article/"><span class="pb-card-img" aria-hidden="true">AR</span><p class="pb-tag">Checklist</p><h3>Annual report notice</h3><p class="pb-sum">Timing, who files, and overdue handling.</p><p class="pb-author">By ZIWU Tax Department</p></a><a class="pb-card" data-browse-card href="../../articles/annual-planning-article/"><span class="pb-card-img" aria-hidden="true">AP</span><p class="pb-tag">Handbook</p><h3>Annual planning handbook</h3><p class="pb-sum">Budget, filing, settlement, annual report and year-end close.</p><p class="pb-author">By ZIWU Tax Department</p></a><a class="pb-card" data-browse-card href="../../articles/cash-flow-guide-article/"><span class="pb-card-img" aria-hidden="true">CF</span><p class="pb-tag">Guide</p><h3>Cash flow guide</h3><p class="pb-sum">Receivables, inventory, payments and refund checks.</p><p class="pb-author">By ZIWU Tax Department</p></a><a class="pb-card" data-browse-card href="../../articles/kpi-dashboard-article/"><span class="pb-card-img" aria-hidden="true">KPI</span><p class="pb-tag">Tool</p><h3>KPI dashboard</h3><p class="pb-sum">Revenue, margin, expense ratio and cash metrics.</p><p class="pb-author">By ZIWU Tax Department</p></a><a class="pb-card" data-browse-card href="../../articles/burn-rate-article/"><span class="pb-card-img" aria-hidden="true">BR</span><p class="pb-tag">Calculator</p><h3>Burn rate calculator</h3><p class="pb-sum">Cash, monthly receipts and spending to months of runway.</p><p class="pb-author">By ZIWU Tax Department</p></a><a class="pb-card" data-browse-card href="../../articles/calculators-article/"><span class="pb-card-img" aria-hidden="true">Calc</span><p class="pb-tag">Calculator</p><h3>Calculators</h3><p class="pb-sum">Individual income tax and cash flow estimates.</p><p class="pb-author">By ZIWU Tax Department</p></a></div>
-<div class="pb-empty" data-browse-empty hidden><h3>No result found</h3><p>Sorry, we could not find any matches to your search.</p></div>
+<div class="pb-more-wrap"><button type="button" class="pb-more" data-pb-more>SEE MORE</button></div><script>(function(){var c=[].slice.call(document.querySelectorAll("[data-browse-card]"));var b=document.querySelector("[data-pb-more]");if(!b||c.length<=9){if(b)b.parentNode.style.display="none";return;}c.forEach(function(x,i){if(i>=9)x.classList.add("pb-hidden");});b.addEventListener("click",function(){c.forEach(function(x){x.classList.remove("pb-hidden");});b.parentNode.style.display="none";});var q=document.querySelector("[data-browse-search]");if(q)q.addEventListener("input",function(){if(q.value){c.forEach(function(x){x.classList.remove("pb-hidden");});b.parentNode.style.display="none";}});})();</script><div class="pb-empty" data-browse-empty hidden><h3>No result found</h3><p>Sorry, we could not find any matches to your search.</p></div>
 </div></section>
 <script>(function(){var i=document.querySelector('[data-browse-search]');if(!i)return;var cards=[].slice.call(document.querySelectorAll('[data-browse-card]'));var empty=document.querySelector('[data-browse-empty]');i.addEventListener('input',function(){var q=i.value.trim().toLowerCase();var n=0;cards.forEach(function(c){var show=!q||c.textContent.toLowerCase().indexOf(q)>-1;c.style.display=show?'':'none';if(show)n++;});if(empty)empty.hidden=n>0;});})();</script>
 <section class="pb-subscribe"><div class="pb-wrap"><div class="pb-sub-grid">
