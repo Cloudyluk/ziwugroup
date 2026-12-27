@@ -513,5 +513,5 @@ q('[data-tt="resetcheck"]').addEventListener('click',renderCheck);
 <form method="dialog"><button style="margin-top:10px;padding:6px 22px;border:1px solid #e3ddd0;background:#F7F4ED;cursor:pointer">关闭</button></form>
 </dialog>
 <script>document.querySelectorAll('a.tel').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();document.getElementById('wxqr').showModal();});});</script>
-</body>
+<script data-tool-deeplink>(function(){function key(b){return b.getAttribute('data-it-tab')||b.getAttribute('data-tt-tab');}document.querySelectorAll('[data-it-tab],[data-tt-tab]').forEach(function(b){b.addEventListener('click',function(){try{var u=new URL(location.href);u.searchParams.set('tool',key(b));history.replaceState(null,'',u);}catch(e){}});});var t=null;try{t=new URLSearchParams(location.search).get('tool');}catch(e){}if(t){var b=document.querySelector('[data-it-tab="'+t+'"],[data-tt-tab="'+t+'"]');if(b){b.click();var sec=b.closest('section')||b;setTimeout(function(){var y=sec.getBoundingClientRect().top+window.pageYOffset-84;window.scrollTo(0,Math.max(0,y));},80);}}})();</script></body>
 </html>
