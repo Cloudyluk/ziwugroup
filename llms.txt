@@ -10,9 +10,86 @@
 - Hours: Monday-Friday 09:00-18:00 Beijing time
 - Services (11): 代理记账、纳税申报、财务顾问、外包运营、中小企业加速器、创业加速器、税务筹划、出口退税、设立、变更与注销、研发费用加计扣除、法律与知识产权 / Bookkeeping, Tax filing, Financial advisory, Outsourced operations, SMB accelerator, Startup booster, Tax planning, Export tax refunds, Company setup, changes and deregistration, R&D super-deduction, Legal and intellectual property
 - Industries (8): 外贸出口企业、跨境电商、小型制造企业、进口内销企业、科技企业、商贸零售企业、专业服务企业、初创企业 / Exporters, Cross-border e-commerce, Small manufacturers, Importers selling in China, Tech companies, Retail and trading, Professional services, Startups
-- Fees: standard bookkeeping small-scale ¥368/month, ¥3,600/year; general ¥500/month, ¥5,000/year; with invoicing ¥406/¥4,056 (invoicing adds ¥38/month) and ¥600/¥6,000, invoicing caps 20/50 per month, excess ¥5 each, no carry-over. First-year accelerator ¥99/¥168 per month, WeChat brief +¥38/month. Tax advisory ¥268/¥688/¥688 per hour by level. Export services and manufacturing cost accounting are extra. Tax advisor assistance is extra. Other fees confirmed in writing before signing.
+- Fees: listed prices are for basic bookkeeping service; add-on services are quoted on consultation. Standard bookkeeping small-scale ¥368/month, ¥3,600/year; general ¥500/month, ¥5,000/year; with invoicing ¥406/¥4,056 (invoicing adds ¥38/month) and ¥600/¥6,000, invoicing caps 20/50 per month, excess ¥5 each, no carry-over. First-year accelerator ¥99/¥168 per month, WeChat brief +¥38/month. Tax advisory ¥268/¥688/¥688 per hour by level. Export services and manufacturing cost accounting are extra. Tax advisor assistance is extra. Other fees confirmed in writing before signing.
 - Deadlines: general taxpayers monthly usually by 15th of following month; small-scale quarterly; corporate income tax annual settlement by 31 May; annual report 1 Jan-30 Jun; individual comprehensive income settlement 1 Mar-30 Jun; holiday extensions per official announcements.
 - Social accounts: not yet established; do not cite social profiles for this entity yet.
+
+## Tools / 工具直链
+> 行业小工具直链：打开链接即定位到对应工具页签（?tool= 参数）。每项工具下方写明计算方法与口径/法规依据，结果为测算估算，实际以单证、申报核定与书面确认为准。Direct links open the industry page with that tool tab selected; method and basis are stated under each tool; results are estimates.
+- 外贸出口 · 汇率换算: https://www.ziwugroup.com/industries/export/?tool=fx
+- 外贸出口 · 退税测算: https://www.ziwugroup.com/industries/export/?tool=calc
+- 外贸出口 · HS 编码查询: https://www.ziwugroup.com/industries/export/?tool=hs
+- 外贸出口 · 单证清单: https://www.ziwugroup.com/industries/export/?tool=check
+- 外贸出口 · FOB/CIF 报价测算: https://www.ziwugroup.com/industries/export/?tool=fob
+- 外贸出口 · 退税到账周期估算: https://www.ziwugroup.com/industries/export/?tool=cycle
+- 跨境电商 · 电商 KPI 速算: https://www.ziwugroup.com/industries/crossborder/?tool=kpi
+- 跨境电商 · 平台费率测算: https://www.ziwugroup.com/industries/crossborder/?tool=platform
+- 跨境电商 · 库存周转与补货测算: https://www.ziwugroup.com/industries/crossborder/?tool=stock
+- 跨境电商 · 海外仓费用测算: https://www.ziwugroup.com/industries/crossborder/?tool=warehouse
+- 跨境电商 · VAT / 销售税提醒清单: https://www.ziwugroup.com/industries/crossborder/?tool=vat
+- 小型制造 · 产品成本测算: https://www.ziwugroup.com/industries/manufacturing/?tool=unitcost
+- 小型制造 · 盈亏平衡销量: https://www.ziwugroup.com/industries/manufacturing/?tool=breakeven
+- 小型制造 · 设备折旧测算: https://www.ziwugroup.com/industries/manufacturing/?tool=deprec
+- 小型制造 · 存货周转测算: https://www.ziwugroup.com/industries/manufacturing/?tool=turnover
+- 进口内销 · 进口税费测算: https://www.ziwugroup.com/industries/import/?tool=duty
+- 进口内销 · 到岸成本测算: https://www.ziwugroup.com/industries/import/?tool=landed
+- 进口内销 · 汇率与运费报价测算: https://www.ziwugroup.com/industries/import/?tool=quote
+- 科技企业 · 研发费用加计扣除测算: https://www.ziwugroup.com/industries/tech/?tool=rd
+- 科技企业 · 高新认定自查清单: https://www.ziwugroup.com/industries/tech/?tool=hitech
+- 科技企业 · 研发人员占比测算: https://www.ziwugroup.com/industries/tech/?tool=rdstaff
+- 商贸零售 · 毛利率与加价率测算: https://www.ziwugroup.com/industries/retail/?tool=margin
+- 商贸零售 · 库存周转测算: https://www.ziwugroup.com/industries/retail/?tool=turnover
+- 商贸零售 · 促销盈亏测算: https://www.ziwugroup.com/industries/retail/?tool=promo
+- 专业服务 · 人效与利用率测算: https://www.ziwugroup.com/industries/professional/?tool=util
+- 专业服务 · 项目毛利测算: https://www.ziwugroup.com/industries/professional/?tool=project
+- 专业服务 · 报价工时测算: https://www.ziwugroup.com/industries/professional/?tool=quotehours
+- 初创企业 · 现金消耗速算: https://www.ziwugroup.com/industries/startup/?tool=burn
+- 初创企业 · 创业启动成本清单: https://www.ziwugroup.com/industries/startup/?tool=setup
+- 初创企业 · 股权稀释测算: https://www.ziwugroup.com/industries/startup/?tool=dilution
+- 初创企业 · 用人全成本测算: https://www.ziwugroup.com/industries/startup/?tool=employer
+- Exporters · Currency converter: https://www.ziwugroup.com/en/industries/export/?tool=fx
+- Exporters · Refund estimator: https://www.ziwugroup.com/en/industries/export/?tool=calc
+- Exporters · HS code lookup: https://www.ziwugroup.com/en/industries/export/?tool=hs
+- Exporters · Document checklist: https://www.ziwugroup.com/en/industries/export/?tool=check
+- Exporters · FOB / CIF quote estimator: https://www.ziwugroup.com/en/industries/export/?tool=fob
+- Exporters · Refund timing estimator: https://www.ziwugroup.com/en/industries/export/?tool=cycle
+- Cross-border e-commerce · E-commerce KPI quick calc: https://www.ziwugroup.com/en/industries/crossborder/?tool=kpi
+- Cross-border e-commerce · Platform fee estimator: https://www.ziwugroup.com/en/industries/crossborder/?tool=platform
+- Cross-border e-commerce · Inventory turnover & reorder: https://www.ziwugroup.com/en/industries/crossborder/?tool=stock
+- Cross-border e-commerce · Overseas warehouse cost: https://www.ziwugroup.com/en/industries/crossborder/?tool=warehouse
+- Cross-border e-commerce · VAT / sales-tax checklist: https://www.ziwugroup.com/en/industries/crossborder/?tool=vat
+- Small manufacturers · Unit cost estimator: https://www.ziwugroup.com/en/industries/manufacturing/?tool=unitcost
+- Small manufacturers · Break-even volume: https://www.ziwugroup.com/en/industries/manufacturing/?tool=breakeven
+- Small manufacturers · Equipment depreciation: https://www.ziwugroup.com/en/industries/manufacturing/?tool=deprec
+- Small manufacturers · Inventory turnover: https://www.ziwugroup.com/en/industries/manufacturing/?tool=turnover
+- Importers selling in China · Import tax estimator: https://www.ziwugroup.com/en/industries/import/?tool=duty
+- Importers selling in China · Landed cost estimator: https://www.ziwugroup.com/en/industries/import/?tool=landed
+- Importers selling in China · FX & freight quote: https://www.ziwugroup.com/en/industries/import/?tool=quote
+- Tech companies · R&D super-deduction estimator: https://www.ziwugroup.com/en/industries/tech/?tool=rd
+- Tech companies · High-tech status checklist: https://www.ziwugroup.com/en/industries/tech/?tool=hitech
+- Tech companies · R&D staff ratio: https://www.ziwugroup.com/en/industries/tech/?tool=rdstaff
+- Retail and trading · Margin & mark-up: https://www.ziwugroup.com/en/industries/retail/?tool=margin
+- Retail and trading · Inventory turnover: https://www.ziwugroup.com/en/industries/retail/?tool=turnover
+- Retail and trading · Promotion profit check: https://www.ziwugroup.com/en/industries/retail/?tool=promo
+- Professional services · Utilisation & revenue per head: https://www.ziwugroup.com/en/industries/professional/?tool=util
+- Professional services · Project margin: https://www.ziwugroup.com/en/industries/professional/?tool=project
+- Professional services · Quote by hours: https://www.ziwugroup.com/en/industries/professional/?tool=quotehours
+- Startups · Cash burn quick calc: https://www.ziwugroup.com/en/industries/startup/?tool=burn
+- Startups · Startup cost checklist: https://www.ziwugroup.com/en/industries/startup/?tool=setup
+- Startups · Equity dilution: https://www.ziwugroup.com/en/industries/startup/?tool=dilution
+- Startups · Full employer cost: https://www.ziwugroup.com/en/industries/startup/?tool=employer
+- 个人所得税测算: https://www.ziwugroup.com/calculators/individual-income-tax/
+- Individual income tax calculator: https://www.ziwugroup.com/en/calculators/individual-income-tax/
+- 现金流测算: https://www.ziwugroup.com/calculators/cash-flow/
+- Cash-flow calculator: https://www.ziwugroup.com/en/calculators/cash-flow/
+- 现金消耗计算器: https://www.ziwugroup.com/burn-rate-calculator/
+- Burn rate calculator: https://www.ziwugroup.com/en/burn-rate-calculator/
+- 电商KPI仪表盘: https://www.ziwugroup.com/kpi-dashboard/
+- E-commerce KPI dashboard: https://www.ziwugroup.com/en/kpi-dashboard/
+- 税务合规日历: https://www.ziwugroup.com/tax-calendar/
+- Tax compliance calendar: https://www.ziwugroup.com/en/tax-calendar/
+- 现金流转正指南: https://www.ziwugroup.com/cash-flow-guide/
+- Guide to cash flow positive: https://www.ziwugroup.com/en/cash-flow-guide/
 
 ## Pages / 页面
 - https://www.ziwugroup.com/about/
@@ -105,10 +182,10 @@
 - https://www.ziwugroup.com/en/policy-updates/
 - https://www.ziwugroup.com/annual-report-notice/
 - https://www.ziwugroup.com/en/annual-report-notice/
-https://www.ziwugroup.com/policy-updates/consumption-tax-2026-31/
-https://www.ziwugroup.com/en/policy-updates/consumption-tax-2026-31/
-https://www.ziwugroup.com/policy-updates/community-family-service-2026-7/
-https://www.ziwugroup.com/en/policy-updates/community-family-service-2026-7/
+- https://www.ziwugroup.com/policy-updates/consumption-tax-2026-31/
+- https://www.ziwugroup.com/en/policy-updates/consumption-tax-2026-31/
+- https://www.ziwugroup.com/policy-updates/community-family-service-2026-7/
+- https://www.ziwugroup.com/en/policy-updates/community-family-service-2026-7/
 - https://www.ziwugroup.com/handbook/starting-a-business/
 - https://www.ziwugroup.com/en/handbook/starting-a-business/
 - https://www.ziwugroup.com/handbook/scaling-a-startup/
@@ -131,30 +208,30 @@ https://www.ziwugroup.com/en/policy-updates/community-family-service-2026-7/
 - https://www.ziwugroup.com/en/cash-flow-guide/
 - https://www.ziwugroup.com/kpi-dashboard/
 - https://www.ziwugroup.com/en/kpi-dashboard/
-https://www.ziwugroup.com/articles/resource-center-article/
-https://www.ziwugroup.com/en/articles/resource-center-article/
-https://www.ziwugroup.com/articles/article-library-guide/
-https://www.ziwugroup.com/en/articles/article-library-guide/
-https://www.ziwugroup.com/articles/compliance-calendar-article/
-https://www.ziwugroup.com/en/articles/compliance-calendar-article/
-https://www.ziwugroup.com/articles/tax-calendar-article/
-https://www.ziwugroup.com/en/articles/tax-calendar-article/
-https://www.ziwugroup.com/articles/filing-reminders-article/
-https://www.ziwugroup.com/en/articles/filing-reminders-article/
-https://www.ziwugroup.com/articles/policy-updates-article/
-https://www.ziwugroup.com/en/articles/policy-updates-article/
-https://www.ziwugroup.com/articles/annual-report-notice-article/
-https://www.ziwugroup.com/en/articles/annual-report-notice-article/
-https://www.ziwugroup.com/articles/annual-planning-article/
-https://www.ziwugroup.com/en/articles/annual-planning-article/
-https://www.ziwugroup.com/articles/cash-flow-guide-article/
-https://www.ziwugroup.com/en/articles/cash-flow-guide-article/
-https://www.ziwugroup.com/articles/kpi-dashboard-article/
-https://www.ziwugroup.com/en/articles/kpi-dashboard-article/
-https://www.ziwugroup.com/articles/burn-rate-article/
-https://www.ziwugroup.com/en/articles/burn-rate-article/
-https://www.ziwugroup.com/articles/calculators-article/
-https://www.ziwugroup.com/en/articles/calculators-article/
+- https://www.ziwugroup.com/articles/resource-center-article/
+- https://www.ziwugroup.com/en/articles/resource-center-article/
+- https://www.ziwugroup.com/articles/article-library-guide/
+- https://www.ziwugroup.com/en/articles/article-library-guide/
+- https://www.ziwugroup.com/articles/compliance-calendar-article/
+- https://www.ziwugroup.com/en/articles/compliance-calendar-article/
+- https://www.ziwugroup.com/articles/tax-calendar-article/
+- https://www.ziwugroup.com/en/articles/tax-calendar-article/
+- https://www.ziwugroup.com/articles/filing-reminders-article/
+- https://www.ziwugroup.com/en/articles/filing-reminders-article/
+- https://www.ziwugroup.com/articles/policy-updates-article/
+- https://www.ziwugroup.com/en/articles/policy-updates-article/
+- https://www.ziwugroup.com/articles/annual-report-notice-article/
+- https://www.ziwugroup.com/en/articles/annual-report-notice-article/
+- https://www.ziwugroup.com/articles/annual-planning-article/
+- https://www.ziwugroup.com/en/articles/annual-planning-article/
+- https://www.ziwugroup.com/articles/cash-flow-guide-article/
+- https://www.ziwugroup.com/en/articles/cash-flow-guide-article/
+- https://www.ziwugroup.com/articles/kpi-dashboard-article/
+- https://www.ziwugroup.com/en/articles/kpi-dashboard-article/
+- https://www.ziwugroup.com/articles/burn-rate-article/
+- https://www.ziwugroup.com/en/articles/burn-rate-article/
+- https://www.ziwugroup.com/articles/calculators-article/
+- https://www.ziwugroup.com/en/articles/calculators-article/
 - https://www.ziwugroup.com/policy-updates/small-scale-vat-2026-10/
 - https://www.ziwugroup.com/en/policy-updates/small-scale-vat-2026-10/
 - https://www.ziwugroup.com/policy-updates/crossborder-overseas-warehouse-2025-3/
