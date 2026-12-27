@@ -89,6 +89,145 @@
 <div class="rd2-steps"><div class="rd2-step"><span class="rd2-step-n">1</span><div><h3>Cost basis confirmed</h3><p>Product structure, material and labour collection, and inventory valuation confirmed; production and warehouse document list agreed.</p></div></div><div class="rd2-step"><span class="rd2-step-n">2</span><div><h3>Monthly costing</h3><p>Purchase invoices, material issues, payroll and overhead booked monthly; product cost and inventory balances reconciled.</p></div></div><div class="rd2-step"><span class="rd2-step-n">3</span><div><h3>Filings</h3><p>VAT, corporate income tax and withholding filed on schedule; R&D expenses collected in parallel.</p></div></div><div class="rd2-step"><span class="rd2-step-n">4</span><div><h3>Brief delivered</h3><p>Cost, margin, inventory and cash flow stated in the monthly brief; filing receipts archived.</p></div></div></div>
 </div></section>
 
+<section class="rd2-sec alt it-sec" data-industry-tools><style>.it-sec .it-tabs{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-bottom:0;background:var(--paper)}
+.it-tab{flex:1 1 160px;min-height:54px;border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink-2);font-size:16px;font-weight:700;cursor:pointer;padding:10px}
+.it-tab.on{background:var(--ink);color:#F7F4ED;box-shadow:inset 0 -3px 0 var(--red)}
+.it-panel{border:1px solid var(--line);background:var(--paper);padding:32px}
+.it-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:0;border:1px solid var(--line);margin-top:18px}
+.it-form{padding:32px}.it-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.it-field label{display:block;font-size:13px;font-weight:700;color:var(--ink-2);margin:0 0 8px}
+.it-field input{width:100%;box-sizing:border-box;height:50px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:16px;padding:0 14px;border-radius:2px}
+.it-field input:focus{outline:2px solid var(--red);outline-offset:1px}
+.it-result{background:linear-gradient(150deg,#2C3D45,#1C2A31 62%,#8A2723 145%);color:#F7F4ED;padding:32px}
+.it-tag{font-size:13px;font-weight:700;letter-spacing:.18em;color:#E8B4AE;margin:0 0 16px}
+.it-main{font-size:28px;line-height:1.35;font-weight:700;margin:0 0 12px;word-break:break-word}
+.it-lines{font-size:15px;line-height:1.9;color:rgba(247,244,237,.9);margin:0;white-space:pre-line}
+.it-note{font-size:14px;line-height:1.75;color:var(--grey);margin:16px 0 0}.it-note b{color:var(--red)}
+.it-btn{display:inline-block;height:48px;line-height:48px;padding:0 24px;border:1px solid var(--red);background:var(--red);color:#fff;font-size:15px;font-weight:700;cursor:pointer;border-radius:2px;text-decoration:none}
+.it-btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.it-check{list-style:none;margin:18px 0;padding:0}.it-check li{padding:12px 0;border-bottom:1px solid var(--line)}
+.it-check label{display:flex;gap:12px;align-items:flex-start;font-size:16px;cursor:pointer}
+.it-check input{width:20px;height:20px;margin-top:2px;accent-color:var(--red)}
+.it-prog{height:8px;background:var(--bone);border:1px solid var(--line)}.it-prog i{display:block;height:100%;width:0;background:var(--red)}
+.it-status{font-size:14px;color:var(--grey);margin:12px 0}
+@media(max-width:900px){.it-tab{flex-basis:calc(50% - 1px);border-bottom:1px solid var(--line)}.it-grid{grid-template-columns:1fr}.it-panel{padding:22px}.it-form,.it-result{padding:24px 20px}}
+@media(max-width:560px){.it-row{grid-template-columns:1fr}.it-main{font-size:23px}}</style><div class="wrap"><h2>Manufacturing tools</h2><p class="rd2-sub">Click a tab to switch tools. Formulas and basis are stated under each tool; results can be copied.</p><div class="it-tabs" role="tablist"><button type="button" class="it-tab on" data-it-tab="unitcost">Unit cost estimator</button><button type="button" class="it-tab" data-it-tab="breakeven">Break-even volume</button><button type="button" class="it-tab" data-it-tab="deprec">Equipment depreciation</button><button type="button" class="it-tab" data-it-tab="turnover">Inventory turnover</button></div><div class="it-panel" data-it-panel="unitcost"><h3 class="tt-tool-h">Unit cost estimator</h3><p class="rd2-sub">Material, labour and overhead spread over output for unit cost.</p><div class="it-grid"><div class="it-form"><div class="it-row"><div class="it-field"><label>Direct material per batch (CNY)</label><input data-it-field="material" type="number" inputmode="decimal" step="any" value="50000"></div><div class="it-field"><label>Direct labour per batch (CNY)</label><input data-it-field="labour" type="number" inputmode="decimal" step="any" value="12000"></div></div><div class="it-row"><div class="it-field"><label>Manufacturing overhead per batch (CNY)</label><input data-it-field="overhead" type="number" inputmode="decimal" step="any" value="8000"></div><div class="it-field"><label>Good output (units)</label><input data-it-field="qty" type="number" inputmode="decimal" step="any" value="1000"></div></div><div class="it-row"><div class="it-field"><label>Selling price ex-VAT (CNY/unit)</label><input data-it-field="price" type="number" inputmode="decimal" step="any" value="95"></div></div><button type="button" class="it-btn ghost" data-it-copy>Copy result</button><p class="it-status" data-it-status aria-live="polite"></p></div><div class="it-result"><p class="it-tag">Result</p><p class="it-main" data-it-main aria-live="polite">—</p><p class="it-lines" data-it-lines></p></div></div><p class="it-note"><b>Formula: </b>Batch cost = material + labour + overhead; unit cost = batch cost / good output; unit margin = price − unit cost; margin % = unit margin / price.</p><p class="it-note">Basis: keep the overhead allocation base (labour hours/machine hours/output) consistent and document changes. Scrap and rework are collected separately.</p></div><div class="it-panel" data-it-panel="breakeven" hidden><h3 class="tt-tool-h">Break-even volume</h3><p class="rd2-sub">Fixed costs and unit contribution set break-even volume.</p><div class="it-grid"><div class="it-form"><div class="it-row"><div class="it-field"><label>Monthly fixed costs (CNY)</label><input data-it-field="fixed" type="number" inputmode="decimal" step="any" value="60000"></div><div class="it-field"><label>Price ex-VAT (CNY/unit)</label><input data-it-field="price" type="number" inputmode="decimal" step="any" value="95"></div></div><div class="it-row"><div class="it-field"><label>Variable cost per unit (CNY)</label><input data-it-field="var" type="number" inputmode="decimal" step="any" value="70"></div><div class="it-field"><label>Target monthly profit (CNY)</label><input data-it-field="target" type="number" inputmode="decimal" step="any" value="20000"></div></div><button type="button" class="it-btn ghost" data-it-copy>Copy result</button><p class="it-status" data-it-status aria-live="polite"></p></div><div class="it-result"><p class="it-tag">Result</p><p class="it-main" data-it-main aria-live="polite">—</p><p class="it-lines" data-it-lines></p></div></div><p class="it-note"><b>Formula: </b>Unit contribution = price − variable cost; break-even units = fixed costs / unit contribution; target units = (fixed + target profit) / unit contribution.</p><p class="it-note">Basis: split semi-variable costs before entering. Price and variable cost are both ex-VAT.</p></div><div class="it-panel" data-it-panel="deprec" hidden><h3 class="tt-tool-h">Equipment depreciation</h3><p class="rd2-sub">Straight-line monthly depreciation and book value.</p><div class="it-grid"><div class="it-form"><div class="it-row"><div class="it-field"><label>Equipment cost (CNY)</label><input data-it-field="cost" type="number" inputmode="decimal" step="any" value="500000"></div><div class="it-field"><label>Residual value %</label><input data-it-field="residual" type="number" inputmode="decimal" step="any" value="5"></div></div><div class="it-row"><div class="it-field"><label>Useful life (years)</label><input data-it-field="years" type="number" inputmode="decimal" step="any" value="10"></div><div class="it-field"><label>Months already used</label><input data-it-field="used" type="number" inputmode="decimal" step="any" value="24"></div></div><button type="button" class="it-btn ghost" data-it-copy>Copy result</button><p class="it-status" data-it-status aria-live="polite"></p></div><div class="it-result"><p class="it-tag">Result</p><p class="it-main" data-it-main aria-live="polite">—</p><p class="it-lines" data-it-lines></p></div></div><p class="it-note"><b>Formula: </b>Depreciable amount = cost × (1 − residual %); monthly depreciation = amount / (years × 12); accumulated = monthly × months used; book value = cost − accumulated.</p><p class="it-note">Basis: life and residual follow your accounting policy; tax deduction follows tax-law lives and methods. Check accelerated-depreciation eligibility separately.</p></div><div class="it-panel" data-it-panel="turnover" hidden><h3 class="tt-tool-h">Inventory turnover</h3><p class="rd2-sub">Cost of sales over average inventory for turns and days.</p><div class="it-grid"><div class="it-form"><div class="it-row"><div class="it-field"><label>Annual cost of sales (CNY)</label><input data-it-field="cogs" type="number" inputmode="decimal" step="any" value="1200000"></div><div class="it-field"><label>Opening inventory (CNY)</label><input data-it-field="begin" type="number" inputmode="decimal" step="any" value="180000"></div></div><div class="it-row"><div class="it-field"><label>Closing inventory (CNY)</label><input data-it-field="end" type="number" inputmode="decimal" step="any" value="220000"></div></div><button type="button" class="it-btn ghost" data-it-copy>Copy result</button><p class="it-status" data-it-status aria-live="polite"></p></div><div class="it-result"><p class="it-tag">Result</p><p class="it-main" data-it-main aria-live="polite">—</p><p class="it-lines" data-it-lines></p></div></div><p class="it-note"><b>Formula: </b>Average inventory = (opening + closing) / 2; turns = cost of sales / average inventory; days = 365 / turns.</p><p class="it-note">Basis: inventory at book cost, write-downs shown separately. Seasonal businesses should use monthly averages.</p></div></div><script>(function(){var root=document.currentScript.closest('[data-industry-tools]');if(!root)return;
+var L=1;var nf=new Intl.NumberFormat(L?'en-US':'zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+function fmt(n){return nf.format(n);}function pct(n){return n.toFixed(2)+'%';}
+var F={
+fob:function(v,L){var ex=v.goods/(1+v.levy/100),ref=ex*v.reb/100,fob=v.goods+v.domestic-ref,cif=(fob+v.freight)/(1-v.insrate/100),ins=cif*v.insrate/100;
+ var qf=fob/(1-v.margin/100),qc=cif/(1-v.margin/100);
+ return [(L?'FOB quote ':'FOB 报价 ')+fmt(qf)+' / CIF '+fmt(qc),
+ [(L?'Ex-VAT goods value: ':'不含税货值：')+fmt(ex),(L?'Expected refund: ':'预计退税：')+fmt(ref),(L?'FOB cost: ':'FOB 成本：')+fmt(fob),
+  (L?'Insurance: ':'保险费：')+fmt(ins),(L?'CIF cost: ':'CIF 成本：')+fmt(cif)]];},
+cycle:function(v,L){var d=v.docs+v.file+v.review+v.pay,cost=v.amount*v.rate/100*d/365;
+ return [(L?'Total cycle ≈ ':'总周期约 ')+d+(L?' days':' 天'),
+ [(L?'Documents: ':'单证齐备：')+v.docs+(L?' d':' 天'),(L?'Acceptance: ':'申报受理：')+v.file+(L?' d':' 天'),
+  (L?'Review: ':'审核：')+v.review+(L?' d':' 天'),(L?'Treasury payment: ':'国库退付：')+v.pay+(L?' d':' 天'),
+  (L?'Funding cost: ':'资金占用成本：')+fmt(cost)]];},
+kpi:function(v,L){var conv=v.visitors?v.orders/v.visitors*100:0,aov=v.orders?v.sales/v.orders:0,rr=v.sales?v.refund/v.sales*100:0;
+ return [(L?'Conversion ':'转化率 ')+pct(conv)+' · '+(L?'AOV ':'客单价 ')+fmt(aov),
+ [(L?'Net sales: ':'净销售额：')+fmt(v.sales-v.refund),(L?'Refund rate: ':'退款率：')+pct(rr)]];},
+platform:function(v,L){var comm=v.price*v.comm/100,ret=v.retrate/100*v.retloss,c=v.price-v.cost-comm-v.ship-v.ads-ret;
+ return [(L?'Contribution per order ':'单均贡献 ')+fmt(c),
+ [(L?'Commission: ':'平台佣金：')+fmt(comm),(L?'Return loss spread: ':'退货损耗摊销：')+fmt(ret),
+  (L?'Contribution margin: ':'贡献率：')+(v.price?pct(c/v.price*100):'—')]];},
+stock:function(v,L){var cover=v.daily?v.stock/v.daily:0,rp=v.daily*(v.lead+v.safety),order=Math.max(0,rp-v.stock-v.transit);
+ return [(L?'Suggested order ':'建议补货量 ')+Math.ceil(order)+(L?' units':' 件'),
+ [(L?'Days of cover: ':'可售天数：')+cover.toFixed(1),(L?'Reorder point: ':'补货点：')+Math.ceil(rp)+(L?' units':' 件'),
+  (L?'Stock + in-transit: ':'现有+在途：')+(v.stock+v.transit)+(L?' units':' 件')]];},
+warehouse:function(v,L){var total=v.first+v.rent+(v.handle+v.last)*v.units,per=v.units?total/v.units:0;
+ return [(L?'Cost per order ':'单均仓配成本 ')+fmt(per),
+ [(L?'Monthly total: ':'月仓配总成本：')+fmt(total),(L?'Handling + last mile per order: ':'操作+尾程单均：')+fmt(v.handle+v.last)]];},
+unitcost:function(v,L){var total=v.material+v.labour+v.overhead,unit=v.qty?total/v.qty:0,m=v.price-unit;
+ return [(L?'Unit cost ':'单位成本 ')+fmt(unit),
+ [(L?'Batch cost: ':'批总成本：')+fmt(total),(L?'Unit margin: ':'单位毛利：')+fmt(m),
+  (L?'Margin: ':'毛利率：')+(v.price?pct(m/v.price*100):'—'),
+  (L?'Material / labour / overhead share: ':'料/工/费占比：')+(total?pct(v.material/total*100)+' / '+pct(v.labour/total*100)+' / '+pct(v.overhead/total*100):'—')]];},
+breakeven:function(v,L){var c=v.price-v.var;if(c<=0)return [L?'Price must exceed variable cost':'售价须高于单位变动成本',[]];
+ return [(L?'Break-even ':'盈亏平衡销量 ')+Math.ceil(v.fixed/c)+(L?' units/month':' 件/月'),
+ [(L?'Unit contribution: ':'单位边际贡献：')+fmt(c),(L?'Target-profit volume: ':'目标利润销量：')+Math.ceil((v.fixed+v.target)/c)+(L?' units/month':' 件/月')]];},
+deprec:function(v,L){var dep=v.cost*(1-v.residual/100),mon=v.years?dep/(v.years*12):0,acc=Math.min(dep,mon*v.used);
+ return [(L?'Monthly depreciation ':'月折旧额 ')+fmt(mon),
+ [(L?'Depreciable amount: ':'可折旧额：')+fmt(dep),(L?'Accumulated: ':'累计折旧：')+fmt(acc),(L?'Book value: ':'账面净值：')+fmt(v.cost-acc)]];},
+turnover:function(v,L){var avg=(v.begin+v.end)/2,turns=avg?v.cogs/avg:0;
+ return [(L?'Turnover ':'周转次数 ')+turns.toFixed(2)+(L?'× / year':' 次/年'),
+ [(L?'Average inventory: ':'平均存货：')+fmt(avg),(L?'Days of stock: ':'周转天数：')+(turns?(365/turns).toFixed(1):'—')+(L?' days':' 天')]];},
+duty:function(v,L){var duty=v.cif*v.duty/100,base=(v.cif+duty)/(1-v.cons/100),cons=base*v.cons/100,vat=(v.cif+duty+cons)*v.vat/100;
+ return [(L?'Total import taxes ':'进口税费合计 ')+fmt(duty+cons+vat),
+ [(L?'Duty: ':'关税：')+fmt(duty),(L?'Consumption tax: ':'消费税：')+fmt(cons),(L?'Import VAT (creditable per rules): ':'进口增值税（按规定抵扣）：')+fmt(vat),
+  (L?'Taxes excl. creditable VAT: ':'不含可抵扣增值税：')+fmt(duty+cons)]];},
+landed:function(v,L){var total=v.goods+v.freight+v.insurance+v.taxes+v.domestic,unit=v.qty?total/v.qty:0;
+ return [(L?'Unit landed cost ':'单位入库成本 ')+fmt(unit),
+ [(L?'Total landed cost: ':'入库总成本：')+fmt(total)]];},
+quote:function(v,L){var cny=v.fxamount*v.fxrate,cost=cny+v.freight,q=cost/(1-v.margin/100);
+ return [(L?'Quote ':'报价 ')+fmt(q),
+ [(L?'Goods in CNY: ':'人民币货价：')+fmt(cny),(L?'Cost incl. freight: ':'含运费成本：')+fmt(cost)]];},
+rd:function(v,L){var add=v.rd,save=Math.min(add,Math.max(0,v.profit))*v.rate/100,excess=Math.max(0,add-Math.max(0,v.profit));
+ return [(L?'Tax saved ≈ ':'预计节税额约 ')+fmt(save),
+ [(L?'Super-deduction (100%): ':'加计扣除额（100%）：')+fmt(add),
+  (L?'Excess forming loss carry-forward: ':'超出形成可结转亏损：')+fmt(excess)]];},
+rdstaff:function(v,L){function r(a,b){return b?pct(a/b*100):'—';}
+ return [(L?'S&T staff ratio ':'科技人员占比 ')+r(v.tech,v.total),
+ [(L?'R&D staff ratio: ':'研发人员占比：')+r(v.rdp,v.total),(L?'R&D expense ratio: ':'研发费用占比：')+r(v.rdamt,v.sales)]];},
+margin:function(v,L){var m=v.price?(v.price-v.cost)/v.price*100:0,mk=v.cost?(v.price-v.cost)/v.cost*100:0,tp=v.cost/(1-v.target/100);
+ return [(L?'Margin ':'毛利率 ')+pct(m)+' · '+(L?'Mark-up ':'加价率 ')+pct(mk),
+ [(L?'Price at target margin: ':'目标毛利率售价：')+fmt(tp)]];},
+promo:function(v,L){var pp=v.price*(1-v.cut/100),base=(v.price-v.cost)*v.baseqty,pro=(pp-v.cost)*v.newqty-v.fee;
+ return [(L?'Incremental margin ':'增量毛利 ')+fmt(pro-base),
+ [(L?'Promo price: ':'促销价：')+fmt(pp),(L?'Baseline margin: ':'原毛利：')+fmt(base),(L?'Promo margin after cost: ':'促销毛利（扣费用）：')+fmt(pro),
+  (L?'Volume needed to break even: ':'保本所需销量：')+((pp-v.cost)>0?Math.ceil((base+v.fee)/(pp-v.cost)):'—')+(L?' units':' 件')]];},
+util:function(v,L){var u=v.hours?v.billable/v.hours*100:0;
+ return [(L?'Utilisation ':'利用率 ')+pct(u),
+ [(L?'Revenue per head/month: ':'人均月收入：')+fmt(v.staff?v.revenue/v.staff:0),
+  (L?'Revenue per billable hour: ':'可计费小时收入：')+fmt(v.staff*v.billable?v.revenue/(v.staff*v.billable):0)]];},
+project:function(v,L){var m=v.revenue-v.labour-v.direct;
+ return [(L?'Project margin ':'项目毛利 ')+fmt(m),
+ [(L?'Margin %: ':'毛利率：')+(v.revenue?pct(m/v.revenue*100):'—'),(L?'Margin per hour: ':'小时毛利：')+fmt(v.hours?m/v.hours:0)]];},
+quotehours:function(v,L){var cost=v.hours*v.hourcost+v.direct,q=cost/(1-v.margin/100);
+ return [(L?'Quote ':'报价 ')+fmt(q),
+ [(L?'Project cost: ':'项目成本：')+fmt(cost),(L?'Quoted hourly rate: ':'折合小时报价：')+fmt(v.hours?q/v.hours:0)]];},
+burn:function(v,L){var net=v.expense-v.income;
+ return [net>0?((L?'Runway ≈ ':'可支撑约 ')+(v.cash/net).toFixed(1)+(L?' months':' 个月')):(L?'Cash is not shrinking at current pace':'按当前收支现金不减少'),
+ [(L?'Monthly net burn: ':'月净现金消耗：')+fmt(net)]];},
+dilution:function(v,L){var post=v.pre+v.raise;
+ return [(L?'Your holding after round ':'稀释后持股 ')+(post?pct(v.mine*v.pre/post):'—'),
+ [(L?'Post-money valuation (10k CNY): ':'投后估值（万元）：')+post.toLocaleString(),
+  (L?'New investor share: ':'新投资人占比：')+(post?pct(v.raise/post*100):'—')]];},
+employer:function(v,L){var per=v.salary*(1+v.social/100+v.fund/100);
+ return [(L?'Full cost per person/month ':'单人月全成本 ')+fmt(per),
+ [(L?'Team monthly: ':'团队月全成本：')+fmt(per*v.heads),(L?'Team annual: ':'团队年全成本：')+fmt(per*v.heads*12),
+  (L?'Employer contributions per person: ':'单人单位缴费：')+fmt(per-v.salary)]];}
+};
+root.querySelectorAll('[data-it-tab]').forEach(function(b){b.addEventListener('click',function(){
+ root.querySelectorAll('[data-it-tab]').forEach(function(x){x.classList.toggle('on',x===b);});
+ root.querySelectorAll('[data-it-panel]').forEach(function(p){p.hidden=p.getAttribute('data-it-panel')!==b.getAttribute('data-it-tab');});});});
+root.querySelectorAll('[data-it-panel]').forEach(function(p){
+ var id=p.getAttribute('data-it-panel');
+ var checks=p.querySelectorAll('[data-it-check]');
+ if(checks.length){function render(){var done=0,miss=[];
+  checks.forEach(function(c){if(c.checked)done++;else miss.push(c.parentNode.textContent.trim());});
+  p.querySelector('[data-it-prog]').style.width=(done/checks.length*100)+'%';
+  p.querySelector('[data-it-progtext]').textContent=(L?'Done ':'已备 ')+done+' / '+checks.length;
+  return miss;}
+  checks.forEach(function(c){c.addEventListener('change',render);});
+  p.querySelector('[data-it-copymiss]').addEventListener('click',function(){var miss=render();
+   var t=miss.length?miss.join('\n'):(L?'All items ready.':'清单已全部备齐。');
+   if(navigator.clipboard)navigator.clipboard.writeText(t);
+   p.querySelector('[data-it-status]').textContent=L?'Copied.':'已复制。';});
+  p.querySelector('[data-it-reset]').addEventListener('click',function(){checks.forEach(function(c){c.checked=false;});render();});
+  render();return;}
+ var fn=F[id];if(!fn)return;
+ function calc(){var v={};p.querySelectorAll('[data-it-field]').forEach(function(i){v[i.getAttribute('data-it-field')]=parseFloat(i.value)||0;});
+  var r=fn(v,L);p.querySelector('[data-it-main]').textContent=r[0];
+  p.querySelector('[data-it-lines]').textContent=r[1].join('\n');return r;}
+ p.querySelectorAll('[data-it-field]').forEach(function(i){i.addEventListener('input',calc);});
+ var cp=p.querySelector('[data-it-copy]');if(cp)cp.addEventListener('click',function(){var r=calc();
+  if(navigator.clipboard)navigator.clipboard.writeText(r[0]+'\n'+r[1].join('\n'));
+  p.querySelector('[data-it-status]').textContent=L?'Result copied.':'结果已复制。';});
+ calc();});
+})();</script></section>
+
 <section class="rd2-sec"><div class="wrap"><h2>Industry documents and fee boundaries</h2><table class="lib-table"><tr><th>Item</th><th>Basis</th></tr><tr><td>Core documents</td><td>Materials, labour, overhead and inventory counts</td></tr><tr><td>Fee boundary</td><td>Cost accounting is charged separately from bookkeeping</td></tr><tr><td>Deadlines</td><td>By filing period in the <a href="../../tax-calendar/">tax compliance calendar</a>, missing items listed in advance</td></tr><tr><td>Related services</td><td><a href="../../bookkeeping/">Bookkeeping</a> · <a href="../../tax/">Tax filing</a> · <a href="../../pricing/">Pricing</a></td></tr></table></div></section><section class="tx-faq"><div class="wrap">
 <h2>Frequently asked questions</h2>
 <details><summary>No cost accountant on staff — can costs be accurate?</summary><p>Provide material issues, hours and output to a checklist and we collect and allocate on the agreed basis; data gaps are listed and the basis kept consistent.</p></details><details><summary>Book inventory differs from physical stock. What then?</summary><p>Raw materials, work in progress and finished goods reconciled monthly; count differences investigated before adjustment and listed in the brief.</p></details><details><summary>How are input VAT invoices handled?</summary><p>Confirmed monthly, with purchase, goods receipt and invoice matched; purchases without invoices listed and followed up.</p></details><details><summary>Can manufacturers claim the R&D super-deduction?</summary><p>Qualifying R&D activities and expenses can, outside the negative-list industries. Projects, staff hours and material use collected monthly with inspection records prepared in parallel.</p></details><details><summary>Exporting self-produced goods — refunds?</summary><p>Manufacturers exporting self-produced goods use the exempt-credit-refund method; registration, calculation and filing per batch, documents matching the books.</p></details><details><summary>Is cost accounting included in bookkeeping fees?</summary><p>No. Manufacturing cost accounting is charged separately, covering raw materials, labour and overhead collection, product cost carry-over, work-in-progress and finished-goods accounting, cost variance analysis and gross-margin analysis, set by product range, production processes and inventory volume.</p></details>

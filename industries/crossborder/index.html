@@ -90,6 +90,145 @@
 <div class="rd2-steps"><div class="rd2-step"><span class="rd2-step-n">1</span><div><h3>口径确认</h3><p>确认销售模式、纳税人类型与出口方式，列明平台报表、收款与物流资料清单。</p></div></div><div class="rd2-step"><span class="rd2-step-n">2</span><div><h3>月度归集</h3><p>订单、退款、佣金、广告与物流费用按月汇总，与银行流水逐项核对入账。</p></div></div><div class="rd2-step"><span class="rd2-step-n">3</span><div><h3>申报办理</h3><p>增值税、企业所得税与个税扣缴按申报期申报，退税单证齐备后逐批申报。</p></div></div><div class="rd2-step"><span class="rd2-step-n">4</span><div><h3>简报交付</h3><p>利润表、资产负债表、现金流量表与申报回执在客户简报汇总查看。</p></div></div></div>
 </div></section>
 
+<section class="rd2-sec alt it-sec" data-industry-tools><style>.it-sec .it-tabs{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-bottom:0;background:var(--paper)}
+.it-tab{flex:1 1 160px;min-height:54px;border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink-2);font-size:16px;font-weight:700;cursor:pointer;padding:10px}
+.it-tab.on{background:var(--ink);color:#F7F4ED;box-shadow:inset 0 -3px 0 var(--red)}
+.it-panel{border:1px solid var(--line);background:var(--paper);padding:32px}
+.it-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:0;border:1px solid var(--line);margin-top:18px}
+.it-form{padding:32px}.it-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.it-field label{display:block;font-size:13px;font-weight:700;color:var(--ink-2);margin:0 0 8px}
+.it-field input{width:100%;box-sizing:border-box;height:50px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:16px;padding:0 14px;border-radius:2px}
+.it-field input:focus{outline:2px solid var(--red);outline-offset:1px}
+.it-result{background:linear-gradient(150deg,#2C3D45,#1C2A31 62%,#8A2723 145%);color:#F7F4ED;padding:32px}
+.it-tag{font-size:13px;font-weight:700;letter-spacing:.18em;color:#E8B4AE;margin:0 0 16px}
+.it-main{font-size:28px;line-height:1.35;font-weight:700;margin:0 0 12px;word-break:break-word}
+.it-lines{font-size:15px;line-height:1.9;color:rgba(247,244,237,.9);margin:0;white-space:pre-line}
+.it-note{font-size:14px;line-height:1.75;color:var(--grey);margin:16px 0 0}.it-note b{color:var(--red)}
+.it-btn{display:inline-block;height:48px;line-height:48px;padding:0 24px;border:1px solid var(--red);background:var(--red);color:#fff;font-size:15px;font-weight:700;cursor:pointer;border-radius:2px;text-decoration:none}
+.it-btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.it-check{list-style:none;margin:18px 0;padding:0}.it-check li{padding:12px 0;border-bottom:1px solid var(--line)}
+.it-check label{display:flex;gap:12px;align-items:flex-start;font-size:16px;cursor:pointer}
+.it-check input{width:20px;height:20px;margin-top:2px;accent-color:var(--red)}
+.it-prog{height:8px;background:var(--bone);border:1px solid var(--line)}.it-prog i{display:block;height:100%;width:0;background:var(--red)}
+.it-status{font-size:14px;color:var(--grey);margin:12px 0}
+@media(max-width:900px){.it-tab{flex-basis:calc(50% - 1px);border-bottom:1px solid var(--line)}.it-grid{grid-template-columns:1fr}.it-panel{padding:22px}.it-form,.it-result{padding:24px 20px}}
+@media(max-width:560px){.it-row{grid-template-columns:1fr}.it-main{font-size:23px}}</style><div class="wrap"><h2>跨境电商小工具</h2><p class="rd2-sub">点击页签切换小工具。每项工具下方写明计算方法与口径，结果可复制带走。</p><div class="it-tabs" role="tablist"><button type="button" class="it-tab on" data-it-tab="kpi">电商 KPI 速算</button><button type="button" class="it-tab" data-it-tab="platform">平台费率测算</button><button type="button" class="it-tab" data-it-tab="stock">库存周转与补货测算</button><button type="button" class="it-tab" data-it-tab="warehouse">海外仓费用测算</button><button type="button" class="it-tab" data-it-tab="vat">VAT / 销售税提醒清单</button></div><div class="it-panel" data-it-panel="kpi"><h3 class="tt-tool-h">电商 KPI 速算</h3><p class="rd2-sub">访客、订单与销售额先速算转化率与客单价，完整指标到电商 KPI 仪表盘。</p><div class="it-grid"><div class="it-form"><div class="it-row"><div class="it-field"><label>访客数</label><input data-it-field="visitors" type="number" inputmode="decimal" step="any" value="10000"></div><div class="it-field"><label>支付订单数</label><input data-it-field="orders" type="number" inputmode="decimal" step="any" value="300"></div></div><div class="it-row"><div class="it-field"><label>销售额（元）</label><input data-it-field="sales" type="number" inputmode="decimal" step="any" value="45000"></div><div class="it-field"><label>退款额（元）</label><input data-it-field="refund" type="number" inputmode="decimal" step="any" value="2250"></div></div><button type="button" class="it-btn ghost" data-it-copy>复制结果</button><p style="margin-top:18px"><a class="it-btn" href="../../kpi-dashboard/">打开电商 KPI 仪表盘 →</a></p><p class="it-status" data-it-status aria-live="polite"></p></div><div class="it-result"><p class="it-tag">测算结果</p><p class="it-main" data-it-main aria-live="polite">—</p><p class="it-lines" data-it-lines></p></div></div><p class="it-note"><b>计算方法：</b>转化率＝支付订单数÷访客数；客单价＝销售额÷支付订单数；退款率＝退款额÷销售额；净销售额＝销售额−退款额。</p><p class="it-note">口径：平台后台口径各异，访客、订单与退款的统计窗口先统一再比较。完整国家/平台指标与卖家官方入口见电商 KPI 仪表盘。</p></div><div class="it-panel" data-it-panel="platform" hidden><h3 class="tt-tool-h">平台费率测算</h3><p class="rd2-sub">佣金、物流、广告与退货损耗合并看单均贡献。</p><div class="it-grid"><div class="it-form"><div class="it-row"><div class="it-field"><label>售价（元/单）</label><input data-it-field="price" type="number" inputmode="decimal" step="any" value="150"></div><div class="it-field"><label>货物成本（元/单）</label><input data-it-field="cost" type="number" inputmode="decimal" step="any" value="60"></div></div><div class="it-row"><div class="it-field"><label>平台佣金 %</label><input data-it-field="comm" type="number" inputmode="decimal" step="any" value="15"></div><div class="it-field"><label>物流费（元/单）</label><input data-it-field="ship" type="number" inputmode="decimal" step="any" value="25"></div></div><div class="it-row"><div class="it-field"><label>广告费（元/单）</label><input data-it-field="ads" type="number" inputmode="decimal" step="any" value="15"></div><div class="it-field"><label>退货率 %</label><input data-it-field="retrate" type="number" inputmode="decimal" step="any" value="5"></div></div><div class="it-row"><div class="it-field"><label>单均退货损耗（元）</label><input data-it-field="retloss" type="number" inputmode="decimal" step="any" value="40"></div></div><button type="button" class="it-btn ghost" data-it-copy>复制结果</button><p class="it-status" data-it-status aria-live="polite"></p></div><div class="it-result"><p class="it-tag">测算结果</p><p class="it-main" data-it-main aria-live="polite">—</p><p class="it-lines" data-it-lines></p></div></div><p class="it-note"><b>计算方法：</b>佣金＝售价×佣金率；退货损耗摊销＝退货率×单均退货损耗；单均贡献＝售价−货物成本−佣金−物流−广告−退货损耗摊销；贡献率＝单均贡献÷售价。</p><p class="it-note">口径：佣金、支付费与活动费以平台当期费率表和结算单为准；退货损耗含二次销售折价与退回运费，按店铺实际填写。</p></div><div class="it-panel" data-it-panel="stock" hidden><h3 class="tt-tool-h">库存周转与补货测算</h3><p class="rd2-sub">日均销量、安全天数与在途量决定补货点。</p><div class="it-grid"><div class="it-form"><div class="it-row"><div class="it-field"><label>现有库存（件）</label><input data-it-field="stock" type="number" inputmode="decimal" step="any" value="2000"></div><div class="it-field"><label>日均销量（件）</label><input data-it-field="daily" type="number" inputmode="decimal" step="any" value="80"></div></div><div class="it-row"><div class="it-field"><label>补货周期（天）</label><input data-it-field="lead" type="number" inputmode="decimal" step="any" value="25"></div><div class="it-field"><label>安全库存天数</label><input data-it-field="safety" type="number" inputmode="decimal" step="any" value="10"></div></div><div class="it-row"><div class="it-field"><label>在途库存（件）</label><input data-it-field="transit" type="number" inputmode="decimal" step="any" value="500"></div></div><button type="button" class="it-btn ghost" data-it-copy>复制结果</button><p class="it-status" data-it-status aria-live="polite"></p></div><div class="it-result"><p class="it-tag">测算结果</p><p class="it-main" data-it-main aria-live="polite">—</p><p class="it-lines" data-it-lines></p></div></div><p class="it-note"><b>计算方法：</b>可售天数＝现有库存÷日均销量；补货点＝日均销量×(补货周期+安全天数)；建议补货量＝补货点−现有库存−在途库存（为负时为 0）。</p><p class="it-note">口径：日均销量按近 30 天净销量（扣除退货）填写；大促与季节波动另行上调安全天数。库存账实按月盘点核对。</p></div><div class="it-panel" data-it-panel="warehouse" hidden><h3 class="tt-tool-h">海外仓费用测算</h3><p class="rd2-sub">头程、仓租、操作与尾程合并看单均仓配成本。</p><div class="it-grid"><div class="it-form"><div class="it-row"><div class="it-field"><label>月出库单量（单）</label><input data-it-field="units" type="number" inputmode="decimal" step="any" value="3000"></div><div class="it-field"><label>头程费用（元/月摊销）</label><input data-it-field="first" type="number" inputmode="decimal" step="any" value="18000"></div></div><div class="it-row"><div class="it-field"><label>仓租（元/月）</label><input data-it-field="rent" type="number" inputmode="decimal" step="any" value="6000"></div><div class="it-field"><label>操作费（元/单）</label><input data-it-field="handle" type="number" inputmode="decimal" step="any" value="8"></div></div><div class="it-row"><div class="it-field"><label>尾程运费（元/单）</label><input data-it-field="last" type="number" inputmode="decimal" step="any" value="22"></div></div><button type="button" class="it-btn ghost" data-it-copy>复制结果</button><p class="it-status" data-it-status aria-live="polite"></p></div><div class="it-result"><p class="it-tag">测算结果</p><p class="it-main" data-it-main aria-live="polite">—</p><p class="it-lines" data-it-lines></p></div></div><p class="it-note"><b>计算方法：</b>月仓配总成本＝头程摊销+仓租+(操作费+尾程)×月出库单量；单均仓配成本＝月总成本÷月出库单量。</p><p class="it-note">口径：仓租计费方式（体积/托盘/件）与操作费项目以海外仓合同和账单为准；滞销库存仓租单独列明，不摊入正常单均。</p></div><div class="it-panel" data-it-panel="vat" hidden><h3 class="tt-tool-h">VAT / 销售税提醒清单</h3><p class="rd2-sub">按销售国逐项核对注册、申报与平台代扣。</p><ul class="it-check"><li><label><input type="checkbox" data-it-check> 列明销售国家与各国销售额</label></li><li><label><input type="checkbox" data-it-check> 逐国核对 VAT/销售税注册门槛</label></li><li><label><input type="checkbox" data-it-check> 确认平台是否代扣代缴及代扣范围</label></li><li><label><input type="checkbox" data-it-check> 已注册国家申报周期与到期日入日历</label></li><li><label><input type="checkbox" data-it-check> 发票/收据开具要求与税率适用核对</label></li><li><label><input type="checkbox" data-it-check> 进口环节增值税与关税承担方确认</label></li><li><label><input type="checkbox" data-it-check> 申报资料与平台结算单逐月对账</label></li><li><label><input type="checkbox" data-it-check> 税号、申报回执与缴款凭证归档</label></li></ul><div class="it-prog"><i data-it-prog></i></div><p class="it-status" data-it-progtext aria-live="polite"></p><button type="button" class="it-btn" data-it-copymiss>复制未备清单</button> <button type="button" class="it-btn ghost" data-it-reset>清空重勾</button><p class="it-status" data-it-status aria-live="polite"></p><p class="it-note"><b>计算方法：</b>清单逐项勾选，未备项可复制带走。</p><p class="it-note">口径：各国注册门槛、税率与申报周期以销售国税务机关与平台当期通知为准；平台代扣代缴不等于企业无需注册申报，逐国确认。</p></div></div><script>(function(){var root=document.currentScript.closest('[data-industry-tools]');if(!root)return;
+var L=0;var nf=new Intl.NumberFormat(L?'en-US':'zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+function fmt(n){return nf.format(n);}function pct(n){return n.toFixed(2)+'%';}
+var F={
+fob:function(v,L){var ex=v.goods/(1+v.levy/100),ref=ex*v.reb/100,fob=v.goods+v.domestic-ref,cif=(fob+v.freight)/(1-v.insrate/100),ins=cif*v.insrate/100;
+ var qf=fob/(1-v.margin/100),qc=cif/(1-v.margin/100);
+ return [(L?'FOB quote ':'FOB 报价 ')+fmt(qf)+' / CIF '+fmt(qc),
+ [(L?'Ex-VAT goods value: ':'不含税货值：')+fmt(ex),(L?'Expected refund: ':'预计退税：')+fmt(ref),(L?'FOB cost: ':'FOB 成本：')+fmt(fob),
+  (L?'Insurance: ':'保险费：')+fmt(ins),(L?'CIF cost: ':'CIF 成本：')+fmt(cif)]];},
+cycle:function(v,L){var d=v.docs+v.file+v.review+v.pay,cost=v.amount*v.rate/100*d/365;
+ return [(L?'Total cycle ≈ ':'总周期约 ')+d+(L?' days':' 天'),
+ [(L?'Documents: ':'单证齐备：')+v.docs+(L?' d':' 天'),(L?'Acceptance: ':'申报受理：')+v.file+(L?' d':' 天'),
+  (L?'Review: ':'审核：')+v.review+(L?' d':' 天'),(L?'Treasury payment: ':'国库退付：')+v.pay+(L?' d':' 天'),
+  (L?'Funding cost: ':'资金占用成本：')+fmt(cost)]];},
+kpi:function(v,L){var conv=v.visitors?v.orders/v.visitors*100:0,aov=v.orders?v.sales/v.orders:0,rr=v.sales?v.refund/v.sales*100:0;
+ return [(L?'Conversion ':'转化率 ')+pct(conv)+' · '+(L?'AOV ':'客单价 ')+fmt(aov),
+ [(L?'Net sales: ':'净销售额：')+fmt(v.sales-v.refund),(L?'Refund rate: ':'退款率：')+pct(rr)]];},
+platform:function(v,L){var comm=v.price*v.comm/100,ret=v.retrate/100*v.retloss,c=v.price-v.cost-comm-v.ship-v.ads-ret;
+ return [(L?'Contribution per order ':'单均贡献 ')+fmt(c),
+ [(L?'Commission: ':'平台佣金：')+fmt(comm),(L?'Return loss spread: ':'退货损耗摊销：')+fmt(ret),
+  (L?'Contribution margin: ':'贡献率：')+(v.price?pct(c/v.price*100):'—')]];},
+stock:function(v,L){var cover=v.daily?v.stock/v.daily:0,rp=v.daily*(v.lead+v.safety),order=Math.max(0,rp-v.stock-v.transit);
+ return [(L?'Suggested order ':'建议补货量 ')+Math.ceil(order)+(L?' units':' 件'),
+ [(L?'Days of cover: ':'可售天数：')+cover.toFixed(1),(L?'Reorder point: ':'补货点：')+Math.ceil(rp)+(L?' units':' 件'),
+  (L?'Stock + in-transit: ':'现有+在途：')+(v.stock+v.transit)+(L?' units':' 件')]];},
+warehouse:function(v,L){var total=v.first+v.rent+(v.handle+v.last)*v.units,per=v.units?total/v.units:0;
+ return [(L?'Cost per order ':'单均仓配成本 ')+fmt(per),
+ [(L?'Monthly total: ':'月仓配总成本：')+fmt(total),(L?'Handling + last mile per order: ':'操作+尾程单均：')+fmt(v.handle+v.last)]];},
+unitcost:function(v,L){var total=v.material+v.labour+v.overhead,unit=v.qty?total/v.qty:0,m=v.price-unit;
+ return [(L?'Unit cost ':'单位成本 ')+fmt(unit),
+ [(L?'Batch cost: ':'批总成本：')+fmt(total),(L?'Unit margin: ':'单位毛利：')+fmt(m),
+  (L?'Margin: ':'毛利率：')+(v.price?pct(m/v.price*100):'—'),
+  (L?'Material / labour / overhead share: ':'料/工/费占比：')+(total?pct(v.material/total*100)+' / '+pct(v.labour/total*100)+' / '+pct(v.overhead/total*100):'—')]];},
+breakeven:function(v,L){var c=v.price-v.var;if(c<=0)return [L?'Price must exceed variable cost':'售价须高于单位变动成本',[]];
+ return [(L?'Break-even ':'盈亏平衡销量 ')+Math.ceil(v.fixed/c)+(L?' units/month':' 件/月'),
+ [(L?'Unit contribution: ':'单位边际贡献：')+fmt(c),(L?'Target-profit volume: ':'目标利润销量：')+Math.ceil((v.fixed+v.target)/c)+(L?' units/month':' 件/月')]];},
+deprec:function(v,L){var dep=v.cost*(1-v.residual/100),mon=v.years?dep/(v.years*12):0,acc=Math.min(dep,mon*v.used);
+ return [(L?'Monthly depreciation ':'月折旧额 ')+fmt(mon),
+ [(L?'Depreciable amount: ':'可折旧额：')+fmt(dep),(L?'Accumulated: ':'累计折旧：')+fmt(acc),(L?'Book value: ':'账面净值：')+fmt(v.cost-acc)]];},
+turnover:function(v,L){var avg=(v.begin+v.end)/2,turns=avg?v.cogs/avg:0;
+ return [(L?'Turnover ':'周转次数 ')+turns.toFixed(2)+(L?'× / year':' 次/年'),
+ [(L?'Average inventory: ':'平均存货：')+fmt(avg),(L?'Days of stock: ':'周转天数：')+(turns?(365/turns).toFixed(1):'—')+(L?' days':' 天')]];},
+duty:function(v,L){var duty=v.cif*v.duty/100,base=(v.cif+duty)/(1-v.cons/100),cons=base*v.cons/100,vat=(v.cif+duty+cons)*v.vat/100;
+ return [(L?'Total import taxes ':'进口税费合计 ')+fmt(duty+cons+vat),
+ [(L?'Duty: ':'关税：')+fmt(duty),(L?'Consumption tax: ':'消费税：')+fmt(cons),(L?'Import VAT (creditable per rules): ':'进口增值税（按规定抵扣）：')+fmt(vat),
+  (L?'Taxes excl. creditable VAT: ':'不含可抵扣增值税：')+fmt(duty+cons)]];},
+landed:function(v,L){var total=v.goods+v.freight+v.insurance+v.taxes+v.domestic,unit=v.qty?total/v.qty:0;
+ return [(L?'Unit landed cost ':'单位入库成本 ')+fmt(unit),
+ [(L?'Total landed cost: ':'入库总成本：')+fmt(total)]];},
+quote:function(v,L){var cny=v.fxamount*v.fxrate,cost=cny+v.freight,q=cost/(1-v.margin/100);
+ return [(L?'Quote ':'报价 ')+fmt(q),
+ [(L?'Goods in CNY: ':'人民币货价：')+fmt(cny),(L?'Cost incl. freight: ':'含运费成本：')+fmt(cost)]];},
+rd:function(v,L){var add=v.rd,save=Math.min(add,Math.max(0,v.profit))*v.rate/100,excess=Math.max(0,add-Math.max(0,v.profit));
+ return [(L?'Tax saved ≈ ':'预计节税额约 ')+fmt(save),
+ [(L?'Super-deduction (100%): ':'加计扣除额（100%）：')+fmt(add),
+  (L?'Excess forming loss carry-forward: ':'超出形成可结转亏损：')+fmt(excess)]];},
+rdstaff:function(v,L){function r(a,b){return b?pct(a/b*100):'—';}
+ return [(L?'S&T staff ratio ':'科技人员占比 ')+r(v.tech,v.total),
+ [(L?'R&D staff ratio: ':'研发人员占比：')+r(v.rdp,v.total),(L?'R&D expense ratio: ':'研发费用占比：')+r(v.rdamt,v.sales)]];},
+margin:function(v,L){var m=v.price?(v.price-v.cost)/v.price*100:0,mk=v.cost?(v.price-v.cost)/v.cost*100:0,tp=v.cost/(1-v.target/100);
+ return [(L?'Margin ':'毛利率 ')+pct(m)+' · '+(L?'Mark-up ':'加价率 ')+pct(mk),
+ [(L?'Price at target margin: ':'目标毛利率售价：')+fmt(tp)]];},
+promo:function(v,L){var pp=v.price*(1-v.cut/100),base=(v.price-v.cost)*v.baseqty,pro=(pp-v.cost)*v.newqty-v.fee;
+ return [(L?'Incremental margin ':'增量毛利 ')+fmt(pro-base),
+ [(L?'Promo price: ':'促销价：')+fmt(pp),(L?'Baseline margin: ':'原毛利：')+fmt(base),(L?'Promo margin after cost: ':'促销毛利（扣费用）：')+fmt(pro),
+  (L?'Volume needed to break even: ':'保本所需销量：')+((pp-v.cost)>0?Math.ceil((base+v.fee)/(pp-v.cost)):'—')+(L?' units':' 件')]];},
+util:function(v,L){var u=v.hours?v.billable/v.hours*100:0;
+ return [(L?'Utilisation ':'利用率 ')+pct(u),
+ [(L?'Revenue per head/month: ':'人均月收入：')+fmt(v.staff?v.revenue/v.staff:0),
+  (L?'Revenue per billable hour: ':'可计费小时收入：')+fmt(v.staff*v.billable?v.revenue/(v.staff*v.billable):0)]];},
+project:function(v,L){var m=v.revenue-v.labour-v.direct;
+ return [(L?'Project margin ':'项目毛利 ')+fmt(m),
+ [(L?'Margin %: ':'毛利率：')+(v.revenue?pct(m/v.revenue*100):'—'),(L?'Margin per hour: ':'小时毛利：')+fmt(v.hours?m/v.hours:0)]];},
+quotehours:function(v,L){var cost=v.hours*v.hourcost+v.direct,q=cost/(1-v.margin/100);
+ return [(L?'Quote ':'报价 ')+fmt(q),
+ [(L?'Project cost: ':'项目成本：')+fmt(cost),(L?'Quoted hourly rate: ':'折合小时报价：')+fmt(v.hours?q/v.hours:0)]];},
+burn:function(v,L){var net=v.expense-v.income;
+ return [net>0?((L?'Runway ≈ ':'可支撑约 ')+(v.cash/net).toFixed(1)+(L?' months':' 个月')):(L?'Cash is not shrinking at current pace':'按当前收支现金不减少'),
+ [(L?'Monthly net burn: ':'月净现金消耗：')+fmt(net)]];},
+dilution:function(v,L){var post=v.pre+v.raise;
+ return [(L?'Your holding after round ':'稀释后持股 ')+(post?pct(v.mine*v.pre/post):'—'),
+ [(L?'Post-money valuation (10k CNY): ':'投后估值（万元）：')+post.toLocaleString(),
+  (L?'New investor share: ':'新投资人占比：')+(post?pct(v.raise/post*100):'—')]];},
+employer:function(v,L){var per=v.salary*(1+v.social/100+v.fund/100);
+ return [(L?'Full cost per person/month ':'单人月全成本 ')+fmt(per),
+ [(L?'Team monthly: ':'团队月全成本：')+fmt(per*v.heads),(L?'Team annual: ':'团队年全成本：')+fmt(per*v.heads*12),
+  (L?'Employer contributions per person: ':'单人单位缴费：')+fmt(per-v.salary)]];}
+};
+root.querySelectorAll('[data-it-tab]').forEach(function(b){b.addEventListener('click',function(){
+ root.querySelectorAll('[data-it-tab]').forEach(function(x){x.classList.toggle('on',x===b);});
+ root.querySelectorAll('[data-it-panel]').forEach(function(p){p.hidden=p.getAttribute('data-it-panel')!==b.getAttribute('data-it-tab');});});});
+root.querySelectorAll('[data-it-panel]').forEach(function(p){
+ var id=p.getAttribute('data-it-panel');
+ var checks=p.querySelectorAll('[data-it-check]');
+ if(checks.length){function render(){var done=0,miss=[];
+  checks.forEach(function(c){if(c.checked)done++;else miss.push(c.parentNode.textContent.trim());});
+  p.querySelector('[data-it-prog]').style.width=(done/checks.length*100)+'%';
+  p.querySelector('[data-it-progtext]').textContent=(L?'Done ':'已备 ')+done+' / '+checks.length;
+  return miss;}
+  checks.forEach(function(c){c.addEventListener('change',render);});
+  p.querySelector('[data-it-copymiss]').addEventListener('click',function(){var miss=render();
+   var t=miss.length?miss.join('\n'):(L?'All items ready.':'清单已全部备齐。');
+   if(navigator.clipboard)navigator.clipboard.writeText(t);
+   p.querySelector('[data-it-status]').textContent=L?'Copied.':'已复制。';});
+  p.querySelector('[data-it-reset]').addEventListener('click',function(){checks.forEach(function(c){c.checked=false;});render();});
+  render();return;}
+ var fn=F[id];if(!fn)return;
+ function calc(){var v={};p.querySelectorAll('[data-it-field]').forEach(function(i){v[i.getAttribute('data-it-field')]=parseFloat(i.value)||0;});
+  var r=fn(v,L);p.querySelector('[data-it-main]').textContent=r[0];
+  p.querySelector('[data-it-lines]').textContent=r[1].join('\n');return r;}
+ p.querySelectorAll('[data-it-field]').forEach(function(i){i.addEventListener('input',calc);});
+ var cp=p.querySelector('[data-it-copy]');if(cp)cp.addEventListener('click',function(){var r=calc();
+  if(navigator.clipboard)navigator.clipboard.writeText(r[0]+'\n'+r[1].join('\n'));
+  p.querySelector('[data-it-status]').textContent=L?'Result copied.':'结果已复制。';});
+ calc();});
+})();</script></section>
+
 <section class="rd2-sec"><div class="wrap"><h2>行业资料与收费边界</h2><table class="lib-table"><tr><th>事项</th><th>口径</th></tr><tr><td>核心资料</td><td>平台结算单、收款记录、物流与广告费用</td></tr><tr><td>收费边界</td><td>收入确认与发票口径签约前列明</td></tr><tr><td>期限</td><td>按<a href="../../tax-calendar/">税务合规日历</a>申报期办理，缺件提前列明</td></tr><tr><td>相关服务</td><td><a href="../../bookkeeping/">代理记账</a> · <a href="../../tax/">纳税申报</a> · <a href="../../pricing/">收费方式</a> · <a href="../../kpi-dashboard/">电商KPI仪表盘</a></td></tr></table></div></section><section class="tx-faq"><div class="wrap">
 <h2>常见问题</h2>
 <details><summary>平台销售收入按什么口径入账？</summary><p>按订单成交、退款与平台结算报表确认收入，佣金、物流与广告费分别列支；口径签约时列明，月度账簿与申报数据一致。</p></details><details><summary>海外仓存货怎么处理？</summary><p>发出商品、海外仓存货与销售成本按月核对，存货数量与平台库存报表对应，差异列明通知。</p></details><details><summary>跨境电商可以办出口退税吗？</summary><p>符合出口退（免）税条件、单证齐备的出口货物可以办理；先确认出口方式、报关与收汇单证，再按免退或免抵退办法申报。</p></details><details><summary>收款是外币，结汇怎么入账？</summary><p>外币收款按到账与结汇单据入账，汇兑损益逐笔确认，收款账户流水与平台结算报表对应归档。</p></details><details><summary>广告费发票不全怎么办？</summary><p>平台与服务商账单、付款凭证按清单整理，缺票事项列明；费用列支口径申报前确认，不虚列费用。</p></details>
